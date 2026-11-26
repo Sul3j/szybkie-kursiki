@@ -2,7 +2,9 @@
 {% load static %}
 
 {% block title %}{{ course.title }} – lekcje – Szybkie Kursiki{% endblock %}
+{% block og_title %}{{ course.title }} – lekcje – Szybkie Kursiki{% endblock %}
 {% block meta_description %}{{ course.short_description }}{% endblock %}
+{% block og_description %}{{ course.short_description }}{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lessons.css' %}">

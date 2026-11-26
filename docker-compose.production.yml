@@ -1,5 +1,3 @@
-version: '3.8'
-
 # Production configuration for Szybkie Kursiki
 # Works with central nginx-proxy for SSL and routing
 

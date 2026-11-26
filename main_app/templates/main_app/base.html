@@ -6,6 +6,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Szybkie Kursiki – darmowe kursy programowania i IT{% endblock %}</title>
     <meta name="description" content="{% block meta_description %}Darmowe kursy z programowania, baz danych, elektroniki i AI. Lekcje, quizy, zadania praktyczne i interaktywne narzędzia.{% endblock %}">
+    <link rel="canonical" href="https://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:site_name" content="Szybkie Kursiki">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:url" content="https://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:title" content="{% block og_title %}Szybkie Kursiki – darmowe kursy programowania i IT{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Darmowe kursy z programowania, baz danych, elektroniki i AI. Lekcje, quizy, zadania praktyczne i interaktywne narzędzia.{% endblock %}">
+    <meta name="twitter:card" content="summary">
     <link rel="icon" type="image/png" sizes="32x32" href="{% static 'main_app/images/favicon.png' %}">
     <link rel="icon" type="image/png" sizes="16x16" href="{% static 'main_app/images/favicon.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'main_app/images/favicon.png' %}">
