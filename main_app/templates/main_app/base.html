@@ -58,6 +58,7 @@
             <nav class="nav" id="mainNav">
                 <ul class="nav-list">
                     <li><a href="{% if is_home_page %}#courses{% else %}{% url 'courses' %}{% endif %}" class="nav-link"><i class="fas fa-graduation-cap nav-icon-mobile"></i><span class="nav-text">Kursy</span></a></li>
+                    <li><a href="{% url 'learning_paths' %}" class="nav-link"><i class="fas fa-route nav-icon-mobile"></i><span class="nav-text">Ścieżki</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#tools" class="nav-link"><i class="fas fa-toolbox nav-icon-mobile"></i><span class="nav-text">Narzędzia</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#projects" class="nav-link"><i class="fas fa-diagram-project nav-icon-mobile"></i><span class="nav-text">Projekty</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#posts" class="nav-link"><i class="fas fa-newspaper nav-icon-mobile"></i><span class="nav-text">Blog</span></a></li>

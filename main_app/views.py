@@ -7,7 +7,7 @@ from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.text import slugify
 from django.db.models import Count, Q
-from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
+from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project, LearningPath
 
 logger = logging.getLogger(__name__)
 
@@ -28,6 +28,8 @@ def home(request):
     projects = Project.objects.filter(
         is_active=True
     ).order_by('order', '-created_at')[:6]
+
+    learning_paths = _active_paths()[:4]
 
     # Calculate real statistics for hero section (cached for performance)
     from django.core.cache import cache
@@ -52,6 +54,7 @@ def home(request):
         'recent_posts': recent_posts,
         'video_playlists': video_playlists,
         'projects': projects,
+        'learning_paths': learning_paths,
         'total_courses': total_courses,
         'total_lessons': total_lessons,
         'total_quizzes': total_quizzes,
@@ -396,3 +399,36 @@ def import_course(request):
     except Exception as e:
         logger.error(f"Course import error: {e}", exc_info=True)
         return JsonResponse({'error': str(e)}, status=500)
+
+
+def _active_paths():
+    from django.db.models import Prefetch
+    from .models import PathStep
+    steps = PathStep.objects.select_related('course').annotate(
+        lessons_count=Count('course__lessons')
+    ).order_by('order', 'id')
+    return LearningPath.objects.filter(is_active=True).prefetch_related(
+        Prefetch('steps', queryset=steps)
+    )
+
+
+def learning_paths(request):
+    return render(request, 'main_app/learning_paths.html', {
+        'paths': _active_paths(),
+        'is_home_page': False,
+    })
+
+
+def learning_path_detail(request, slug):
+    path = get_object_or_404(_active_paths(), slug=slug)
+    steps = path.visible_steps()
+    other_paths = [p for p in _active_paths() if p.pk != path.pk][:3]
+    return render(request, 'main_app/learning_path_detail.html', {
+        'path': path,
+        'steps': steps,
+        'total_lessons': sum(s.lessons_count or 0 for s in steps if s.is_course),
+        'courses_count': sum(1 for s in steps if s.is_course),
+        'tools_count': sum(1 for s in steps if not s.is_course),
+        'other_paths': other_paths,
+        'is_home_page': False,
+    })

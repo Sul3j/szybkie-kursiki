@@ -2,6 +2,10 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main_app/css/learning_paths.css' %}">
+{% endblock %}
+
 {% block content %}
 <section class="hero">
     <div class="hero-background">
@@ -305,6 +309,27 @@
         </div>
     </div>
 </section>
+
+{% if learning_paths %}
+<section id="paths" class="home-paths">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Ścieżki nauki</h2>
+            <p class="section-description">
+                Nie wiesz, od czego zacząć? Wybierz cel, a my ułożymy kursy i narzędzia w kolejności.
+            </p>
+        </div>
+        <div class="paths-grid">
+            {% for path in learning_paths %}
+                {% include 'main_app/partials/path_card.html' %}
+            {% endfor %}
+        </div>
+        <div class="home-paths-more">
+            <a href="{% url 'learning_paths' %}" class="btn btn-outline">Wszystkie ścieżki <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </div>
+</section>
+{% endif %}
 
 <section id="video-courses" class="video-courses">
     <div class="video-particles"></div>

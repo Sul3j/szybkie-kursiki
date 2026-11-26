@@ -23,3 +23,18 @@ def length_is(value, arg):
         return len(value) == int(arg)
     except (ValueError, TypeError):
         return False
+
+
+@register.filter(name='pl_plural')
+def pl_plural(value, forms):
+    """Polska odmiana: {{ n|pl_plural:"krok,kroki,kroków" }}."""
+    try:
+        n = abs(int(value))
+        one, few, many = forms.split(',')
+    except (ValueError, TypeError):
+        return ''
+    if n == 1:
+        return one
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return few
+    return many

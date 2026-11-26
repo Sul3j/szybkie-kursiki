@@ -1,0 +1,85 @@
+{% extends 'main_app/base.html' %}
+{% load static custom_filters %}
+
+{% block title %}{{ path.title }} – ścieżka nauki – Szybkie Kursiki{% endblock %}
+{% block og_title %}{{ path.title }} – ścieżka nauki{% endblock %}
+{% block meta_description %}{{ path.short_description }}{% endblock %}
+{% block og_description %}{{ path.short_description }}{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main_app/css/learning_paths.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="paths-page path-detail">
+    <div class="container">
+        <nav class="path-breadcrumb" aria-label="Okruszki">
+            <a href="{% url 'learning_paths' %}"><i class="fas fa-arrow-left"></i> Wszystkie ścieżki</a>
+        </nav>
+
+        <header class="path-hero scroll-reveal-scale">
+            <div class="path-hero-icon"><i class="{{ path.icon }}"></i></div>
+            <div class="path-hero-body">
+                <span class="path-level path-level--{{ path.level }}">{{ path.get_level_display }}</span>
+                <h1>{{ path.title }}</h1>
+                <p class="path-hero-lead">{{ path.short_description }}</p>
+                {% if path.description %}<p class="path-hero-desc">{{ path.description }}</p>{% endif %}
+                <ul class="path-stats">
+                    <li><i class="fas fa-shoe-prints"></i> {{ steps|length }} {{ steps|length|pl_plural:"krok,kroki,kroków" }}</li>
+                    {% if courses_count %}<li><i class="fas fa-graduation-cap"></i> {{ courses_count }} {{ courses_count|pl_plural:"kurs,kursy,kursów" }}</li>{% endif %}
+                    {% if total_lessons %}<li><i class="fas fa-book-open"></i> {{ total_lessons }} {{ total_lessons|pl_plural:"lekcja,lekcje,lekcji" }}</li>{% endif %}
+                    {% if tools_count %}<li><i class="fas fa-toolbox"></i> {{ tools_count }} {{ tools_count|pl_plural:"narzędzie,narzędzia,narzędzi" }} i materiały</li>{% endif %}
+                </ul>
+                {% with first=steps.0 %}{% if first %}
+                <a href="{{ first.url }}" class="btn btn-primary"{% if not first.is_course %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    <i class="fas fa-play"></i> Zacznij od kroku 1
+                </a>
+                {% endif %}{% endwith %}
+            </div>
+        </header>
+
+        <ol class="path-timeline">
+            {% for step in steps %}
+            <li class="path-step scroll-reveal{% if not step.is_course %} path-step--tool{% endif %}">
+                <div class="path-step-marker" aria-hidden="true">{{ forloop.counter }}</div>
+                <a class="path-step-card" href="{{ step.url }}"{% if not step.is_course %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                    <div class="path-step-icon"><i class="{{ step.icon }}"></i></div>
+                    <div class="path-step-body">
+                        <span class="path-step-kind">
+                            {% if step.is_course %}
+                                <i class="fas fa-graduation-cap"></i> Kurs{% if step.lessons_count %} · {{ step.lessons_count }} {{ step.lessons_count|pl_plural:"lekcja,lekcje,lekcji" }}{% endif %}
+                            {% else %}
+                                <i class="fas fa-external-link-alt"></i> Ćwiczenia poza platformą
+                            {% endif %}
+                        </span>
+                        <h2 class="path-step-title">{{ step.title }}</h2>
+                        {% if step.note %}<p class="path-step-note">{{ step.note }}</p>{% endif %}
+                    </div>
+                    <i class="fas fa-chevron-right path-step-arrow" aria-hidden="true"></i>
+                </a>
+            </li>
+            {% endfor %}
+            <li class="path-step path-step--finish scroll-reveal">
+                <div class="path-step-marker" aria-hidden="true"><i class="fas fa-flag-checkered"></i></div>
+                <div class="path-step-card path-step-card--static">
+                    <div class="path-step-body">
+                        <h2 class="path-step-title">Meta!</h2>
+                        <p class="path-step-note">Masz za sobą całą ścieżkę. Wybierz kolejną poniżej albo zbuduj własny projekt z tego, czego się nauczyłeś.</p>
+                    </div>
+                </div>
+            </li>
+        </ol>
+
+        {% if other_paths %}
+        <div class="path-others">
+            <h2>Inne ścieżki</h2>
+            <div class="paths-grid">
+                {% for path in other_paths %}
+                    {% include 'main_app/partials/path_card.html' %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
