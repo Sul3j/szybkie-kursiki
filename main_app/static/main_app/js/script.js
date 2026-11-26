@@ -91,17 +91,20 @@ document.addEventListener('DOMContentLoaded', function() {
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
-            if (this.getAttribute('href') === '#') return;
-            
-            e.preventDefault();
-            
             const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            
+            if (targetId === '#') return;
+
+            // getElementById zamiast querySelector: id nagłówków lekcji zaczynają się
+            // od cyfry (np. "#1-wstep"), a taki selektor CSS jest niepoprawny i rzuca błąd
+            let id = targetId.slice(1);
+            try { id = decodeURIComponent(id); } catch (err) { /* zostaw surowe id */ }
+            const targetElement = document.getElementById(id);
+
             if (targetElement) {
+                e.preventDefault();
                 const headerHeight = document.querySelector('.header')?.offsetHeight || 0;
-                const targetPosition = targetElement.offsetTop - headerHeight;
-                
+                const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
+
                 window.scrollTo({
                     top: targetPosition,
                     behavior: 'smooth'

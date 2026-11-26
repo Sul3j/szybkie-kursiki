@@ -1,10 +1,11 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block title %}{{ task.title }} – zadanie – Szybkie Kursiki{% endblock %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
 <link rel="stylesheet" href="{% static 'main_app/css/practical_task.css' %}">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 <!-- Monaco Editor CSS -->
 <link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
 {% endblock %}
@@ -57,9 +58,20 @@
                 {% endif %}
                 
                 {% if task.solution_html %}
-                    <div class="task-solution">
-                        {{ task.solution_html|safe }}
-                    </div>
+                    {% if task.solution_visible or user.is_staff %}
+                        <details class="task-solution">
+                            <summary>Pokaż przykładowe rozwiązanie</summary>
+                            {% if not task.solution_visible %}
+                                <p class="task-solution-admin"><i class="fas fa-eye"></i> Podgląd administratora: rozwiązanie jest zablokowane i uczniowie go nie widzą. Odblokujesz je w panelu admina.</p>
+                            {% endif %}
+                            <p class="task-solution-note">Najpierw spróbuj samodzielnie. Twoje rozwiązanie może się różnić i nadal być poprawne.</p>
+                            {{ task.solution_html|safe }}
+                        </details>
+                    {% else %}
+                        <div class="task-solution task-solution--locked">
+                            <p><i class="fas fa-lock"></i> <strong>Rozwiązanie jest zablokowane.</strong> Prowadzący udostępni je później. Do tego czasu spróbuj rozwiązać zadanie samodzielnie, korzystając ze wskazówek.</p>
+                        </div>
+                    {% endif %}
                 {% endif %}
             </div>
             
@@ -83,4 +95,19 @@
 <!-- Monaco Editor -->
 <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
 <script src="{% static 'main_app/js/monaco-init.js' %}"></script>
+<script>
+    // Edytory w zwiniętym rozwiązaniu mierzą się na nowo po jego rozwinięciu
+    document.querySelectorAll('details.task-solution').forEach(function (details) {
+        details.addEventListener('toggle', function () {
+            if (!details.open) return;
+            details.querySelectorAll('.monaco-code-block').forEach(function (block) {
+                var editor = block.monacoEditor;
+                if (!editor) return;
+                var container = editor.getContainerDomNode();
+                container.style.height = editor.getContentHeight() + 'px';
+                editor.layout();
+            });
+        });
+    });
+</script>
 {% endblock %}

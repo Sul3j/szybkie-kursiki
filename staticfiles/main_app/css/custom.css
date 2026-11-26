@@ -2577,13 +2577,30 @@ body.menu-open {
 }
 
 .footer-links a {
-    color: var(--gray);
+    color: var(--primary);
     text-decoration: none;
+    font-weight: 500;
+    position: relative;
     transition: color 0.3s ease;
 }
 
+.footer-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s ease;
+}
+
 .footer-links a:hover {
-    color: var(--primary);
+    color: var(--accent);
+}
+
+.footer-links a:hover::after {
+    width: 100%;
 }
 
 .heart {
@@ -2938,11 +2955,15 @@ body.menu-open {
 }
 
 .dark-mode .footer-links a {
-    color: var(--text-secondary);
+    color: #4895ef;
 }
 
 .dark-mode .footer-links a:hover {
-    color: #4895ef;
+    color: #4cc9f0;
+}
+
+.dark-mode .footer-links a::after {
+    background: linear-gradient(90deg, #4895ef, #4cc9f0);
 }
 
 .dark-mode .mission {

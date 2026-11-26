@@ -14,9 +14,8 @@
             // Check if dark mode is active - check both body and html
             const isDarkMode = document.body.classList.contains('dark-mode') ||
                               document.documentElement.classList.contains('dark-mode');
-            const theme = isDarkMode ? 'vs-dark' : 'vs';
-
-            console.log('Monaco initializing with theme:', theme, 'isDarkMode:', isDarkMode);
+            defineThemes();
+            const theme = isDarkMode ? 'kursiki-dark' : 'kursiki-light';
 
             // Find all Monaco code blocks
             const codeBlocks = document.querySelectorAll('.monaco-code-block');
@@ -25,8 +24,8 @@
                 const language = block.getAttribute('data-language') || 'plaintext';
                 const code = block.getAttribute('data-code') || '';
 
-                // Decode HTML entities
-                const decodedCode = decodeHTMLEntities(code);
+                // Decode HTML entities, bez pustych linii na końcu
+                const decodedCode = decodeHTMLEntities(code).replace(/\s+$/, '');
 
                 // Create container with unique ID
                 const editorId = `monaco-editor-${index}`;
@@ -40,13 +39,14 @@
                     containerClass += ' two-lines';
                 }
 
-                block.innerHTML = `<div id="${editorId}" class="${containerClass}"></div>`;
+                block.innerHTML = `<div class="code-header"><span class="code-lang">${languageLabel(language)}</span></div>` +
+                    `<div id="${editorId}" class="${containerClass}"></div>`;
 
                 // Get the container
                 const container = document.getElementById(editorId);
 
                 // Adjust height based on line count
-                const lineHeight = 22;  // Increased to match Monaco's actual line height
+                const lineHeight = 24;
                 let calculatedHeight;
                 if (lineCount === 1) {
                     calculatedHeight = 55;  // Compact for single line with padding
@@ -71,17 +71,22 @@
                     scrollBeyondLastLine: false,
                     lineNumbers: 'on',
                     glyphMargin: false,
-                    folding: true,
-                    lineDecorationsWidth: 0,
+                    folding: false,
+                    lineDecorationsWidth: 14,
                     lineNumbersMinChars: 3,
+                    guides: { indentation: true },
+                    stickyScroll: { enabled: false },
+                    domReadOnly: true,
                     renderLineHighlight: 'none',
                     overviewRulerLanes: 0,
                     hideCursorInOverviewRuler: true,
                     overviewRulerBorder: false,
                     automaticLayout: true,
-                    fontSize: 14,
+                    fontSize: 15,
+                    lineHeight: 24,
+                    padding: { top: 14, bottom: 14 },
                     fontFamily: "'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace",
-                    fontLigatures: true,
+                    fontLigatures: false,
                     contextmenu: false,
                     wordWrap: 'off',
                     // Completely disable vertical scrolling to prevent scroll blocking
@@ -127,6 +132,79 @@
         });
     }
 
+    const LANGUAGE_LABELS = {
+        sql: 'SQL', mysql: 'SQL', csharp: 'C#', cpp: 'C++', c: 'C', python: 'Python',
+        javascript: 'JavaScript', typescript: 'TypeScript', html: 'HTML', css: 'CSS',
+        php: 'PHP', shell: 'Terminal', bash: 'Terminal', powershell: 'PowerShell',
+        json: 'JSON', xml: 'XML', yaml: 'YAML', java: 'Java', markdown: 'Markdown',
+        dockerfile: 'Dockerfile', ini: 'Konfiguracja', plaintext: 'Tekst'
+    };
+
+    function languageLabel(language) {
+        return LANGUAGE_LABELS[language] || (language || 'kod').toUpperCase();
+    }
+
+    let themesDefined = false;
+    function defineThemes() {
+        if (themesDefined) return;
+        themesDefined = true;
+        monaco.editor.defineTheme('kursiki-light', {
+            base: 'vs',
+            inherit: true,
+            rules: [
+                { token: 'comment', foreground: '6a737d', fontStyle: 'italic' },
+                { token: 'keyword', foreground: 'cf222e' },
+                { token: 'operator.sql', foreground: 'cf222e' },
+                { token: 'string', foreground: '0a3069' },
+                { token: 'number', foreground: '0550ae' },
+                { token: 'type', foreground: '8250df' },
+                { token: 'predefined', foreground: '0550ae' },
+                { token: 'tag', foreground: '116329' },
+                { token: 'attribute.name', foreground: '0550ae' },
+                { token: 'attribute.value', foreground: '0a3069' },
+                { token: 'delimiter', foreground: '24292f' },
+                { token: 'identifier', foreground: '24292f' },
+                { token: 'variable', foreground: '953800' }
+            ],
+            colors: {
+                'editor.background': '#f8fafc',
+                'editor.foreground': '#24292f',
+                'editorLineNumber.foreground': '#a0aec0',
+                'editorLineNumber.activeForeground': '#64748b',
+                'editorIndentGuide.background1': '#e2e8f0',
+                'editor.selectionBackground': '#c7d2fe',
+                'editor.inactiveSelectionBackground': '#e0e7ff'
+            }
+        });
+        monaco.editor.defineTheme('kursiki-dark', {
+            base: 'vs-dark',
+            inherit: true,
+            rules: [
+                { token: 'comment', foreground: '8b949e', fontStyle: 'italic' },
+                { token: 'keyword', foreground: 'ff7b72' },
+                { token: 'operator.sql', foreground: 'ff7b72' },
+                { token: 'string', foreground: 'a5d6ff' },
+                { token: 'number', foreground: '79c0ff' },
+                { token: 'type', foreground: 'd2a8ff' },
+                { token: 'predefined', foreground: '79c0ff' },
+                { token: 'tag', foreground: '7ee787' },
+                { token: 'attribute.name', foreground: '79c0ff' },
+                { token: 'attribute.value', foreground: 'a5d6ff' },
+                { token: 'delimiter', foreground: 'c9d1d9' },
+                { token: 'identifier', foreground: 'e6edf3' },
+                { token: 'variable', foreground: 'ffa657' }
+            ],
+            colors: {
+                'editor.background': '#0f172a',
+                'editor.foreground': '#e6edf3',
+                'editorLineNumber.foreground': '#475569',
+                'editorLineNumber.activeForeground': '#94a3b8',
+                'editorIndentGuide.background1': '#1e293b',
+                'editor.selectionBackground': '#334155'
+            }
+        });
+    }
+
     // Decode HTML entities
     function decodeHTMLEntities(text) {
         const textarea = document.createElement('textarea');
@@ -138,27 +216,29 @@
     function addCopyButton(block, code) {
         const copyBtn = document.createElement('button');
         copyBtn.className = 'monaco-copy-btn';
-        copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
-        copyBtn.setAttribute('aria-label', 'Copy code');
+        const idle = '<i class="far fa-copy"></i><span>Kopiuj</span>';
+        copyBtn.type = 'button';
+        copyBtn.innerHTML = idle;
+        copyBtn.setAttribute('aria-label', 'Kopiuj kod');
 
         copyBtn.addEventListener('click', function() {
             navigator.clipboard.writeText(code).then(() => {
-                copyBtn.innerHTML = '<i class="fas fa-check"></i>';
+                copyBtn.innerHTML = '<i class="fas fa-check"></i><span>Skopiowano</span>';
                 copyBtn.classList.add('copied');
                 setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    copyBtn.innerHTML = idle;
                     copyBtn.classList.remove('copied');
                 }, 2000);
             }).catch(err => {
                 console.error('Failed to copy:', err);
-                copyBtn.innerHTML = '<i class="fas fa-times"></i>';
+                copyBtn.innerHTML = '<i class="fas fa-xmark"></i><span>Błąd</span>';
                 setTimeout(() => {
-                    copyBtn.innerHTML = '<i class="fas fa-copy"></i>';
+                    copyBtn.innerHTML = idle;
                 }, 2000);
             });
         });
 
-        block.appendChild(copyBtn);
+        (block.querySelector('.code-header') || block).appendChild(copyBtn);
     }
 
     // Observe theme changes and update Monaco editors
@@ -168,9 +248,7 @@
                 if (mutation.attributeName === 'class') {
                     const isDarkMode = document.body.classList.contains('dark-mode') ||
                                       document.documentElement.classList.contains('dark-mode');
-                    const theme = isDarkMode ? 'vs-dark' : 'vs';
-
-                    console.log('Theme changed to:', theme);
+                    const theme = isDarkMode ? 'kursiki-dark' : 'kursiki-light';
 
                     // Update all editors
                     document.querySelectorAll('.monaco-code-block').forEach(block => {

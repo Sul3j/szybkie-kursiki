@@ -291,6 +291,11 @@ class PracticalTask(models.Model):
 
     solution_markdown = models.TextField(blank=True, verbose_name="Rozwiązanie (Markdown)")
     solution_html = models.TextField(editable=False, blank=True, verbose_name="Rozwiązanie (HTML)")
+    solution_visible = models.BooleanField(
+        default=False,
+        verbose_name="Rozwiązanie widoczne dla uczniów",
+        help_text="Domyślnie rozwiązanie jest zablokowane. Zaznacz, aby uczniowie mogli je zobaczyć."
+    )
 
     class Meta:
         verbose_name = "Zadanie praktyczne"

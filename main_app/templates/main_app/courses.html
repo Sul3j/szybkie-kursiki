@@ -1,6 +1,8 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block title %}Kursy – Szybkie Kursiki{% endblock %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/courses.css' %}">
 {% endblock %}
@@ -16,33 +18,29 @@
         </div>
 
         <div class="filter-container scroll-reveal">
-            <div class="filter-wrapper">
-                <div class="search-section">
-                    <div class="filter-section-title">
-                        <i class="fas fa-search"></i>
-                        Wyszukaj kurs
-                    </div>
-                    <div class="search-box">
-                        <input type="text" id="searchInput" placeholder="Wpisz nazwę kursu lub technologię...">
-                        <i class="fas fa-search"></i>
-                    </div>
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                    <input type="search" id="searchInput" placeholder="Szukaj kursu, np. Python, SQL, Git…" aria-label="Szukaj kursu" autocomplete="off">
+                    <button type="button" class="search-clear" id="searchClear" aria-label="Wyczyść wyszukiwanie" hidden>
+                        <i class="fas fa-xmark"></i>
+                    </button>
                 </div>
+                <p class="filter-results" id="filterResults" aria-live="polite"></p>
+            </div>
 
-                <div class="filter-section">
-                    <div class="filter-section-title">
-                        <i class="fas fa-filter"></i>
-                        Kategorie
-                    </div>
-                    <div class="filter-tags">
-                        <button class="filter-tag active" data-filter="all"><span>Wszystkie</span></button>
-                        {% for tag in tags %}
-                        <button class="filter-tag" data-filter="{{ tag.slug }}"><span>{{ tag.name }}</span></button>
-                        {% endfor %}
-                    </div>
-                </div>
+            <div class="filter-tags" role="group" aria-label="Kategorie">
+                <button type="button" class="filter-tag active" data-filter="all" aria-pressed="true">
+                    <span>Wszystkie</span><span class="filter-count">{{ courses|length }}</span>
+                </button>
+                {% for tag in tags %}
+                <button type="button" class="filter-tag" data-filter="{{ tag.slug }}" aria-pressed="false">
+                    <span>{{ tag.name }}</span><span class="filter-count">{{ tag.active_count }}</span>
+                </button>
+                {% endfor %}
             </div>
         </div>
-        
+
         <div class="courses-grid">
             {% for course in courses %}
             <div class="course-card scroll-reveal" data-tags="{% for tag in course.tags.all %}{{ tag.slug }} {% endfor %}">

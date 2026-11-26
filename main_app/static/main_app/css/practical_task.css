@@ -695,6 +695,46 @@
     box-shadow: 0 4px 12px rgba(46, 196, 182, 0.3);
 }
 
+/* Rozwiązanie zwinięte pod <details> */
+details.task-solution > summary {
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    color: var(--task-success);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+details.task-solution > summary::-webkit-details-marker {
+    display: none;
+}
+
+details.task-solution > summary::before {
+    content: '▸';
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+details.task-solution[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+details.task-solution > summary:focus-visible {
+    outline: 3px solid var(--task-success);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+details.task-solution[open] > summary {
+    margin-bottom: 1rem;
+}
+
+.task-solution-note {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
 .task-actions {
     display: flex;
     justify-content: center;
@@ -1160,4 +1200,131 @@
         padding: 0.8rem 1.5rem;
         font-size: 0.95rem;
     }
+}
+/* =====================================================================
+   Czytelne tła sekcji zadania (instrukcje, przykład, wskazówki, rozwiązanie)
+   Jednolite kolory zamiast półprzezroczystych + jawny kolor tekstu,
+   nagłówków, kodu i linków. Kontrast tekstu > 7:1 w obu trybach.
+   ===================================================================== */
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) {
+    --box-bg: #ffffff;
+    --box-text: #1f2937;
+    --box-heading: #111827;
+    --box-accent: #4361ee;
+    --box-code-bg: rgba(15, 23, 42, 0.07);
+    background: var(--box-bg);
+    color: var(--box-text);
+    border: 1px solid color-mix(in srgb, var(--box-accent) 30%, transparent);
+    border-left: 5px solid var(--box-accent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+.task-content .task-instructions { --box-bg: #eef1fd; --box-text: #1a202c; --box-heading: #3046c9; --box-accent: #4361ee; }
+.task-content .task-example      { --box-bg: #f2effb; --box-text: #1a202c; --box-heading: #3a0ca3; --box-accent: #3a0ca3; }
+.task-content .task-hints        { --box-bg: #ebf4fe; --box-text: #1a202c; --box-heading: #1d5fa8; --box-accent: #4895ef; }
+.task-content .task-solution     { --box-bg: #f2effb; --box-text: #1a202c; --box-heading: #3a0ca3; --box-accent: #3a0ca3; }
+
+/* Etykiety w lewym górnym rogu w kolorze ramki */
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution)::before {
+    background: linear-gradient(135deg, var(--gradient-start, #4361ee), var(--gradient-end, #3a0ca3));
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.18);
+}
+
+/* Tekst wewnątrz ramek */
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) :is(p, li, td, th, strong, em) {
+    color: inherit;
+}
+
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) :is(h2, h3, h4) {
+    color: var(--box-heading);
+    border-bottom-color: color-mix(in srgb, var(--box-accent) 25%, transparent);
+}
+
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) h3::before {
+    background: var(--box-accent);
+}
+
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) :not(pre) > code {
+    background: var(--box-code-bg);
+    color: var(--box-heading);
+    padding: 0.1em 0.4em;
+    border-radius: 5px;
+    font-size: 0.92em;
+}
+
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) a {
+    color: var(--box-heading);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) li::marker {
+    color: var(--box-accent);
+    font-weight: 700;
+}
+
+/* Tryb ciemny: ciemne, nasycone tła i jasny tekst */
+.dark-mode .task-content :is(.task-instructions, .task-example, .task-hints, .task-solution) {
+    --box-code-bg: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dark-mode .task-content .task-instructions { --box-bg: #18233f; --box-text: #f8f9fa; --box-heading: #8fbcf5; --box-accent: #4895ef; }
+.dark-mode .task-content .task-example      { --box-bg: #1c1f45; --box-text: #f8f9fa; --box-heading: #a5b4fc; --box-accent: #4361ee; }
+.dark-mode .task-content .task-hints        { --box-bg: #112d3d; --box-text: #f8f9fa; --box-heading: #7fdcf5; --box-accent: #4cc9f0; }
+.dark-mode .task-content .task-solution     { --box-bg: #1c1f45; --box-text: #f8f9fa; --box-heading: #a5b4fc; --box-accent: #4361ee; }
+
+.dark-mode .task-content :is(.task-instructions, .task-example, .task-hints, .task-solution)::before {
+    background: linear-gradient(135deg, #4361ee, #3a0ca3);
+    color: #ffffff;
+}
+
+/* Rozwiązanie: nagłówek rozwijania w kolorze sekcji */
+.task-content details.task-solution > summary {
+    color: var(--box-heading);
+}
+
+/* Rozwiązanie zablokowane */
+.task-content .task-solution--locked {
+    --box-bg: #f3f4f6;
+    --box-text: #374151;
+    --box-heading: #111827;
+    --box-accent: #6b7280;
+}
+
+.task-content .task-solution--locked p {
+    margin: 0;
+}
+
+.task-content .task-solution--locked .fa-lock {
+    margin-right: 0.35rem;
+}
+
+.dark-mode .task-content .task-solution--locked {
+    --box-bg: #1f2937;
+    --box-text: #e5e7eb;
+    --box-heading: #f9fafb;
+    --box-accent: #9ca3af;
+}
+
+/* Informacja dla administratora o podglądzie zablokowanego rozwiązania */
+.task-solution-admin {
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: #fef3c7;
+    color: #78350f;
+    font-size: 0.9rem;
+}
+
+.dark-mode .task-solution-admin {
+    background: #3b2a0a;
+    color: #fde68a;
+}
+
+.task-content .task-solution-note {
+    opacity: 1;
+    font-size: 0.95rem;
 }

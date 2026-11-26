@@ -1,44 +1,89 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block title %}{{ lesson.title }} – {{ course.title }} – Szybkie Kursiki{% endblock %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
 {% endblock %}
 
 {% block content %}
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgress"></div></div>
+
 <section class="lesson-detail">
     <div class="container">
-        <article class="lesson-content">
-            {% if lesson.content_markdown %}
-                <div class="markdown-content">
-                    {{ lesson.content_html|safe }}
-                </div>
-            {% else %}
-                <div class="no-content">
-                    <p>Materiały do tej lekcji są w przygotowaniu.</p>
-                </div>
-            {% endif %}
+        <div class="lesson-layout">
+            <article class="lesson-content">
+                <nav class="lesson-breadcrumb" aria-label="Okruszki">
+                    <a href="{% url 'course_lessons' course.slug %}"><i class="fas fa-arrow-left"></i> {{ course.title }}</a>
+                    <span class="lesson-breadcrumb-count">Lekcja {{ lesson_number }} z {{ lessons_total }}</span>
+                </nav>
 
-            <div class="lesson-navigation">
-                <a href="{% url 'course_lessons' course.slug %}" class="btn btn-outline">
-                    <i class="fas fa-list"></i> Wróć do spisu lekcji
-                </a>
-                {% if lesson.practicaltask %}
-                    <a href="{% url 'practical_task_detail' course.slug lesson.slug %}" class="btn btn-primary">
-                        <i class="fas fa-code"></i> Zadanie praktyczne
-                    </a>
+                {% if lesson.content_markdown %}
+                    <div class="markdown-content" id="lessonBody">
+                        {{ lesson.content_html|safe }}
+                    </div>
+                {% else %}
+                    <h1 class="lesson-fallback-title">{{ lesson.title }}</h1>
+                    <div class="no-content">
+                        <p>Materiały do tej lekcji są w przygotowaniu.</p>
+                    </div>
                 {% endif %}
-                {% if lesson.quiz %}
-                    <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="btn btn-primary">
-                        <i class="fas fa-question-circle"></i> Rozwiąż quiz
-                    </a>
+
+                {% if lesson.practicaltask or lesson.quiz %}
+                <div class="lesson-practice">
+                    <div class="lesson-practice-text">
+                        <strong>Sprawdź się</strong>
+                        <span>Utrwal materiał z tej lekcji.</span>
+                    </div>
+                    <div class="lesson-practice-actions">
+                        {% if lesson.practicaltask %}
+                            <a href="{% url 'practical_task_detail' course.slug lesson.slug %}" class="btn btn-primary">
+                                <i class="fas fa-code"></i> Zadanie praktyczne
+                            </a>
+                        {% endif %}
+                        {% if lesson.quiz %}
+                            <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="btn btn-primary">
+                                <i class="fas fa-circle-question"></i> Rozwiąż quiz
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
                 {% endif %}
-            </div>
-        </article>
+
+                <nav class="lesson-pager" aria-label="Nawigacja między lekcjami">
+                    {% if prev_lesson %}
+                    <a href="{% url 'lesson_detail' course.slug prev_lesson.slug %}" class="lesson-pager-link prev">
+                        <span class="lesson-pager-label"><i class="fas fa-arrow-left"></i> Poprzednia</span>
+                        <span class="lesson-pager-title">{{ prev_lesson.title }}</span>
+                    </a>
+                    {% else %}<span></span>{% endif %}
+                    {% if next_lesson %}
+                    <a href="{% url 'lesson_detail' course.slug next_lesson.slug %}" class="lesson-pager-link next">
+                        <span class="lesson-pager-label">Następna <i class="fas fa-arrow-right"></i></span>
+                        <span class="lesson-pager-title">{{ next_lesson.title }}</span>
+                    </a>
+                    {% else %}
+                    <a href="{% url 'course_lessons' course.slug %}" class="lesson-pager-link next">
+                        <span class="lesson-pager-label">Koniec kursu <i class="fas fa-flag-checkered"></i></span>
+                        <span class="lesson-pager-title">Wróć do spisu lekcji</span>
+                    </a>
+                    {% endif %}
+                </nav>
+            </article>
+
+            <aside class="lesson-toc" id="lessonToc" hidden>
+                <div class="lesson-toc-inner">
+                    <p class="lesson-toc-title">Na tej stronie</p>
+                    <ol class="lesson-toc-list" id="lessonTocList"></ol>
+                </div>
+            </aside>
+        </div>
     </div>
 </section>
 {% endblock %}
 
 {% block extra_js %}
 <script src="{% static 'main_app/js/lesson-detail.js' %}"></script>
+<script src="{% static 'main_app/js/lesson-reading.js' %}" defer></script>
 {% endblock %}

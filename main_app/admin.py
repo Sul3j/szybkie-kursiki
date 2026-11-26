@@ -117,7 +117,7 @@ class PracticalTaskInline(admin.StackedInline):
             'classes': ('collapse',)
         }),
         ('Rozwiązanie', {
-            'fields': ('solution_markdown',),
+            'fields': ('solution_visible', 'solution_markdown'),
             'classes': ('collapse',)
         }),
     )
@@ -369,9 +369,11 @@ class QuizAdmin(admin.ModelAdmin):
         return super().change_view(request, object_id, form_url, extra_context=extra_context)
 
 class PracticalTaskAdmin(admin.ModelAdmin):
-    list_display = ('title', 'lesson', 'has_sections')
+    list_display = ('title', 'lesson', 'has_sections', 'solution_visible')
+    list_editable = ('solution_visible',)
     search_fields = ('title', 'lesson__title', 'lesson__course__title')
-    list_filter = ('lesson__course',)
+    list_filter = ('lesson__course', 'solution_visible')
+    actions = ('odblokuj_rozwiazania', 'zablokuj_rozwiazania')
     prepopulated_fields = {'slug': ('title',)}
     list_per_page = 20
     readonly_fields = (
@@ -406,11 +408,21 @@ class PracticalTaskAdmin(admin.ModelAdmin):
             'description': 'Wskazówki pomagające w rozwiązaniu zadania'
         }),
         ('Rozwiązanie (Markdown)', {
-            'fields': ('solution_markdown', 'solution_html'),
+            'fields': ('solution_visible', 'solution_markdown', 'solution_html'),
             'classes': ('collapse',),
-            'description': 'Pełne rozwiązanie zadania'
+            'description': 'Pełne rozwiązanie zadania. Uczniowie zobaczą je dopiero po zaznaczeniu „Rozwiązanie widoczne dla uczniów”.'
         }),
     )
+
+    @admin.action(description='Odblokuj rozwiązania (widoczne dla uczniów)')
+    def odblokuj_rozwiazania(self, request, queryset):
+        n = queryset.update(solution_visible=True)
+        self.message_user(request, f'Odblokowano rozwiązania w {n} zadaniach.', messages.SUCCESS)
+
+    @admin.action(description='Zablokuj rozwiązania (ukryte przed uczniami)')
+    def zablokuj_rozwiazania(self, request, queryset):
+        n = queryset.update(solution_visible=False)
+        self.message_user(request, f'Zablokowano rozwiązania w {n} zadaniach.', messages.SUCCESS)
 
     def has_sections(self, obj):
         sections = []

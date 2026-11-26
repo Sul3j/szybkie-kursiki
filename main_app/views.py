@@ -6,6 +6,7 @@ from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.text import slugify
+from django.db.models import Count, Q
 from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
 
 logger = logging.getLogger(__name__)
@@ -59,7 +60,10 @@ def home(request):
 
 def courses(request):
     active_courses = Course.objects.filter(is_active=True).prefetch_related('tags')
-    all_tags = Tag.objects.all()
+    # tylko tagi używane przez aktywne kursy (bez pozostałości po kursach testowych)
+    all_tags = Tag.objects.annotate(
+        active_count=Count('course', filter=Q(course__is_active=True))
+    ).filter(active_count__gt=0)
     
     return render(request, 'main_app/courses.html', {
         'courses': active_courses,
@@ -106,9 +110,20 @@ def lesson_detail(request, course_slug, lesson_slug):
         slug=lesson_slug,
         course__is_active=True
     )
+    siblings = list(
+        Lesson.objects.filter(course=lesson.course).only('id', 'title', 'slug', 'order')
+    )
+    index = next((i for i, l in enumerate(siblings) if l.id == lesson.id), 0)
+    prev_lesson = siblings[index - 1] if index > 0 else None
+    next_lesson = siblings[index + 1] if index + 1 < len(siblings) else None
+
     return render(request, 'main_app/lesson_detail.html', {
         'course': lesson.course,
         'lesson': lesson,
+        'lesson_number': index + 1,
+        'lessons_total': len(siblings),
+        'prev_lesson': prev_lesson,
+        'next_lesson': next_lesson,
         'is_home_page': False
     })
 

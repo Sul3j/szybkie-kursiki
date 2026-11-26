@@ -1,153 +1,114 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block title %}Wynik quizu: {{ quiz.title }} – Szybkie Kursiki{% endblock %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/quiz.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="quiz-result">
-    <div class="container">
+<section class="quiz-page">
+    <div class="quiz-container">
 
-        <div class="quiz-header scroll-reveal">
-            <div class="quiz-header-content">
-                <div class="quiz-header-icon">
-                    <i class="{{ course.icon }}"></i>
-                </div>
-                <h1>{{ quiz.title }} - Wyniki</h1>
-                {% if quiz.description %}
-                <p class="quiz-description">{{ quiz.description }}</p>
-                {% endif %}
-                <div class="quiz-meta">
-                    <span class="quiz-badge"><i class="fas fa-book"></i> {{ course.title }}</span>
-                    <span class="quiz-badge"><i class="fas fa-graduation-cap"></i> {{ lesson.title }}</span>
+        <header class="quiz-head">
+            <a class="quiz-back" href="{% url 'lesson_detail' course.slug lesson.slug %}">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji: {{ lesson.title }}
+            </a>
+            <p class="quiz-kicker">
+                <i class="{{ course.icon }}" aria-hidden="true"></i> {{ course.title }} · Wynik quizu
+            </p>
+            <h1 class="quiz-title">{{ quiz.title }}</h1>
+        </header>
+
+        <div class="score {% if score >= 90 %}score--great{% elif score >= 70 %}score--good{% elif score >= 50 %}score--ok{% else %}score--low{% endif %}">
+            <div class="score-ring" style="--score: {{ score }};" role="img" aria-label="Wynik: {{ score }} procent">
+                <span class="score-ring-value">{{ score }}<small>%</small></span>
+            </div>
+            <div class="score-body">
+                <p class="score-main">{{ correct_answers }} z {{ total_questions }} poprawnych odpowiedzi</p>
+                <p class="score-msg">
+                    {% if score >= 90 %}
+                    <i class="fas fa-trophy" aria-hidden="true"></i> Doskonały wynik! Materiał masz opanowany.
+                    {% elif score >= 70 %}
+                    <i class="fas fa-star" aria-hidden="true"></i> Bardzo dobrze! Przejrzyj tylko błędne odpowiedzi.
+                    {% elif score >= 50 %}
+                    <i class="fas fa-thumbs-up" aria-hidden="true"></i> Nieźle. Wróć do lekcji i spróbuj jeszcze raz.
+                    {% else %}
+                    <i class="fas fa-book-open" aria-hidden="true"></i> Warto powtórzyć materiał z lekcji i podejść ponownie.
+                    {% endif %}
+                </p>
+                <ul class="score-stats">
+                    <li class="stat stat--ok"><i class="fas fa-check" aria-hidden="true"></i> Poprawne: <strong>{{ correct_answers }}</strong></li>
+                    <li class="stat stat--bad"><i class="fas fa-xmark" aria-hidden="true"></i> Błędne lub pominięte: <strong>{{ incorrect_answers }}</strong></li>
+                </ul>
+                <div class="score-actions">
+                    <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="quiz-btn quiz-btn--primary">
+                        <i class="fas fa-rotate-right" aria-hidden="true"></i> Spróbuj ponownie
+                    </a>
+                    <a href="{% url 'lesson_detail' course.slug lesson.slug %}" class="quiz-btn quiz-btn--ghost">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji
+                    </a>
                 </div>
             </div>
         </div>
 
-        <div class="score-container scroll-reveal">
-            <div class="score-card">
-                <div class="score-value">{{ correct_answers }}/{{ total_questions }}</div>
-                <div class="score-text">poprawnych odpowiedzi</div>
-                
-                <div class="score-percentage">
-                    <span>{{ score }}%</span>
-                    <div class="progress-circle">
-                        <svg viewBox="0 0 120 120">
-                            <circle class="progress-background" cx="60" cy="60" r="54" />
-                            <circle class="progress-bar" cx="60" cy="60" r="54" 
-                                    stroke-dasharray="339.292" 
-                                    data-score="{{ score }}"
-                        </svg>
-                        <div class="progress-center"></div>
-                    </div>
-                </div>
-                
-                <div class="score-message">
-                    {% if score >= 90 %}
-                    <i class="fas fa-trophy"></i> Doskonały wynik! Jesteś mistrzem!
-                    {% elif score >= 70 %}
-                    <i class="fas fa-star"></i> Bardzo dobry wynik! Tak trzymaj!
-                    {% elif score >= 50 %}
-                    <i class="fas fa-thumbs-up"></i> Dobry wynik! Możesz jeszcze lepiej!
+        <h2 class="results-title">Odpowiedzi</h2>
+
+        <ol class="quiz-questions">
+            {% for result in results %}
+            <li class="q-card r-card {% if result.is_correct %}r-card--ok{% elif result.selected_answer %}r-card--bad{% else %}r-card--empty{% endif %}">
+                <div class="r-head">
+                    <span class="q-number">Pytanie {{ forloop.counter }} z {{ total_questions }}</span>
+                    {% if result.is_correct %}
+                    <span class="r-badge r-badge--ok"><i class="fas fa-check" aria-hidden="true"></i> Poprawnie</span>
+                    {% elif result.selected_answer %}
+                    <span class="r-badge r-badge--bad"><i class="fas fa-xmark" aria-hidden="true"></i> Błędnie</span>
                     {% else %}
-                    <i class="fas fa-lightbulb"></i> Warto powtórzyć materiał. Spróbuj ponownie!
+                    <span class="r-badge r-badge--empty"><i class="fas fa-minus" aria-hidden="true"></i> Brak odpowiedzi</span>
                     {% endif %}
                 </div>
-            </div>
-        </div>
+                <div class="q-text">{{ result.question.text_html|safe }}</div>
 
-        <div class="results-summary scroll-reveal">
-            <div class="summary-card correct">
-                <div class="summary-icon">
-                    <i class="fas fa-check-circle"></i>
-                </div>
-                <div class="summary-content">
-                    <div class="summary-count">{{ correct_answers }}</div>
-                    <div class="summary-label">Poprawne</div>
-                </div>
-            </div>
-
-            <div class="summary-card incorrect">
-                <div class="summary-icon">
-                    <i class="fas fa-times-circle"></i>
-                </div>
-                <div class="summary-content">
-                    <div class="summary-count">{{ incorrect_answers }}</div>
-                    <div class="summary-label">Błędne</div>
-                </div>
-            </div>
-
-            <div class="summary-card total">
-                <div class="summary-icon">
-                    <i class="fas fa-question-circle"></i>
-                </div>
-                <div class="summary-content">
-                    <div class="summary-count">{{ total_questions }}</div>
-                    <div class="summary-label">Wszystkie</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="results-list">
-            <h2 class="section-title scroll-reveal">
-                <i class="fas fa-list-check"></i> Szczegółowe wyniki
-                <span>Sprawdź, gdzie popełniłeś błędy</span>
-            </h2>
-            
-            {% for result in results %}
-            <div class="question-result">
-                <div class="question-header">
-                    <div class="question-status {% if result.is_correct %}correct{% else %}incorrect{% endif %}">
-                        {% if result.is_correct %}
-                        <i class="fas fa-check"></i>
-                        {% else %}
-                        <i class="fas fa-xmark"></i>
-                        {% endif %}
-                    </div>
-                    <div class="question-text-result">
-                        <span class="question-number">{{ forloop.counter }}.</span>
-                        <div class="question-content">{{ result.question.text_html|safe }}</div>
-                    </div>
-                </div>
-                
-                <div class="answers-result">
+                <ul class="q-answers r-answers">
                     {% for answer in result.question.answers.all %}
-                    <div class="answer-result {% if answer == result.selected_answer and not answer.is_correct %}incorrect{% endif %} {% if answer == result.correct_answer %}correct{% endif %}">
-                        <div class="answer-icon">
-                            {% if answer == result.selected_answer and not answer.is_correct %}
-                            <i class="fas fa-times"></i>
-                            {% elif answer == result.correct_answer %}
-                            <i class="fas fa-check"></i>
-                            {% endif %}
-                        </div>
-                        <div class="answer-content">
-                            <span class="answer-text">{{ answer.text }}</span>
-                        </div>
-                    </div>
+                    {% if answer == result.correct_answer %}
+                    <li class="r-option r-option--correct">
+                        <span class="q-letter" aria-hidden="true"></span>
+                        <span class="q-answer">{{ answer.text }}</span>
+                        <span class="r-tag r-tag--ok"><i class="fas fa-check" aria-hidden="true"></i> {% if answer == result.selected_answer %}Twoja odpowiedź – poprawna{% else %}Poprawna odpowiedź{% endif %}</span>
+                    </li>
+                    {% elif answer == result.selected_answer %}
+                    <li class="r-option r-option--wrong">
+                        <span class="q-letter" aria-hidden="true"></span>
+                        <span class="q-answer">{{ answer.text }}</span>
+                        <span class="r-tag r-tag--bad"><i class="fas fa-xmark" aria-hidden="true"></i> Twoja odpowiedź</span>
+                    </li>
+                    {% else %}
+                    <li class="r-option">
+                        <span class="q-letter" aria-hidden="true"></span>
+                        <span class="q-answer">{{ answer.text }}</span>
+                    </li>
+                    {% endif %}
                     {% endfor %}
-                </div>
-                
+                </ul>
+
                 {% if not result.is_correct and result.question.explanation %}
-                <div class="explanation-box">
-                    <div class="explanation-icon">
-                        <i class="fas fa-lightbulb"></i>
-                    </div>
-                    <div class="explanation-text">
-                        {{ result.question.explanation|linebreaksbr }}
-                    </div>
+                <div class="r-explain">
+                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                    <p>{{ result.question.explanation|linebreaksbr }}</p>
                 </div>
                 {% endif %}
-            </div>
+            </li>
             {% endfor %}
-        </div>
-        
-        <div class="quiz-actions scroll-reveal">
-            <a href="{% url 'lesson_detail' course.slug lesson.slug %}" class="btn btn-outline">
-                <i class="fas fa-arrow-left"></i> Wróć do lekcji
+        </ol>
+
+        <div class="score-actions score-actions--bottom">
+            <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="quiz-btn quiz-btn--primary">
+                <i class="fas fa-rotate-right" aria-hidden="true"></i> Spróbuj ponownie
             </a>
-            <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="btn btn-primary">
-                <i class="fas fa-redo"></i> Spróbuj ponownie
+            <a href="{% url 'lesson_detail' course.slug lesson.slug %}" class="quiz-btn quiz-btn--ghost">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji
             </a>
         </div>
     </div>

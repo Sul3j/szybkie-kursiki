@@ -3,20 +3,48 @@ document.addEventListener('DOMContentLoaded', function() {
     const filterTags = document.querySelectorAll('.filter-tag');
     const courseCards = document.querySelectorAll('.course-card');
     
+    const searchClear = document.getElementById('searchClear');
+    const resultsLabel = document.getElementById('filterResults');
+
+    function coursesWord(n) {
+        if (n === 1) return 'kurs';
+        const d = n % 10, h = n % 100;
+        return (d >= 2 && d <= 4 && (h < 12 || h > 14)) ? 'kursy' : 'kursów';
+    }
+
     if (searchInput) {
         searchInput.addEventListener('input', filterCourses);
+        searchInput.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+                filterCourses();
+            }
+        });
     }
-    
+
+    if (searchClear) {
+        searchClear.addEventListener('click', () => {
+            searchInput.value = '';
+            filterCourses();
+            searchInput.focus();
+        });
+    }
+
     filterTags.forEach(tag => {
         tag.addEventListener('click', function() {
-            filterTags.forEach(t => t.classList.remove('active'));
+            filterTags.forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-pressed', 'false');
+            });
             this.classList.add('active');
+            this.setAttribute('aria-pressed', 'true');
             filterCourses();
         });
     });
-    
+
     function filterCourses() {
-        const searchTerm = searchInput ? searchInput.value.toLowerCase() : '';
+        const searchTerm = searchInput ? searchInput.value.trim().toLowerCase() : '';
+        if (searchClear) searchClear.hidden = searchTerm === '';
         const activeFilter = document.querySelector('.filter-tag.active').dataset.filter;
         
         let visibleCount = 0;
@@ -24,14 +52,17 @@ document.addEventListener('DOMContentLoaded', function() {
         courseCards.forEach(card => {
             const title = card.querySelector('.course-title').textContent.toLowerCase();
             const description = card.querySelector('.course-description').textContent.toLowerCase();
-            const tags = card.dataset.tags.toLowerCase();
-            
-            const matchesSearch = title.includes(searchTerm) || 
-                                description.includes(searchTerm) || 
-                                tags.includes(searchTerm);
-            
-            const matchesFilter = activeFilter === 'all' || 
-                                tags.includes(activeFilter);
+            const tagSlugs = card.dataset.tags.toLowerCase().split(/\s+/).filter(Boolean);
+            const tagNames = Array.from(card.querySelectorAll('.course-tags .tag'))
+                .map(t => t.textContent.trim().toLowerCase()).join(' ');
+
+            const matchesSearch = title.includes(searchTerm) ||
+                                description.includes(searchTerm) ||
+                                tagNames.includes(searchTerm) ||
+                                tagSlugs.some(slug => slug.includes(searchTerm));
+
+            const matchesFilter = activeFilter === 'all' ||
+                                tagSlugs.includes(activeFilter);
             
             if (matchesSearch && matchesFilter) {
                 card.style.display = 'flex';
@@ -42,6 +73,10 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         
+        if (resultsLabel) {
+            resultsLabel.textContent = `${visibleCount} ${coursesWord(visibleCount)}`;
+        }
+
         const emptyMessage = document.querySelector('.course-grid-empty');
         if (visibleCount === 0) {
             if (!emptyMessage) {

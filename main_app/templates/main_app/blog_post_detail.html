@@ -1,6 +1,9 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
+{% block title %}{{ blog_post.title }} – Szybkie Kursiki{% endblock %}
+{% block meta_description %}{{ blog_post.short_description }}{% endblock %}
+
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
 {% endblock %}
