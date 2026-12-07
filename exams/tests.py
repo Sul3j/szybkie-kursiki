@@ -331,6 +331,11 @@ class StaticStorageTests(TestCase):
     def test_path_outside_manifest_does_not_raise(self):
         """jazzmin 3.0.5 wywołuje {% static 'vendor/bootswatch' %} – nie może to wywalić panelu admina."""
         from app.storage import StaticStorage
-        storage = StaticStorage(location=tempfile.mkdtemp())
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "vendor", "bootswatch"))
+        storage = StaticStorage(location=root)
         storage.hashed_files = {}
         self.assertEqual(storage.url("vendor/bootswatch"), "/static/vendor/bootswatch")
+        with self.assertRaises(ValueError):  # brakujący plik nadal jest błędem
+            storage.url("css/brak.css")
+        shutil.rmtree(root)
