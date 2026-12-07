@@ -7248,146 +7248,145 @@ body.dark-mode .projects {
 
 
 /* =========================================================================
-   Narzędzia: siatka kompaktowych kart (wszystkie widoczne od razu).
-   Każda karta ma własny kolor akcentu w zmiennej --tool-accent.
+   Narzędzia: siatka kart w stylu kart kursów (wspólny niebieski gradient).
+   Układ 4 + 3 (druga linijka wyśrodkowana), wszystkie karty widoczne od razu.
    ========================================================================= */
 
 .tools .tools-grid {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
-    max-width: 1200px;
+    max-width: 1240px;
     margin: 0 auto;
 }
 
-/* 4 + 3: druga linijka wyśrodkowana */
-.tools .tool-card { grid-column: span 3; }
-.tools .tool-card:nth-child(5) { grid-column: 2 / span 3; }
-.tools .tool-card:nth-child(6) { grid-column: 5 / span 3; }
-.tools .tool-card:nth-child(7) { grid-column: 8 / span 3; }
-
 .tools .tool-card {
-    --tool-accent: var(--primary);
+    flex: 0 1 calc((100% - 3 * 24px) / 4);
     display: flex;
     flex-direction: column;
-    padding: 24px;
+    padding: 26px 24px 24px;
     position: relative;
 }
 
+/* gradientowy pasek u góry: cienki zawsze, pełny przy najechaniu */
 .tools .tool-card::before {
-    background: var(--tool-accent);
-    animation: none;
     height: 4px;
+    opacity: 0.35;
+}
+
+.tools .tool-card:hover::before {
     opacity: 1;
 }
 
+/* --- nagłówek: ikona + nazwa + kategoria --- */
 .tools .tool-card-head {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
 }
 
 .tools .tool-icon-wrapper {
-    width: 52px;
-    height: 52px;
+    width: 56px;
+    height: 56px;
     margin: 0;
     flex-shrink: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 14px;
-    font-size: 1.4rem;
-    color: var(--tool-accent);
-    background: color-mix(in srgb, var(--tool-accent) 12%, transparent);
-    border: 1px solid color-mix(in srgb, var(--tool-accent) 30%, transparent);
+    border-radius: 16px;
+    font-size: 1.45rem;
+    transition: transform 0.4s ease, background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.tools .tool-card:hover .tool-icon-wrapper,
-.dark-mode .tools .tool-card:hover .tool-icon-wrapper {
-    background: var(--tool-accent);
-    color: #fff;
-    transform: rotate(-6deg) scale(1.05);
-    box-shadow: 0 8px 20px color-mix(in srgb, var(--tool-accent) 40%, transparent);
+.tools .tool-card:hover .tool-icon-wrapper {
+    transform: scale(1.06) rotate(-5deg);
 }
 
 .tools .tool-title {
-    font-size: 1.15rem;
-    margin: 0 0 2px;
+    font-size: 1.2rem;
+    line-height: 1.25;
+    margin: 0 0 4px;
 }
 
 .tools .tool-category {
     display: block;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--tool-accent);
+    color: var(--text-secondary);
 }
 
+/* --- opis --- */
 .tools .tool-description {
-    font-size: 0.92rem;
+    font-size: 0.93rem;
     line-height: 1.6;
     margin-bottom: 16px;
+    flex-grow: 1; /* listy cech i przyciski równo w jednej linii */
 }
 
-.tools .tool-tags {
+/* --- cechy: jak w kartach kursów, tylko ciaśniej --- */
+.tools .tool-features {
     list-style: none;
+    margin: 0 0 22px;
+    padding: 16px 0 0;
+    border-top: 1px solid var(--uc-soft-border);
+    flex-grow: 0;
+}
+
+.tools .tool-feature {
     display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin: 0 0 20px;
-    padding: 0;
-}
-
-.tools .tool-tags li {
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 999px;
-    color: var(--text-primary);
-    background: var(--uc-soft-bg);
-    border: 1px solid var(--uc-soft-border);
-}
-
-.tools .tool-link {
-    margin-top: auto;
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--tool-accent);
+    padding: 5px 0;
 }
 
-.tools .tool-link i {
-    font-size: 0.8rem;
+.tools .tool-feature i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    font-size: 0.6rem;
+}
+
+.tools .tool-feature span {
+    font-size: 0.9rem;
+}
+
+/* --- przycisk --- */
+.tools .tool-button {
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    border-radius: 12px;
+}
+
+.tools .tool-button i {
+    font-size: 0.85rem;
     transition: transform 0.3s ease;
 }
 
-.tools .tool-card:hover .tool-link i {
-    transform: translateX(5px);
+.tools .tool-card:hover .tool-button i {
+    transform: translateX(4px);
 }
 
-.tools .tool-card:hover {
-    border-color: color-mix(in srgb, var(--tool-accent) 45%, transparent);
-    box-shadow: 0 15px 35px color-mix(in srgb, var(--tool-accent) 18%, transparent);
+/* 3 + 3 + 1 */
+@media (max-width: 1150px) {
+    .tools .tool-card { flex-basis: calc((100% - 2 * 24px) / 3); }
 }
 
-@media (max-width: 1100px) {
-    .tools .tools-grid { grid-template-columns: repeat(3, 1fr); }
-    .tools .tool-card,
-    .tools .tool-card:nth-child(n) { grid-column: auto; }
-    .tools .tool-card:nth-child(7) { grid-column: 2; }
+/* 2 kolumny */
+@media (max-width: 860px) {
+    .tools .tools-grid { gap: 16px; }
+    .tools .tool-card { flex-basis: calc((100% - 16px) / 2); }
 }
 
-@media (max-width: 800px) {
-    .tools .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .tools .tool-card:nth-child(7) { grid-column: 1 / -1; }
-}
-
-@media (max-width: 520px) {
-    .tools .tools-grid { grid-template-columns: 1fr; }
-    .tools .tool-card { padding: 20px; }
+/* 1 kolumna */
+@media (max-width: 560px) {
+    .tools .tool-card { flex-basis: 100%; padding: 22px 20px 20px; }
     .tools .tool-card:hover { transform: none; }
 }
