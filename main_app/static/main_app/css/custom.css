@@ -7325,37 +7325,8 @@ body.dark-mode .projects {
 .tools .tool-description {
     font-size: 0.93rem;
     line-height: 1.6;
-    margin-bottom: 16px;
-    flex-grow: 1; /* listy cech i przyciski równo w jednej linii */
-}
-
-/* --- cechy: jak w kartach kursów, tylko ciaśniej --- */
-.tools .tool-features {
-    list-style: none;
-    margin: 0 0 22px;
-    padding: 16px 0 0;
-    border-top: 1px solid var(--uc-soft-border);
-    flex-grow: 0;
-}
-
-.tools .tool-feature {
-    display: flex;
-    align-items: center;
-    padding: 5px 0;
-}
-
-.tools .tool-feature i {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 20px;
-    height: 20px;
-    margin-right: 10px;
-    font-size: 0.6rem;
-}
-
-.tools .tool-feature span {
-    font-size: 0.9rem;
+    margin-bottom: 22px;
+    flex-grow: 1; /* przyciski równo w jednej linii */
 }
 
 /* --- przycisk --- */
