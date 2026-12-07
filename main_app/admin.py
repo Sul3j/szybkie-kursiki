@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Tag, Course, Lesson, LessonContent, Quiz, PracticalTask, Question, Answer, BlogPost, VideoPlaylist, Project, LearningPath, PathStep
+from .models import Tag, Course, Lesson, LessonContent, Quiz, PracticalTask, Question, Answer, BlogPost, VideoPlaylist, Project
 from .forms import CourseForm
 from django.utils.html import format_html
 from django import forms
@@ -590,27 +590,3 @@ admin.site.register(Project, ProjectAdmin)
 
 
 
-
-
-class PathStepInline(admin.TabularInline):
-    model = PathStep
-    extra = 1
-    fields = ('order', 'course', 'external_title', 'external_url', 'external_icon', 'note')
-    autocomplete_fields = ('course',)
-    ordering = ('order',)
-
-
-class LearningPathAdmin(admin.ModelAdmin):
-    list_display = ('title', 'level', 'steps_count', 'order', 'is_active')
-    list_editable = ('order', 'is_active')
-    list_filter = ('level', 'is_active')
-    search_fields = ('title', 'short_description')
-    prepopulated_fields = {'slug': ('title',)}
-    inlines = [PathStepInline]
-
-    def steps_count(self, obj):
-        return obj.steps.count()
-    steps_count.short_description = 'Kroki'
-
-
-admin.site.register(LearningPath, LearningPathAdmin)
