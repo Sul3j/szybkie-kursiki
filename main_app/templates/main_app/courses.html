@@ -9,65 +9,66 @@
 {% endblock %}
 
 {% block content %}
-<section class="courses-page">
+<section class="catalog">
     <div class="container">
-        <div class="section-header scroll-reveal">
-            <h2 class="section-title">Dostępne kursy</h2>
-            <p class="section-description">
-                Wybierz kurs, który Cię interesuje i zacznij naukę!
-            </p>
-        </div>
+        <header class="catalog-head">
+            <h1 class="catalog-title">Kursy</h1>
+            <p class="catalog-lead">Wpisz, czego szukasz, albo wybierz kategorię.</p>
+        </header>
 
-        <div class="filter-container scroll-reveal">
-            <div class="filter-bar">
-                <div class="search-box">
-                    <i class="fas fa-magnifying-glass search-icon" aria-hidden="true"></i>
-                    <input type="search" id="searchInput" placeholder="Szukaj kursu, np. Python, SQL, Git…" aria-label="Szukaj kursu" autocomplete="off">
-                    <button type="button" class="search-clear" id="searchClear" aria-label="Wyczyść wyszukiwanie" hidden>
-                        <i class="fas fa-xmark"></i>
-                    </button>
-                </div>
-                <p class="filter-results" id="filterResults" aria-live="polite"></p>
+        <div class="catalog-toolbar" id="catalogToolbar">
+            <div class="catalog-search">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="searchInput" placeholder="Szukaj kursu, np. Python, SQL, Git…" aria-label="Szukaj kursu" autocomplete="off">
+                <button type="button" class="catalog-clear" id="searchClear" aria-label="Wyczyść wyszukiwanie" hidden>
+                    <i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+                <kbd class="catalog-kbd" aria-hidden="true">/</kbd>
             </div>
 
-            <div class="filter-tags" role="group" aria-label="Kategorie">
-                <button type="button" class="filter-tag active" data-filter="all" aria-pressed="true">
-                    <span>Wszystkie</span><span class="filter-count">{{ courses|length }}</span>
+            <div class="catalog-chips" role="group" aria-label="Kategorie">
+                <button type="button" class="catalog-chip is-active" data-filter="all" aria-pressed="true">
+                    Wszystkie <span class="catalog-chip-count">{{ courses|length }}</span>
                 </button>
                 {% for tag in tags %}
-                <button type="button" class="filter-tag" data-filter="{{ tag.slug }}" aria-pressed="false">
-                    <span>{{ tag.name }}</span><span class="filter-count">{{ tag.active_count }}</span>
+                <button type="button" class="catalog-chip" data-filter="{{ tag.slug }}" aria-pressed="false">
+                    {{ tag.name }} <span class="catalog-chip-count">{{ tag.active_count }}</span>
                 </button>
                 {% endfor %}
             </div>
         </div>
 
-        <div class="courses-grid">
+        <p class="catalog-results" id="filterResults" aria-live="polite"></p>
+
+        <ul class="catalog-grid" id="catalogGrid">
             {% for course in courses %}
-            <div class="course-card scroll-reveal" data-tags="{% for tag in course.tags.all %}{{ tag.slug }} {% endfor %}">
-                <div class="course-card-glow"></div>
-                <div class="course-icon-wrapper">
-                    <i class="{{ course.icon }} course-icon"></i>
-                </div>
-                <h3 class="course-title">{{ course.title }}</h3>
-                <p class="course-description">
-                    {{ course.short_description }}
-                </p>
-                <div class="course-tags">
-                    {% for tag in course.tags.all %}
-                    <span class="tag">{{ tag.name }}</span>
-                    {% endfor %}
-                </div>
-                <a href="{% url 'course_lessons' course.slug %}" class="course-button">
-                    <span>Rozpocznij kurs</span>
-                    <i class="fas fa-arrow-right"></i>
+            <li class="catalog-item"
+                data-tags="{% for tag in course.tags.all %}{{ tag.slug }} {% endfor %}"
+                data-search="{{ course.title }} {{ course.short_description }} {% for tag in course.tags.all %}{{ tag.name }} {% endfor %}">
+                <a href="{% url 'course_lessons' course.slug %}" class="catalog-card">
+                    <span class="catalog-icon" aria-hidden="true"><i class="{{ course.icon }}"></i></span>
+                    <span class="catalog-body">
+                        <span class="catalog-card-title">{{ course.title }}</span>
+                        <span class="catalog-desc">{{ course.short_description }}</span>
+                        <span class="catalog-meta">
+                            {% if course.lesson_count %}
+                            <span class="catalog-lessons"><i class="fas fa-book-open" aria-hidden="true"></i> {{ course.lesson_count }} {{ course.lesson_word }}</span>
+                            {% else %}
+                            <span class="catalog-soon">W przygotowaniu</span>
+                            {% endif %}
+                            {% for tag in course.tags.all %}<span class="catalog-tag">{{ tag.name }}</span>{% endfor %}
+                        </span>
+                    </span>
+                    <i class="fas fa-arrow-right catalog-arrow" aria-hidden="true"></i>
                 </a>
-            </div>
-            {% empty %}
-            <div class="course-grid-empty">
-                <p>Brak dostępnych kursów. Sprawdź później!</p>
-            </div>
+            </li>
             {% endfor %}
+        </ul>
+
+        <div class="catalog-empty" id="catalogEmpty" {% if courses %}hidden{% endif %}>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+            <p>{% if courses %}Nie znaleziono kursu dla tego wyszukiwania.{% else %}Brak dostępnych kursów. Sprawdź później!{% endif %}</p>
+            {% if courses %}<button type="button" class="catalog-reset" id="catalogReset">Pokaż wszystkie kursy</button>{% endif %}
         </div>
     </div>
 </section>

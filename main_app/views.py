@@ -58,8 +58,21 @@ def home(request):
         'is_home_page': True
     })
 
+def _lessons_word(n):
+    if n == 1:
+        return 'lekcja'
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return 'lekcje'
+    return 'lekcji'
+
+
 def courses(request):
-    active_courses = Course.objects.filter(is_active=True).prefetch_related('tags')
+    active_courses = Course.objects.filter(is_active=True).annotate(
+        lesson_count=Count('lessons')
+    ).prefetch_related('tags')
+    active_courses = list(active_courses)
+    for course in active_courses:
+        course.lesson_word = _lessons_word(course.lesson_count)
     # tylko tagi używane przez aktywne kursy (bez pozostałości po kursach testowych)
     all_tags = Tag.objects.annotate(
         active_count=Count('course', filter=Q(course__is_active=True))
