@@ -13,6 +13,7 @@ def robots_txt(request):
         "User-agent: *",
         "Disallow: /admin/",
         "Disallow: /api/",
+        "Disallow: /sprawdziany/",
         "",
         f"Sitemap: https://{request.get_host()}/sitemap.xml",
     ]
@@ -23,6 +24,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("robots.txt", robots_txt, name="robots_txt"),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
+    path("sprawdziany/", include("exams.urls")),
     path("", include("main_app.urls")),
 ]
 

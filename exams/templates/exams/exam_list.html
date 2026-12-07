@@ -1,0 +1,35 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}Sprawdziany – Szybkie Kursiki{% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{% static 'exams/css/exams.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="exams">
+    <div class="container exams-container">
+        {% include 'exams/_header.html' with heading='Sprawdziany' subheading='Wybierz sprawdzian podany przez nauczyciela. Do każdego potrzebne jest hasło.' %}
+
+        {% if exams %}
+        <ul class="exam-list">
+            {% for exam in exams %}
+            <li>
+                <a href="{{ exam.get_absolute_url }}" class="exam-list-item">
+                    <span class="exam-list-icon"><i class="fas fa-lock"></i></span>
+                    <span class="exam-list-text">
+                        <strong>{{ exam.title }}</strong>
+                        <small>{% if exam.submissions_open %}oddawanie prac otwarte{% else %}oddawanie prac zamknięte{% endif %}</small>
+                    </span>
+                    <i class="fas fa-chevron-right"></i>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="exam-card exam-empty">Nie ma teraz dostępnych sprawdzianów.</div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

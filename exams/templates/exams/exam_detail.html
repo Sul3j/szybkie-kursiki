@@ -1,0 +1,91 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ exam.title }} – sprawdzian – Szybkie Kursiki{% endblock %}
+{% block extra_head %}
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="{% static 'exams/css/exams.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="exams">
+    <div class="container exams-container">
+        {% include 'exams/_header.html' with heading=exam.title subheading='Pobierz aplikację, wykonaj zadania i oddaj raport w PDF do slotu ze swoim numerem z dziennika.' %}
+
+        <div class="exam-card">
+            <h2><span class="exam-step">1</span> Pobierz sprawdzian</h2>
+            {% if exam.description %}<div class="exam-description">{{ exam.description|linebreaks }}</div>{% endif %}
+            <a href="{% url 'exams:download' exam.slug %}" class="exam-btn exam-btn--primary">
+                <i class="fas fa-file-zipper"></i> Pobierz aplikację (ZIP)
+            </a>
+            <p class="exam-hint">Rozpakuj archiwum (prawy przycisk → „Wyodrębnij wszystkie”) i uruchom aplikację z rozpakowanego folderu.</p>
+        </div>
+
+        <div class="exam-card">
+            <h2><span class="exam-step">2</span> Oddaj raport</h2>
+
+            {% if exam.submissions_open %}
+            <form method="post" action="{% url 'exams:submit' exam.slug %}" enctype="multipart/form-data" class="exam-submit-form" id="exam-submit-form">
+                {% csrf_token %}
+                <fieldset>
+                    <legend>Twój numer z dziennika</legend>
+                    <div class="exam-slots">
+                        {% for slot in slots %}
+                        <label class="exam-slot{% if slot.taken %} exam-slot--taken{% endif %}{% if slot.mine %} exam-slot--mine{% endif %}"
+                               title="{% if slot.mine %}Twoja praca – możesz ją podmienić{% elif slot.taken %}Zajęty{% else %}Wolny{% endif %}">
+                            <input type="radio" name="slot" value="{{ slot.number }}" required {% if slot.taken and not slot.mine %}disabled{% endif %}>
+                            <span class="exam-slot-number">{{ slot.number }}</span>
+                            <span class="exam-slot-state">
+                                {% if slot.mine %}<i class="fas fa-user-check"></i> Twoja{% elif slot.taken %}<i class="fas fa-check"></i> oddana{% else %}wolny{% endif %}
+                            </span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </fieldset>
+
+                <label class="exam-file">
+                    <span>Raport (PDF, maks. {{ max_pdf_mb }} MB)</span>
+                    <input type="file" name="report" accept="application/pdf,.pdf" required>
+                </label>
+
+                <button type="submit" class="exam-btn exam-btn--primary" id="exam-submit-btn">
+                    <i class="fas fa-paper-plane"></i> Oddaj raport
+                </button>
+                <p class="exam-hint">Upewnij się, że wybierasz <strong>swój</strong> numer. Zajętego slotu nie da się nadpisać.
+                   Własną pracę możesz podmienić z tego samego komputera i przeglądarki.</p>
+            </form>
+            {% else %}
+            <div class="exam-alert exam-alert--warning"><i class="fas fa-lock"></i> Oddawanie prac jest zamknięte.</div>
+            <div class="exam-slots exam-slots--readonly">
+                {% for slot in slots %}
+                <div class="exam-slot{% if slot.taken %} exam-slot--taken{% endif %}{% if slot.mine %} exam-slot--mine{% endif %}">
+                    <span class="exam-slot-number">{{ slot.number }}</span>
+                    <span class="exam-slot-state">{% if slot.taken %}<i class="fas fa-check"></i> oddana{% else %}brak{% endif %}</span>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            <p class="exam-counter">Oddane prace: <strong>{{ taken_count }} / {{ exam.slot_count }}</strong></p>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+    var form = document.getElementById('exam-submit-form');
+    if (!form) return;
+    form.addEventListener('submit', function (e) {
+        var slot = form.querySelector('input[name="slot"]:checked');
+        if (slot && !window.confirm('Oddajesz raport jako numer ' + slot.value + ' z dziennika. Na pewno?')) {
+            e.preventDefault();
+            return;
+        }
+        var btn = document.getElementById('exam-submit-btn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Wysyłanie…';
+    });
+})();
+</script>
+{% endblock %}

@@ -41,6 +41,8 @@ services:
     volumes:
       - kursiki_static_volume:/app/staticfiles
       - kursiki_media_volume:/app/media
+      # sprawdziany i prace uczniów: tylko kontener web, kursiki-nginx go NIE montuje (pliki niepubliczne)
+      - kursiki_private_volume:/app/private_media
     networks:
       - kursiki-internal
     restart: unless-stopped
@@ -75,6 +77,8 @@ volumes:
     name: kursiki_static_volume
   kursiki_media_volume:
     name: kursiki_media_volume
+  kursiki_private_volume:
+    name: kursiki_private_volume
 
 networks:
   kursiki-internal:

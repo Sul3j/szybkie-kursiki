@@ -1,0 +1,15 @@
+{% extends "admin/change_form.html" %}
+
+{% block extra_actions %}
+{% if original %}
+    <a href="{% url 'admin:exams_exam_download_submissions' original.pk %}" class="btn btn-block btn-primary btn-sm">
+        <i class="fas fa-download"></i> Pobierz wszystkie prace (ZIP)
+    </a>
+    <a href="{% url 'admin:exams_exam_clear_slots' original.pk %}" class="btn btn-block btn-danger btn-sm">
+        <i class="fas fa-broom"></i> Wyczyść sloty
+    </a>
+    <a href="{{ original.get_absolute_url }}" target="_blank" class="btn btn-block btn-outline-secondary btn-sm">
+        <i class="fas fa-external-link-alt"></i> Strona dla uczniów
+    </a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+<div class="exam-hero">
+    <div class="exam-hero-icon"><i class="fas {{ icon|default:'fa-file-signature' }}"></i></div>
+    <h1>{{ heading }}</h1>
+    {% if subheading %}<p>{{ subheading }}</p>{% endif %}
+</div>
+{% if messages %}
+<div class="exam-messages">
+    {% for message in messages %}
+    <div class="exam-alert exam-alert--{{ message.tags }}" role="alert">
+        <i class="fas {% if message.tags == 'success' %}fa-circle-check{% else %}fa-circle-exclamation{% endif %}"></i>
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}

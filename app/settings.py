@@ -23,6 +23,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.sitemaps',
     'main_app',
+    'exams',
     'ckeditor',
 ]
 
@@ -134,6 +135,11 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
+# Pliki prywatne (sprawdziany i prace uczniów): poza MEDIA_ROOT, nginx ich nie serwuje,
+# wydaje je tylko Django po sprawdzeniu hasła lub uprawnień admina.
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
+EXAM_PDF_MAX_SIZE = 25 * 1024 * 1024  # maks. rozmiar raportu PDF ucznia
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MARKDOWN_EXTENSIONS = [
@@ -180,6 +186,8 @@ JAZZMIN_SETTINGS = {
         "main_app.Tag": "fas fa-tags",
         "main_app.BlogPost": "fas fa-blog",
         "main_app.VideoPlaylist": "fas fa-video",
+        "exams.Exam": "fas fa-file-signature",
+        "exams.Submission": "fas fa-file-pdf",
     },
 
     "default_icon_parents": "fas fa-chevron-circle-right",

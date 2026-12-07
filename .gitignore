@@ -57,3 +57,4 @@ certbot/
 # Backups
 *.sql
 *.backup
+/private_media/
