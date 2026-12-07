@@ -7,7 +7,7 @@
     // --- Tabele: opakowanie, żeby na wąskim ekranie przewijały się w bok ---
     if (body) {
         body.querySelectorAll('table').forEach(table => {
-            if (table.parentElement.classList.contains('table-wrap')) return;
+            if (table.parentElement.classList.contains('table-wrap') || table.closest('.dg')) return;
             const wrap = document.createElement('div');
             wrap.className = 'table-wrap';
             table.parentNode.insertBefore(wrap, table);

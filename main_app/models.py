@@ -5,6 +5,8 @@ import markdown
 import re
 from django.utils.text import slugify
 
+from .lesson_render import render_lesson_markdown
+
 class Tag(models.Model):
     name = models.CharField(max_length=50, unique=True, verbose_name="Nazwa")
     slug = models.SlugField(max_length=50, unique=True, verbose_name="Slug")
@@ -90,61 +92,7 @@ class Lesson(models.Model):
     
     @property
     def content_html(self):
-        if not self.content_markdown:
-            return ""
-        
-        extensions = [
-            'markdown.extensions.extra',
-            'markdown.extensions.fenced_code',  # Zamienione codehilite na fenced_code
-            'markdown.extensions.toc'
-        ]
-
-        html = markdown.markdown(self.content_markdown, extensions=extensions)
-        
-        pattern = re.compile(r'<pre><code class="language-(.*?)">(.*?)</code></pre>', re.DOTALL)
-        html = pattern.sub(self._highlight_code, html)
-        
-        return html
-    
-    def _highlight_code(self, match):
-        language = match.group(1)
-        code = match.group(2)
-
-        # Unescape HTML entities in code
-        import html
-        code = html.unescape(code)
-
-        # Map language aliases to Monaco language IDs
-        language_map = {
-            'py': 'python',
-            'js': 'javascript',
-            'ts': 'typescript',
-            'html': 'html',
-            'css': 'css',
-            'bash': 'shell',
-            'sh': 'shell',
-            'shell': 'shell',
-            'sql': 'sql',
-            'yaml': 'yaml',
-            'yml': 'yaml',
-            'json': 'json',
-            'xml': 'xml',
-            'dockerfile': 'dockerfile',
-            'docker': 'dockerfile',
-            'csharp': 'csharp',
-            'cs': 'csharp',
-            'cpp': 'cpp',
-            'c++': 'cpp',
-            'php': 'php',
-        }
-
-        monaco_language = language_map.get(language.lower(), language.lower())
-
-        # Escape code for HTML attribute
-        escaped_code = html.escape(code)
-
-        # Return Monaco editor container
-        return f'<div class="monaco-code-block" data-language="{monaco_language}" data-code="{escaped_code}"></div>'
+        return render_lesson_markdown(self.content_markdown)
 
 class LessonContent(models.Model):
     lesson = models.OneToOneField('Lesson', on_delete=models.CASCADE, related_name='content', verbose_name="Lekcja")

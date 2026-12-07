@@ -2194,3 +2194,193 @@
     transition: none;
     animation: none;
 }
+
+/* =============================================================================
+   Wygląd lekcji (2026-12): wstęp, numery sekcji, wskazówki, podsumowanie
+   ============================================================================= */
+
+/* wstęp pod tytułem */
+.markdown-content h1 + p {
+    font-size: 1.15em;
+    line-height: 1.7;
+    color: #475569;
+    margin-bottom: 1.6em;
+}
+
+/* numer sekcji „## 1. Tytuł” */
+.markdown-content h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55em;
+}
+
+.markdown-content h2 .h-num {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75em;
+    height: 1.75em;
+    padding: 0 0.35em;
+    border-radius: 0.55em;
+    background: linear-gradient(135deg, var(--primary, #4361ee), var(--accent, #4895ef));
+    color: #fff;
+    font-size: 0.72em;
+    font-weight: 800;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.28);
+    transform: translateY(-0.12em);
+}
+
+/* odstęp nad sekcją: cienka linia oddzielająca */
+.markdown-content h2:not(:first-child) {
+    padding-top: 1.1em;
+    border-top: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.markdown-content hr + h2,
+.markdown-content .lesson-summary h2 {
+    border-top: none;
+    padding-top: 0;
+}
+
+/* wskazówki (> ...) z ikoną */
+.markdown-content blockquote {
+    position: relative;
+    padding: 1em 1.25em 1em 3.1em;
+    border-left: none;
+    border-radius: 14px;
+    background: rgba(67, 97, 238, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(67, 97, 238, 0.12);
+}
+
+.markdown-content blockquote::before {
+    display: block !important;
+    content: '\f0eb';
+    position: absolute;
+    left: 1.05em;
+    top: 1.02em;
+    width: auto;
+    height: auto;
+    background: none;
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 1em;
+    line-height: 1.75;
+    color: var(--primary, #4361ee);
+    opacity: 1;
+}
+
+/* podsumowanie */
+.markdown-content .lesson-summary {
+    margin: 2.6em 0 0.5em;
+    padding: 1.4em 1.6em 1.1em;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.14), transparent 55%),
+        linear-gradient(135deg, rgba(67, 97, 238, 0.07), rgba(16, 185, 129, 0.05));
+    border: 1px solid rgba(67, 97, 238, 0.16);
+}
+
+.markdown-content .lesson-summary h2 {
+    margin: 0 0 0.7em;
+    font-size: 1.3rem;
+    align-items: center;
+}
+
+.markdown-content .lesson-summary h2::before {
+    display: inline-flex !important;
+    content: '\f5a2';
+    position: static;
+    align-items: center;
+    justify-content: center;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 0.55em;
+    background: linear-gradient(135deg, #10b981, #14b8a6);
+    color: #fff;
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.8em;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+.markdown-content .lesson-summary ul {
+    margin-bottom: 0.4em;
+}
+
+.markdown-content .lesson-summary ul li {
+    padding-left: 1.9em;
+}
+
+.markdown-content .lesson-summary ul li:before {
+    content: '\f00c';
+    top: 0.2em;
+    left: 0.1em;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.85em;
+    line-height: 1.75;
+    color: #10b981;
+}
+
+.markdown-content .lesson-summary p:last-child {
+    margin-bottom: 0.3em;
+}
+
+/* tabele: wyraźniejszy nagłówek */
+.markdown-content table th {
+    background: linear-gradient(180deg, #f1f5f9, #eef2f7);
+    text-transform: none;
+}
+
+.markdown-content table td:first-child {
+    font-weight: 500;
+}
+
+@media (max-width: 576px) {
+    .markdown-content blockquote {
+        padding-left: 2.7em;
+    }
+
+    .markdown-content blockquote::before {
+        left: 0.9em;
+    }
+
+    .markdown-content .lesson-summary {
+        padding: 1.2em 1.1em 0.9em;
+    }
+}
+
+.dark-mode .markdown-content h1 + p {
+    color: #94a3b8;
+}
+
+.dark-mode .markdown-content h2:not(:first-child) {
+    border-top-color: rgba(148, 163, 184, 0.12);
+}
+
+.dark-mode .markdown-content blockquote {
+    background: rgba(72, 149, 239, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(72, 149, 239, 0.2);
+}
+
+.dark-mode .markdown-content blockquote::before {
+    color: #7aa2ff;
+}
+
+.dark-mode .markdown-content .lesson-summary {
+    background:
+        radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.16), transparent 55%),
+        linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(16, 185, 129, 0.07));
+    border-color: rgba(72, 149, 239, 0.25);
+}
+
+.dark-mode .markdown-content table th {
+    background: #111c33;
+}
