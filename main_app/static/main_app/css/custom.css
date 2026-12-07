@@ -6645,77 +6645,6 @@ body.dark-mode .projects {
     transform: translateX(4px);
 }
 
-/* Tools slider */
-.tools-slider-wrapper {
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    align-items: center;
-    column-gap: 30px;
-}
-
-.tools-slider {
-    min-width: 0;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    scroll-padding-inline: 8px;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding: 20px 8px 40px;
-}
-
-.tools-slider::-webkit-scrollbar {
-    display: none;
-}
-
-.tools-track {
-    display: flex;
-    gap: 30px;
-    align-items: stretch;
-}
-
-.tools-track .tool-card {
-    flex: 0 0 calc((100% - 30px) / 2);
-    scroll-snap-align: start;
-}
-
-.tools-dots {
-    display: flex;
-    grid-column: 1 / -1;
-    padding-top: 0;
-}
-
-.tools-slider-wrapper.no-scroll .tools-nav,
-.tools-slider-wrapper.no-scroll .tools-dots {
-    visibility: hidden;
-}
-
-@media (max-width: 768px) {
-    .tools-slider-wrapper {
-        grid-template-columns: 1fr;
-    }
-
-    .tools-slider {
-        grid-column: 1;
-        padding: 15px 4px 25px;
-    }
-
-    .tools-track {
-        gap: 16px;
-    }
-
-    .tools-track .tool-card {
-        flex-basis: 88%;
-        scroll-snap-align: center;
-    }
-
-    .tools-track .tool-card:hover {
-        transform: none;
-    }
-}
-
 /* Dark mode */
 .dark-mode .tools {
     background: var(--bg-primary);
@@ -7076,12 +7005,6 @@ body.dark-mode .projects {
     border-radius: 12px;
 }
 
-/* --- slider narzędzi wyrównany do slidera projektów --- */
-.tools-slider-wrapper {
-    column-gap: 32px; /* 40px jak w projektach minus 8px paddingu slidera */
-    padding: 0 20px;
-}
-
 @media (max-width: 768px) {
     :root {
         --uc-pad: 24px;
@@ -7105,19 +7028,6 @@ body.dark-mode .projects {
         font-size: 1.3rem;
     }
 
-    .tools-slider-wrapper {
-        padding: 0 15px;
-    }
-
-    /* na wąskiej karcie etykieta idzie nad ikonę, żeby na nią nie nachodziła */
-    .tool-badge {
-        position: static;
-        order: -1;
-        align-self: flex-start;
-        margin-bottom: 16px;
-        padding: 6px 12px;
-        font-size: 0.72rem;
-    }
 }
 
 
@@ -7334,4 +7244,150 @@ body.dark-mode .projects {
     .nav.active .nav-list li:nth-child(5) {
         animation-delay: 0.3s;
     }
+}
+
+
+/* =========================================================================
+   Narzędzia: siatka kompaktowych kart (wszystkie widoczne od razu).
+   Każda karta ma własny kolor akcentu w zmiennej --tool-accent.
+   ========================================================================= */
+
+.tools .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* 4 + 3: druga linijka wyśrodkowana */
+.tools .tool-card { grid-column: span 3; }
+.tools .tool-card:nth-child(5) { grid-column: 2 / span 3; }
+.tools .tool-card:nth-child(6) { grid-column: 5 / span 3; }
+.tools .tool-card:nth-child(7) { grid-column: 8 / span 3; }
+
+.tools .tool-card {
+    --tool-accent: var(--primary);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    position: relative;
+}
+
+.tools .tool-card::before {
+    background: var(--tool-accent);
+    animation: none;
+    height: 4px;
+    opacity: 1;
+}
+
+.tools .tool-card-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.tools .tool-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    margin: 0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    font-size: 1.4rem;
+    color: var(--tool-accent);
+    background: color-mix(in srgb, var(--tool-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--tool-accent) 30%, transparent);
+}
+
+.tools .tool-card:hover .tool-icon-wrapper,
+.dark-mode .tools .tool-card:hover .tool-icon-wrapper {
+    background: var(--tool-accent);
+    color: #fff;
+    transform: rotate(-6deg) scale(1.05);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--tool-accent) 40%, transparent);
+}
+
+.tools .tool-title {
+    font-size: 1.15rem;
+    margin: 0 0 2px;
+}
+
+.tools .tool-category {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--tool-accent);
+}
+
+.tools .tool-description {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.tools .tool-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 0 20px;
+    padding: 0;
+}
+
+.tools .tool-tags li {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--text-primary);
+    background: var(--uc-soft-bg);
+    border: 1px solid var(--uc-soft-border);
+}
+
+.tools .tool-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--tool-accent);
+}
+
+.tools .tool-link i {
+    font-size: 0.8rem;
+    transition: transform 0.3s ease;
+}
+
+.tools .tool-card:hover .tool-link i {
+    transform: translateX(5px);
+}
+
+.tools .tool-card:hover {
+    border-color: color-mix(in srgb, var(--tool-accent) 45%, transparent);
+    box-shadow: 0 15px 35px color-mix(in srgb, var(--tool-accent) 18%, transparent);
+}
+
+@media (max-width: 1100px) {
+    .tools .tools-grid { grid-template-columns: repeat(3, 1fr); }
+    .tools .tool-card,
+    .tools .tool-card:nth-child(n) { grid-column: auto; }
+    .tools .tool-card:nth-child(7) { grid-column: 2; }
+}
+
+@media (max-width: 800px) {
+    .tools .tools-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .tools .tool-card:nth-child(7) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+    .tools .tools-grid { grid-template-columns: 1fr; }
+    .tools .tool-card { padding: 20px; }
+    .tools .tool-card:hover { transform: none; }
 }
