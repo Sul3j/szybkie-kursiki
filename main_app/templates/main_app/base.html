@@ -61,6 +61,7 @@
                     <li><a href="{% if not is_home_page %}/{% endif %}#tools" class="nav-link"><i class="fas fa-toolbox nav-icon-mobile"></i><span class="nav-text">Narzędzia</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#projects" class="nav-link"><i class="fas fa-diagram-project nav-icon-mobile"></i><span class="nav-text">Projekty</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#posts" class="nav-link"><i class="fas fa-newspaper nav-icon-mobile"></i><span class="nav-text">Blog</span></a></li>
+                    <li><a href="{% url 'exams:list' %}" class="nav-link"><i class="fas fa-file-pen nav-icon-mobile"></i><span class="nav-text">Sprawdziany</span></a></li>
                     <li id="theme-switch" style="display: flex;">
                         <a href="{% url 'courses' %}" class="nav-button">
                             Przeglądaj kursy
