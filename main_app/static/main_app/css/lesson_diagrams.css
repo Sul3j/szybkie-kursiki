@@ -30,6 +30,8 @@
    .dg-pane      panel „Kod” / „Wynik” z nagłówkiem
    .dg-seq       sekwencja (napis, lista) w komórkach z indeksami (.on, .n)
    .dg-mem       nazwy zmiennych wskazujące obiekty w pamięci
+   .dg-fc        schemat blokowy (SVG z narzedzia-lekcji/algorytmika/fc.py), kolory jak w algorithm-lab;
+                 .dg-graph – graf (wierzchołki .g-n, krawędzie .g-e, .on), .dg-plot – wykres funkcji, .dg-art – rysunek
    ============================================================================= */
 
 .dg {
@@ -2671,3 +2673,88 @@
         padding: 0 10px;
     }
 }
+
+/* ---------------------------------------------------------------------------
+   .dg-fc – schematy blokowe, grafy i wykresy (SVG)
+   --------------------------------------------------------------------------- */
+.dg-fc {
+    --fc-start-fill: #ecfdf5; --fc-start-stroke: #10b981; --fc-start-text: #065f46;
+    --fc-end-fill: #fff1f2; --fc-end-stroke: #f43f5e; --fc-end-text: #9f1239;
+    --fc-proc-fill: #f0f9ff; --fc-proc-stroke: #0ea5e9; --fc-proc-text: #075985;
+    --fc-dec-fill: #fffbeb; --fc-dec-stroke: #f59e0b; --fc-dec-text: #92400e;
+    --fc-in-fill: #f5f3ff; --fc-in-stroke: #8b5cf6; --fc-in-text: #5b21b6;
+    --fc-out-fill: #fdf4ff; --fc-out-stroke: #d946ef; --fc-out-text: #86198f;
+    --fc-hl-fill: #eef2ff; --fc-hl-stroke: #4f46e5;
+    --fc-line: #64748b;
+    display: flex;
+    justify-content: center;
+    min-width: min-content;
+}
+.dark-mode .dg-fc {
+    --fc-start-fill: #0b2a22; --fc-start-stroke: #34d399; --fc-start-text: #a7f3d0;
+    --fc-end-fill: #33121b; --fc-end-stroke: #fb7185; --fc-end-text: #fecdd3;
+    --fc-proc-fill: #0b2537; --fc-proc-stroke: #38bdf8; --fc-proc-text: #bae6fd;
+    --fc-dec-fill: #33240a; --fc-dec-stroke: #fbbf24; --fc-dec-text: #fde68a;
+    --fc-in-fill: #221a3d; --fc-in-stroke: #a78bfa; --fc-in-text: #ddd6fe;
+    --fc-out-fill: #321536; --fc-out-stroke: #e879f9; --fc-out-text: #f5d0fe;
+    --fc-hl-fill: #1e1b4b; --fc-hl-stroke: #818cf8;
+    --fc-line: #94a3b8;
+}
+.dg-fc svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+}
+.dg-fc .fc-b { stroke-width: 2; stroke-linejoin: round; }
+.dg-fc .fc-start { fill: var(--fc-start-fill); stroke: var(--fc-start-stroke); }
+.dg-fc .fc-end { fill: var(--fc-end-fill); stroke: var(--fc-end-stroke); }
+.dg-fc .fc-proc { fill: var(--fc-proc-fill); stroke: var(--fc-proc-stroke); }
+.dg-fc .fc-dec { fill: var(--fc-dec-fill); stroke: var(--fc-dec-stroke); }
+.dg-fc .fc-in { fill: var(--fc-in-fill); stroke: var(--fc-in-stroke); }
+.dg-fc .fc-out { fill: var(--fc-out-fill); stroke: var(--fc-out-stroke); }
+.dg-fc .fc-b.hl { fill: var(--fc-hl-fill); stroke: var(--fc-hl-stroke); stroke-width: 3.5; }
+.dg-fc text {
+    font-family: 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace;
+    font-size: 13px;
+    text-anchor: middle;
+}
+.dg-fc .fc-t { font-weight: 600; fill: var(--dg-strong); }
+.dg-fc .fc-t-start { fill: var(--fc-start-text); }
+.dg-fc .fc-t-end { fill: var(--fc-end-text); }
+.dg-fc .fc-t-proc { fill: var(--fc-proc-text); }
+.dg-fc .fc-t-dec { fill: var(--fc-dec-text); }
+.dg-fc .fc-t-in { fill: var(--fc-in-text); }
+.dg-fc .fc-t-out { fill: var(--fc-out-text); }
+.dg-fc .fc-ln { fill: none; stroke: var(--fc-line); stroke-width: 1.8; stroke-linejoin: round; }
+.dg-fc .fc-ah, .dg-fc .fc-dot { fill: var(--fc-line); }
+.dg-fc .fc-lab { font-size: 11px; font-weight: 700; fill: var(--dg-muted); letter-spacing: 0.04em; }
+
+/* grafy */
+.dg-graph .g-e { stroke: var(--dg-line); stroke-width: 2.2; }
+.dg-graph .g-e.on { stroke: var(--c); stroke-width: 4; }
+.dg-graph .g-ah { fill: var(--dg-line); }
+.dg-graph .g-ah.on { fill: var(--c); }
+.dg-graph .g-n { fill: var(--dg-surface); stroke: var(--dg-muted); stroke-width: 2; }
+.dg-graph .g-n.on { fill: var(--c-soft); stroke: var(--c); stroke-width: 3; }
+.dg-graph .g-t { font-weight: 700; fill: var(--dg-strong); }
+.dg-graph .g-t.on { fill: var(--c-ink); }
+.dg-graph .g-w { font-size: 12px; font-weight: 700; fill: var(--dg-muted); paint-order: stroke; stroke: var(--dg-bg); stroke-width: 4px; }
+.dg-graph .g-d { font-size: 11.5px; font-weight: 700; fill: var(--c); }
+
+/* wykresy */
+.dg-fc .p-ax { stroke: var(--dg-muted); stroke-width: 1.4; }
+.dg-fc .p-f { fill: none; stroke: var(--c); stroke-width: 2.6; stroke-linejoin: round; }
+.dg-fc .p-lab, .dg-fc .p-mt, .dg-fc .p-st { font-size: 12px; font-weight: 700; fill: var(--dg-muted); }
+.dg-fc .p-st { text-anchor: start; }
+.dg-fc .p-m { fill: #f43f5e; }
+.dg-fc .p-span { stroke-width: 6; stroke-linecap: round; }
+.dg-fc .p-span.s0 { stroke: #0ea5e9; }
+.dg-fc .p-span.s1 { stroke: #8b5cf6; }
+.dg-fc .p-span.s2 { stroke: #f59e0b; }
+.dg-fc .p-span.s3 { stroke: #10b981; }
+
+/* rysunki (fraktale itp.) */
+.dg-art .a-f { fill: var(--c); }
+.dg-art .a-s { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.dg-art .a-t { font-size: 12px; font-weight: 700; fill: var(--dg-muted); }
