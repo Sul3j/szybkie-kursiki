@@ -28,6 +28,8 @@
    .dg-timeline  oś czasu
    .dg-score     punktacja specyficzności selektora
    .dg-pane      panel „Kod” / „Wynik” z nagłówkiem
+   .dg-seq       sekwencja (napis, lista) w komórkach z indeksami (.on, .n)
+   .dg-mem       nazwy zmiennych wskazujące obiekty w pamięci
    ============================================================================= */
 
 .dg {
@@ -2429,4 +2431,243 @@
     width: 2px;
     height: 14px;
     background: var(--dg-strong);
+}
+
+
+/* =============================================================================
+   Sekwencja z indeksami (napis, lista, wycinek)
+   <div class="dg-seq c-blue"><div class="sq on"><small>0</small><b>'P'</b><small class="n">-6</small></div>...</div>
+   ============================================================================= */
+.dg-seq {
+    display: flex;
+    justify-content: center;
+    min-width: min-content;
+    margin: 0 auto;
+}
+
+.dg-seq .sq {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.dg-seq .sq > b {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 46px;
+    height: 46px;
+    padding: 0 10px;
+    margin-left: -1.5px;
+    border: 1.5px solid var(--dg-line);
+    background: var(--dg-surface);
+    color: var(--dg-strong);
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dg-seq .sq:first-child > b { border-radius: 9px 0 0 9px; margin-left: 0; }
+.dg-seq .sq:last-child > b { border-radius: 0 9px 9px 0; }
+.dg-seq .sq:only-child > b { border-radius: 9px; }
+
+.dg-seq .sq.on > b {
+    position: relative;
+    z-index: 1;
+    border-color: var(--c);
+    background: var(--c-soft);
+    color: var(--c-ink);
+}
+
+.dg-seq .sq.dim > b {
+    opacity: 0.45;
+}
+
+.dg-seq .sq > small {
+    font-family: 'Fira Code', Consolas, monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--dg-muted);
+    line-height: 1;
+}
+
+.dg-seq .sq > small.n {
+    color: #f43f5e;
+}
+
+.dg-seq .sq > small.e {
+    visibility: hidden;
+}
+
+.dg-seq-row {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+}
+
+.dg-seq-row.note {
+    grid-template-columns: 170px auto 1fr;
+}
+
+.dg-seq-row + .dg-seq-row {
+    border-top: 1px dashed var(--dg-border);
+}
+
+.dg-seq-row > code {
+    justify-self: end;
+}
+
+.dg-seq-row > .dg-seq {
+    margin: 0;
+    justify-content: flex-start;
+}
+
+.dg-seq-row > span {
+    color: var(--dg-muted);
+    font-size: 0.82rem;
+}
+
+/* =============================================================================
+   Pamięć: nazwy (etykiety) wskazujące obiekty
+   <div class="dg-mem"><div class="m-row"><div class="m-names"><span class="m-name">a</span>
+   <span class="m-name">b</span></div><i class="m-ar"></i><div class="m-obj c-blue">[1, 2]<small>list</small></div></div></div>
+   ============================================================================= */
+.dg-mem {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.dg-mem > .m-head,
+.dg-mem > .m-row {
+    display: grid;
+    grid-template-columns: 130px 70px 200px;
+    align-items: center;
+}
+
+.dg-mem > .m-head > span {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--dg-muted);
+    text-align: center;
+}
+
+.dg-mem .m-names {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.dg-mem .m-names:has(.m-name + .m-name)::after {
+    content: '';
+    position: absolute;
+    top: 21px;
+    bottom: 21px;
+    right: -14px;
+    width: 12px;
+    border: 2px solid var(--dg-line);
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+}
+
+.dg-mem .m-name {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    min-width: 80px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1.5px solid var(--dg-line);
+    background: var(--dg-surface);
+    font-family: 'Fira Code', Consolas, monospace;
+    font-weight: 700;
+    color: var(--dg-strong);
+}
+
+.dg-mem .m-ar {
+    position: relative;
+    height: 2px;
+    margin: 0 6px 0 16px;
+    background: var(--dg-line);
+}
+
+.dg-mem .m-ar::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    top: -5px;
+    border: 6px solid transparent;
+    border-left: 9px solid var(--dg-line);
+    border-right: 0;
+}
+
+.dg-mem .m-ar.none {
+    visibility: hidden;
+}
+
+.dg-mem .m-obj {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    justify-self: start;
+    min-height: 44px;
+    padding: 4px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--c);
+    background: var(--c-soft);
+    font-family: 'Fira Code', Consolas, monospace;
+    font-weight: 700;
+    color: var(--c-ink);
+    white-space: nowrap;
+}
+
+.dg-mem .m-obj > small {
+    font-family: inherit;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--dg-muted);
+}
+
+.dg-mem .m-obj.gone {
+    opacity: 0.45;
+    border-style: dashed;
+}
+
+@media (max-width: 640px) {
+    .dg-seq .sq > b {
+        min-width: 34px;
+        height: 38px;
+        padding: 0 6px;
+        font-size: 0.75rem;
+    }
+
+    .dg-seq-row,
+    .dg-seq-row.note {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .dg-seq-row > code {
+        justify-self: start;
+    }
+
+    .dg-mem > .m-head,
+    .dg-mem > .m-row {
+        grid-template-columns: 96px 44px minmax(0, 1fr);
+    }
+
+    .dg-mem .m-name {
+        min-width: 56px;
+        padding: 0 10px;
+    }
 }
