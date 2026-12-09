@@ -21,6 +21,15 @@
                     <span class="lesson-breadcrumb-count">Lekcja {{ lesson_number }} z {{ lessons_total }}</span>
                 </nav>
 
+                {% if tool_links %}
+                <a href="#narzedzia" class="lesson-tools-chip">
+                    <i class="fas fa-flask"></i>
+                    <span>Do tej lekcji są ćwiczenia w:
+                    {% for t in tool_links %}<strong>{{ t.name }}</strong>{% if not forloop.last %}, {% endif %}{% endfor %}</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                {% endif %}
+
                 {% if lesson.content_markdown %}
                     <div class="markdown-content" id="lessonBody">
                         {{ lesson.content_html|safe }}
@@ -51,6 +60,36 @@
                         {% endif %}
                     </div>
                 </div>
+                {% endif %}
+
+                {% if tool_links %}
+                <section class="lesson-tools" id="narzedzia" aria-labelledby="lessonToolsTitle">
+                    <div class="lesson-tools-head">
+                        <span class="lesson-tools-icon"><i class="fas fa-flask"></i></span>
+                        <div>
+                            <strong id="lessonToolsTitle">Przećwicz w narzędziach</strong>
+                            <span>Ten temat znajdziesz też w naszych interaktywnych narzędziach. Linki otwierają się w nowej karcie.</span>
+                        </div>
+                    </div>
+                    <div class="lesson-tools-grid">
+                        {% for t in tool_links %}
+                        <div class="lesson-tool lt-{{ t.color }}">
+                            <div class="lesson-tool-name">
+                                <span class="lesson-tool-badge"><i class="fas {{ t.icon }}"></i></span>
+                                <div>
+                                    <a href="{{ t.url }}" target="_blank" rel="noopener">{{ t.name }}</a>
+                                    <small>{{ t.desc }}</small>
+                                </div>
+                            </div>
+                            <ul>
+                                {% for l in t.links %}
+                                <li><a href="{{ l.url }}" target="_blank" rel="noopener"><span>{{ l.label }}</span><i class="fas fa-arrow-up-right-from-square"></i></a></li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </section>
                 {% endif %}
 
                 <nav class="lesson-pager" aria-label="Nawigacja między lekcjami">

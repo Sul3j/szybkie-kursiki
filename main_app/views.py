@@ -8,6 +8,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.utils.text import slugify
 from django.db.models import Count, Q
 from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
+from .tool_links import links_for
 
 logger = logging.getLogger(__name__)
 
@@ -133,6 +134,7 @@ def lesson_detail(request, course_slug, lesson_slug):
     return render(request, 'main_app/lesson_detail.html', {
         'course': lesson.course,
         'lesson': lesson,
+        'tool_links': links_for(lesson.course.slug, lesson.slug),
         'lesson_number': index + 1,
         'lessons_total': len(siblings),
         'prev_lesson': prev_lesson,
