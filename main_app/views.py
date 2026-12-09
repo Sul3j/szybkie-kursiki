@@ -10,8 +10,10 @@ from django.db.models import Count, Q
 from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
 from .tool_links import links_for
 from .course_sections import lesson_toc
+from .home_tools import TOOLS, BYTE_WAR
 
 logger = logging.getLogger(__name__)
+
 
 def home(request):
     # Optimize with prefetch_related to avoid N+1 queries
@@ -46,6 +48,8 @@ def home(request):
         cache.set('stats_total_quizzes', total_quizzes, 3600)
 
     return render(request, 'main_app/index.html', {
+        'tools': TOOLS,
+        'byte_war': BYTE_WAR,
         'featured_courses': featured_courses,
         'video_playlists': video_playlists,
         'projects': projects,

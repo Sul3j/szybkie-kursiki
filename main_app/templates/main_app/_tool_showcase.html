@@ -1,0 +1,60 @@
+{% load static %}
+<article class="tshow scroll-reveal{% if wide %} tshow--wide{% endif %}" style="--tc1: {{ tool.colors.0 }}; --tc2: {{ tool.colors.1 }};" data-tool-demo>
+    <div class="tshow-media">
+        <a class="tdemo" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer" aria-label="Otwórz {{ tool.name }} (nowa karta)">
+            <span class="tdemo-bar">
+                <span class="tdemo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="tdemo-url"><i class="fas fa-lock" aria-hidden="true"></i>{{ tool.host }}</span>
+                <span class="tdemo-live"><span aria-hidden="true"></span>Podgląd</span>
+            </span>
+            <span class="tdemo-screen">
+                <span class="tdemo-stage">
+                {% for frame in tool.frames %}
+                <img class="tdemo-frame{% if forloop.first %} is-active{% endif %}" src="{% static frame.src %}"
+                     alt="{{ tool.name }}: {{ frame.caption }}" width="1280" height="800" loading="lazy" decoding="async"
+                     data-x="{{ frame.x }}" data-y="{{ frame.y }}" data-caption="{{ frame.caption }}">
+                {% endfor %}
+                <span class="tdemo-ripple" aria-hidden="true"></span>
+                <span class="tdemo-cursor" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 2.5v17.2l4.3-4.1 2.9 6.6 3-1.3-2.9-6.5 6-.4z" fill="#fff" stroke="#0f172a" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </span>
+                </span>
+                <span class="tdemo-open">Otwórz narzędzie <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+            </span>
+        </a>
+        <div class="tdemo-steps">
+            <div class="tdemo-progress">
+                {% for frame in tool.frames %}
+                <button type="button" class="{% if forloop.first %}is-active{% endif %}" data-step="{{ forloop.counter0 }}" aria-label="Krok {{ forloop.counter }}: {{ frame.caption }}"><span></span></button>
+                {% endfor %}
+            </div>
+            <p class="tdemo-caption"><span class="tdemo-num">1/{{ tool.frames|length }}</span><span class="tdemo-text">{{ tool.frames.0.caption }}</span></p>
+        </div>
+    </div>
+
+    <div class="tshow-body">
+        <div class="tshow-head">
+            <span class="tshow-icon"><i class="{{ tool.icon }}" aria-hidden="true"></i></span>
+            <div>
+                <h3 class="tshow-name">{{ tool.name }}</h3>
+                <div class="tshow-meta">
+                    <span class="tshow-cat">{{ tool.category }}</span>
+                    <span class="tshow-tag">{{ tool.tag }}</span>
+                </div>
+            </div>
+        </div>
+        <p class="tshow-headline">{{ tool.headline }}</p>
+        <p class="tshow-text">{{ tool.text }}</p>
+        <ul class="tshow-features">
+            {% for feature in tool.features %}
+            <li><i class="fas fa-check" aria-hidden="true"></i><span>{{ feature }}</span></li>
+            {% endfor %}
+        </ul>
+        <div class="tshow-footer">
+            <a class="tshow-cta" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+                <span>{{ tool.cta }}</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <span class="tshow-note"><i class="fas fa-bolt" aria-hidden="true"></i>Za darmo, bez logowania</span>
+        </div>
+    </div>
+</article>
