@@ -1,509 +1,233 @@
-class VSCodeTypewriter {
-    constructor() {
-        this.codeSnippets = [];
-        this.currentSnippet = 0;
-        this.currentLine = 0;
-        this.currentChar = 0;
-        this.typingSpeed = 100;
-        this.lastTypeTime = 0;
-        this.isDeleting = false;
-        this.pauseTime = 0;
-        this.pauseDuration = 2000; 
+/*
+ * Hero: makieta edytora VS Code.
+ * Trzy pliki (zakładki i Explorer są klikalne). Kod jest wpisywany znak po znaku,
+ * a bez interakcji edytor sam przechodzi do kolejnego pliku.
+ */
+(function () {
+    'use strict';
 
-        this.init();
-    }
-
-    init() {
-        this.codeElement = document.getElementById('vscode-code');
-        this.lineNumbersElement = document.getElementById('vscode-line-numbers');
-        this.editorElement = document.querySelector('.vscode-editor');
-        this.filenameElement = document.getElementById('vscode-filename');
-        this.tabNameElement = document.getElementById('vscode-tab-name');
-        this.tabIconElement = document.getElementById('vscode-tab-icon');
-        this.explorerFileElement = document.getElementById('vscode-explorer-file');
-        this.languageElement = document.getElementById('vscode-language');
-
-        if (!this.codeElement) {
-            console.error('VSCode elements not found');
-            return;
-        }
-
-        this.createCodeSnippets();
-        this.startTyping();
-        this.setupScrollSync();
-
-        console.log('VSCodeTypewriter: Initialized!');
-    }
-
-    setupScrollSync() {
-        if (this.editorElement && this.lineNumbersElement) {
-            this.editorElement.addEventListener('scroll', () => {
-                this.lineNumbersElement.style.transform = `translateY(-${this.editorElement.scrollTop}px)`;
-            });
-        }
-    }
-
-    createCodeSnippets() {
-        this.codeSnippets.push({
+    const FILES = [
+        {
+            name: 'scraper.py',
             language: 'Python',
-            filename: 'scraper.py',
-            icon: 'fab fa-python',
-            iconColor: '#3776ab',
-            lines: [
-                { text: 'import', type: 'keyword' },
-                { text: ' requests', type: 'text' },
-                { text: '\n', type: 'text' },
-                { text: 'from', type: 'keyword' },
-                { text: ' bs4 ', type: 'text' },
-                { text: 'import', type: 'keyword' },
-                { text: ' BeautifulSoup', type: 'class' },
-                { text: '\n\n', type: 'text' },
-                { text: 'def', type: 'keyword' },
-                { text: ' scrape_website', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: 'url', type: 'param' },
-                { text: '):\n    ', type: 'text' },
-                { text: 'response', type: 'text' },
-                { text: ' = ', type: 'operator' },
-                { text: 'requests', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'get', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: 'url', type: 'param' },
-                { text: ')\n    ', type: 'text' },
-                { text: 'soup', type: 'text' },
-                { text: ' = ', type: 'operator' },
-                { text: 'BeautifulSoup', type: 'class' },
-                { text: '(', type: 'text' },
-                { text: 'response', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'text', type: 'text' },
-                { text: ')\n    ', type: 'text' },
-                { text: 'return', type: 'keyword' },
-                { text: ' soup', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'find_all', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: '"article"', type: 'string' },
-                { text: ')', type: 'text' }
-            ]
-        });
-
-        this.codeSnippets.push({
+            formatter: 'Ruff',
+            syntax: 'python',
+            code: [
+                'import requests',
+                'from bs4 import BeautifulSoup',
+                '',
+                'def scrape_titles(url):',
+                '    html = requests.get(url).text',
+                '    soup = BeautifulSoup(html, "lxml")',
+                '    return [h.text for h in soup("h2")]',
+                '',
+                'print(scrape_titles("https://example.com"))',
+            ].join('\n'),
+        },
+        {
+            name: 'app.js',
             language: 'JavaScript',
-            filename: 'api.js',
-            icon: 'fab fa-js',
-            iconColor: '#f7df1e',
-            lines: [
-                { text: 'async', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'function', type: 'keyword' },
-                { text: ' fetchUsers', type: 'function' },
-                { text: '() {\n  ', type: 'text' },
-                { text: 'try', type: 'keyword' },
-                { text: ' {\n    ', type: 'text' },
-                { text: 'const', type: 'keyword' },
-                { text: ' response = ', type: 'text' },
-                { text: 'await', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'fetch', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: "'/api/users'", type: 'string' },
-                { text: ');\n    ', type: 'text' },
-                { text: 'const', type: 'keyword' },
-                { text: ' data = ', type: 'text' },
-                { text: 'await', type: 'keyword' },
-                { text: ' response', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'json', type: 'function' },
-                { text: '();\n    ', type: 'text' },
-                { text: 'return', type: 'keyword' },
-                { text: ' data', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'map', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: 'user', type: 'param' },
-                { text: ' ', type: 'text' },
-                { text: '=>', type: 'operator' },
-                { text: ' ({\n      id: user', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'id,\n      name: user', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'name\n    }));\n  } ', type: 'text' },
-                { text: 'catch', type: 'keyword' },
-                { text: ' (error) {\n    ', type: 'text' },
-                { text: 'console', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'error', type: 'function' },
-                { text: '(', type: 'text' },
-                { text: "'Failed to fetch'", type: 'string' },
-                { text: ', error);\n  }\n}', type: 'text' }
-            ]
-        });
+            formatter: 'Prettier',
+            syntax: 'js',
+            code: [
+                'const list = document.querySelector("ul");',
+                '',
+                'async function loadCourses() {',
+                '  const res = await fetch("/api/courses");',
+                '  const courses = await res.json();',
+                '  list.innerHTML = courses',
+                '    .map((c) => `<li>${c.title}</li>`)',
+                '    .join("");',
+                '}',
+                '',
+                'loadCourses();',
+            ].join('\n'),
+        },
+        {
+            name: 'database.sql',
+            language: 'MySQL',
+            formatter: 'SQLFluff',
+            syntax: 'sql',
+            code: [
+                '-- Najlepiej sprzedające się produkty',
+                'SELECT p.nazwa, SUM(z.ilosc) AS sprzedano',
+                'FROM produkty p',
+                'JOIN zamowienia z ON z.produkt_id = p.id',
+                'GROUP BY p.nazwa',
+                'ORDER BY sprzedano DESC',
+                'LIMIT 5;',
+            ].join('\n'),
+        },
+    ];
 
-        this.codeSnippets.push({
-            language: 'Angular',
-            filename: 'app.component.ts',
-            icon: 'fab fa-angular',
-            iconColor: '#dd0031',
-            lines: [
-                { text: 'import', type: 'keyword' },
-                { text: ' { Component, ', type: 'text' },
-                { text: 'OnInit', type: 'class' },
-                { text: ' } ', type: 'text' },
-                { text: 'from', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: "'@angular/core'", type: 'string' },
-                { text: ';\n\n@', type: 'text' },
-                { text: 'Component', type: 'class' },
-                { text: '({\n  ', type: 'text' },
-                { text: 'selector', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: "'app-root'", type: 'string' },
-                { text: ',\n  ', type: 'text' },
-                { text: 'templateUrl', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: "'./app.component.html'", type: 'string' },
-                { text: '\n})\n', type: 'text' },
-                { text: 'export', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'class', type: 'keyword' },
-                { text: ' AppComponent ', type: 'class' },
-                { text: 'implements', type: 'keyword' },
-                { text: ' OnInit {\n  ', type: 'text' },
-                { text: 'title', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'string', type: 'class' },
-                { text: ' = ', type: 'operator' },
-                { text: "'Szybkie Kursiki'", type: 'string' },
-                { text: ';\n  ', type: 'text' },
-                { text: 'users', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'any', type: 'class' },
-                { text: '[] = [];\n\n  ', type: 'text' },
-                { text: 'ngOnInit', type: 'function' },
-                { text: '(): ', type: 'text' },
-                { text: 'void', type: 'class' },
-                { text: ' {\n    ', type: 'text' },
-                { text: 'this', type: 'keyword' },
-                { text: '.', type: 'operator' },
-                { text: 'loadUsers', type: 'function' },
-                { text: '();\n  }\n}', type: 'text' }
-            ]
-        });
+    const KEYWORDS = {
+        python: ['import', 'from', 'def', 'return', 'for', 'in', 'if', 'else', 'class', 'with', 'as', 'None', 'True', 'False'],
+        js: ['const', 'let', 'var', 'async', 'await', 'function', 'return', 'if', 'else', 'for', 'of', 'new', 'class', 'import', 'export'],
+        sql: ['SELECT', 'FROM', 'JOIN', 'ON', 'WHERE', 'GROUP', 'BY', 'ORDER', 'DESC', 'ASC', 'LIMIT', 'AS', 'AND', 'OR', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE'],
+    };
+    const BUILTINS = {
+        python: ['print', 'len', 'range'],
+        js: ['document', 'console', 'window'],
+        sql: ['SUM', 'COUNT', 'AVG', 'MIN', 'MAX'],
+    };
+    const COMMENT = { python: '#', js: '//', sql: '--' };
 
-        this.codeSnippets.push({
-            language: 'TypeScript',
-            filename: 'types.ts',
-            icon: 'fab fa-js-square',
-            iconColor: '#3178c6',
-            lines: [
-                { text: 'interface', type: 'keyword' },
-                { text: ' User {\n  ', type: 'text' },
-                { text: 'id', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'number', type: 'class' },
-                { text: ';\n  ', type: 'text' },
-                { text: 'name', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'string', type: 'class' },
-                { text: ';\n  ', type: 'text' },
-                { text: 'email', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'string', type: 'class' },
-                { text: ';\n  ', type: 'text' },
-                { text: 'role', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: '"admin"', type: 'string' },
-                { text: ' | ', type: 'operator' },
-                { text: '"user"', type: 'string' },
-                { text: ';\n}\n\n', type: 'text' },
-                { text: 'const', type: 'keyword' },
-                { text: ' fetchUser ', type: 'function' },
-                { text: '= ', type: 'operator' },
-                { text: 'async', type: 'keyword' },
-                { text: ' (', type: 'text' },
-                { text: 'id', type: 'param' },
-                { text: ': ', type: 'operator' },
-                { text: 'number', type: 'class' },
-                { text: '): ', type: 'operator' },
-                { text: 'Promise', type: 'class' },
-                { text: '<', type: 'operator' },
-                { text: 'User', type: 'class' },
-                { text: '> ', type: 'operator' },
-                { text: '=> ', type: 'operator' },
-                { text: '{\n  ', type: 'text' },
-                { text: 'const', type: 'keyword' },
-                { text: ' response = ', type: 'text' },
-                { text: 'await', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'fetch', type: 'function' },
-                { text: '(`/users/${', type: 'string' },
-                { text: 'id', type: 'param' },
-                { text: '}`);\n  ', type: 'string' },
-                { text: 'return', type: 'keyword' },
-                { text: ' response', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'json', type: 'function' },
-                { text: '();\n};', type: 'text' }
-            ]
-        });
+    const TYPE_DELAY = 18;     // ms na znak
+    const PAUSE_AFTER = 3500;  // ms przerwy przed kolejnym plikiem
 
-        this.codeSnippets.push({
-            language: 'C#',
-            filename: 'UserController.cs',
-            icon: 'fas fa-code',
-            iconColor: '#68217a',
-            lines: [
-                { text: 'using', type: 'keyword' },
-                { text: ' Microsoft.AspNetCore.Mvc;\n\n', type: 'text' },
-                { text: 'namespace', type: 'keyword' },
-                { text: ' Api.Controllers\n{\n  [', type: 'text' },
-                { text: 'ApiController', type: 'class' },
-                { text: ']\n  [', type: 'text' },
-                { text: 'Route', type: 'class' },
-                { text: '(', type: 'text' },
-                { text: '"api/[controller]"', type: 'string' },
-                { text: ')]\n  ', type: 'text' },
-                { text: 'public', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'class', type: 'keyword' },
-                { text: ' UserController ', type: 'class' },
-                { text: ': ', type: 'operator' },
-                { text: 'ControllerBase', type: 'class' },
-                { text: '\n  {\n    [', type: 'text' },
-                { text: 'HttpGet', type: 'class' },
-                { text: ']\n    ', type: 'text' },
-                { text: 'public', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'async', type: 'keyword' },
-                { text: ' Task<', type: 'text' },
-                { text: 'IActionResult', type: 'class' },
-                { text: '> GetUsers()\n    {\n      ', type: 'text' },
-                { text: 'var', type: 'keyword' },
-                { text: ' users = ', type: 'text' },
-                { text: 'await', type: 'keyword' },
-                { text: ' _context', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'Users\n        ', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'Where', type: 'function' },
-                { text: '(u ', type: 'text' },
-                { text: '=>', type: 'operator' },
-                { text: ' u', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'IsActive)\n        ', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'ToListAsync', type: 'function' },
-                { text: '();\n\n      ', type: 'text' },
-                { text: 'return', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'Ok', type: 'function' },
-                { text: '(users);\n    }\n  }\n}', type: 'text' }
-            ]
-        });
-
-        this.codeSnippets.push({
-            language: 'C++',
-            filename: 'vector.cpp',
-            icon: 'fas fa-code',
-            iconColor: '#00599c',
-            lines: [
-                { text: '#include', type: 'keyword' },
-                { text: ' <iostream>\n', type: 'text' },
-                { text: '#include', type: 'keyword' },
-                { text: ' <vector>\n', type: 'text' },
-                { text: '#include', type: 'keyword' },
-                { text: ' <algorithm>\n\n', type: 'text' },
-                { text: 'int', type: 'class' },
-                { text: ' main', type: 'function' },
-                { text: '() {\n  std::', type: 'text' },
-                { text: 'vector', type: 'class' },
-                { text: '<', type: 'operator' },
-                { text: 'int', type: 'class' },
-                { text: '> numbers = {', type: 'text' },
-                { text: '5', type: 'number' },
-                { text: ', ', type: 'text' },
-                { text: '2', type: 'number' },
-                { text: ', ', type: 'text' },
-                { text: '8', type: 'number' },
-                { text: ', ', type: 'text' },
-                { text: '1', type: 'number' },
-                { text: ', ', type: 'text' },
-                { text: '9', type: 'number' },
-                { text: '};\n\n  std::', type: 'text' },
-                { text: 'sort', type: 'function' },
-                { text: '(numbers', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'begin(), numbers', type: 'text' },
-                { text: '.', type: 'operator' },
-                { text: 'end());\n\n  ', type: 'text' },
-                { text: 'for', type: 'keyword' },
-                { text: ' (', type: 'text' },
-                { text: 'const', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: 'auto', type: 'keyword' },
-                { text: '& num : numbers) {\n    std::cout ', type: 'text' },
-                { text: '<<', type: 'operator' },
-                { text: ' num ', type: 'text' },
-                { text: '<<', type: 'operator' },
-                { text: ' ', type: 'text' },
-                { text: '" "', type: 'string' },
-                { text: ';\n  }\n\n  ', type: 'text' },
-                { text: 'return', type: 'keyword' },
-                { text: ' ', type: 'text' },
-                { text: '0', type: 'number' },
-                { text: ';\n}', type: 'text' }
-            ]
-        });
-    }
-
-    switchToSnippet(index) {
-        const snippet = this.codeSnippets[index];
-
-        this.filenameElement.textContent = snippet.filename;
-        this.tabNameElement.textContent = snippet.filename;
-        this.languageElement.textContent = snippet.language;
-
-        this.tabIconElement.className = snippet.icon;
-        this.tabIconElement.style.color = snippet.iconColor;
-
-        const explorerIcon = this.explorerFileElement.querySelector('.vscode-file-icon');
-        if (explorerIcon) {
-            explorerIcon.className = 'vscode-file-icon ' + snippet.icon;
-            explorerIcon.style.color = snippet.iconColor;
+    /* Prosty tokenizer: zwraca listę [klasa, tekst]. */
+    function tokenize(code, syntax) {
+        const kw = KEYWORDS[syntax];
+        const builtins = BUILTINS[syntax];
+        const c = COMMENT[syntax].replace(/[/]/g, '\\/');
+        const re = new RegExp(
+            '(' + c + '.*)' +                                       // 1 komentarz
+            '|("(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|`[^`]*`)' + // 2 tekst
+            '|(\\b\\d+(?:\\.\\d+)?\\b)' +                            // 3 liczba
+            '|([A-Za-z_][\\w]*)' +                                   // 4 słowo
+            '|(=>|[=+\\-*/<>!.])',                                   // 5 operator
+            'g'
+        );
+        const out = [];
+        let last = 0;
+        let m;
+        while ((m = re.exec(code)) !== null) {
+            if (m.index > last) out.push(['', code.slice(last, m.index)]);
+            let cls = '';
+            if (m[1]) cls = 'vscode-comment';
+            else if (m[2]) cls = 'vscode-string';
+            else if (m[3]) cls = 'vscode-number';
+            else if (m[4]) {
+                const word = m[4];
+                const next = code.charAt(re.lastIndex);
+                const isKw = syntax === 'sql' ? kw.indexOf(word.toUpperCase()) !== -1 && word === word.toUpperCase() : kw.indexOf(word) !== -1;
+                if (isKw) cls = 'vscode-keyword';
+                else if (builtins.indexOf(word) !== -1 || next === '(') cls = 'vscode-function';
+                else if (/^[A-Z]/.test(word) && syntax !== 'sql') cls = 'vscode-class';
+            } else if (m[5]) cls = 'vscode-operator';
+            out.push([cls, m[0]]);
+            last = re.lastIndex;
         }
-        const explorerName = this.explorerFileElement.querySelector('span');
-        if (explorerName) {
-            explorerName.textContent = snippet.filename;
-        }
+        if (last < code.length) out.push(['', code.slice(last)]);
+        return out;
     }
 
-    getColorForType(type) {
-        const colors = {
-            'keyword': 'vscode-keyword',
-            'function': 'vscode-function',
-            'class': 'vscode-class',
-            'string': 'vscode-string',
-            'number': 'vscode-number',
-            'comment': 'vscode-comment',
-            'operator': 'vscode-operator',
-            'param': 'vscode-param',
-            'text': ''
-        };
-        return colors[type] || '';
+    function escapeHtml(text) {
+        return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    updateLineNumbers(count) {
-        this.lineNumbersElement.innerHTML = '';
-        for (let i = 1; i <= Math.max(count, 10); i++) {
-            const lineNum = document.createElement('div');
-            lineNum.className = 'vscode-line-number';
-            lineNum.textContent = i;
-            this.lineNumbersElement.appendChild(lineNum);
-        }
-    }
+    function init() {
+        const codeEl = document.getElementById('vscode-code');
+        if (!codeEl) return;
 
-    startTyping() {
-        this.switchToSnippet(this.currentSnippet);
-        requestAnimationFrame((timestamp) => this.animate(timestamp));
-    }
+        const lineNumbersEl = document.getElementById('vscode-line-numbers');
+        const editorEl = document.querySelector('.vscode-editor');
+        const filenameEl = document.getElementById('vscode-filename');
+        const languageEl = document.getElementById('vscode-language');
+        const formatterEl = document.getElementById('vscode-formatter');
+        const tabs = Array.prototype.slice.call(document.querySelectorAll('.vscode-tab[data-file]'));
+        const explorerFiles = Array.prototype.slice.call(document.querySelectorAll('.vscode-file[data-file]'));
 
-    animate(timestamp) {
-        const snippet = this.codeSnippets[this.currentSnippet];
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const tokens = FILES.map(function (f) { return tokenize(f.code, f.syntax); });
 
-        if (this.pauseTime > 0) {
-            if (timestamp - this.pauseTime >= this.pauseDuration) {
-                this.isDeleting = true;
-                this.pauseTime = 0;
+        let current = 0;
+        let typed = 0;
+        let timer = null;
+        let autoplay = !reduceMotion;
+
+        function render(index, chars, withCursor) {
+            const parts = tokens[index];
+            let html = '';
+            let left = chars;
+            for (let i = 0; i < parts.length && left > 0; i++) {
+                const text = parts[i][1].slice(0, left);
+                left -= text.length;
+                html += parts[i][0] ? '<span class="' + parts[i][0] + '">' + escapeHtml(text) + '</span>' : escapeHtml(text);
             }
-        } else if (timestamp - this.lastTypeTime >= this.typingSpeed) {
-            this.lastTypeTime = timestamp;
+            const lines = html.split('\n');
+            if (withCursor) lines[lines.length - 1] += '<span class="vscode-cursor"></span>';
+            codeEl.innerHTML = lines.map(function (line) {
+                return '<div class="vscode-code-line">' + (line || ' ') + '</div>';
+            }).join('');
 
-            if (this.isDeleting) {
-                if (this.currentChar > 0) {
-                    this.currentChar--;
-                } else {
-                    this.isDeleting = false;
-                    this.currentSnippet = (this.currentSnippet + 1) % this.codeSnippets.length;
-                    this.switchToSnippet(this.currentSnippet);
-                }
-            } else {
-                if (this.currentChar < snippet.lines.length) {
-                    this.currentChar++;
-                } else {
-                    this.pauseTime = timestamp;
-                }
+            const count = Math.max(lines.length, 10);
+            if (lineNumbersEl.childElementCount !== count) {
+                let nums = '';
+                for (let n = 1; n <= count; n++) nums += '<div class="vscode-line-number">' + n + '</div>';
+                lineNumbersEl.innerHTML = nums;
             }
-
-            this.render();
         }
 
-        requestAnimationFrame((timestamp) => this.animate(timestamp));
-    }
-
-    render() {
-        const snippet = this.codeSnippets[this.currentSnippet];
-        const codeLines = [];
-        let currentLine = '';
-        let lineCount = 1;
-
-        for (let i = 0; i < this.currentChar && i < snippet.lines.length; i++) {
-            const segment = snippet.lines[i];
-            const text = segment.text;
-            const colorClass = this.getColorForType(segment.type);
-
-            const parts = text.split('\n');
-
-            parts.forEach((part, index) => {
-                if (index > 0) {
-                    codeLines.push(currentLine);
-                    currentLine = '';
-                    lineCount++;
-                }
-
-                if (part) {
-                    if (colorClass) {
-                        currentLine += `<span class="${colorClass}">${this.escapeHtml(part)}</span>`;
-                    } else {
-                        currentLine += this.escapeHtml(part);
-                    }
-                }
+        function select(index) {
+            const file = FILES[index];
+            current = index;
+            typed = 0;
+            filenameEl.textContent = file.name;
+            languageEl.textContent = file.language;
+            if (formatterEl) formatterEl.textContent = file.formatter;
+            tabs.forEach(function (tab, i) {
+                const active = i === index;
+                tab.classList.toggle('vscode-tab-active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
             });
+            explorerFiles.forEach(function (el, i) {
+                el.classList.toggle('vscode-file-active', i === index);
+            });
+            if (editorEl) editorEl.scrollTop = 0;
         }
 
-        if (currentLine) {
-            codeLines.push(currentLine);
-        }
-
-        if (!this.isDeleting && this.currentChar < snippet.lines.length) {
-            const lastIndex = codeLines.length - 1;
-            if (lastIndex >= 0) {
-                codeLines[lastIndex] += '<span class="vscode-cursor"></span>';
+        function step() {
+            const total = FILES[current].code.length;
+            if (typed < total) {
+                typed++;
+                render(current, typed, true);
+                timer = setTimeout(step, FILES[current].code.charAt(typed - 1) === '\n' ? TYPE_DELAY * 4 : TYPE_DELAY);
+            } else {
+                render(current, total, false);
+                if (autoplay) {
+                    timer = setTimeout(function () {
+                        select((current + 1) % FILES.length);
+                        step();
+                    }, PAUSE_AFTER);
+                }
             }
         }
 
-        this.codeElement.innerHTML = codeLines.map(line =>
-            `<div class="vscode-code-line">${line || ' '}</div>`
-        ).join('');
+        function open(index, fromUser) {
+            clearTimeout(timer);
+            if (fromUser) autoplay = false; // użytkownik wybrał plik: zostajemy na nim
+            select(index);
+            if (reduceMotion) {
+                render(index, FILES[index].code.length, false);
+            } else {
+                step();
+            }
+        }
 
-        this.updateLineNumbers(Math.max(codeLines.length, 1));
+        tabs.concat(explorerFiles).forEach(function (el) {
+            el.addEventListener('click', function () {
+                open(parseInt(el.getAttribute('data-file'), 10), true);
+            });
+        });
+
+        // Strzałki w pasku zakładek (role="tablist")
+        tabs.forEach(function (tab, i) {
+            tab.addEventListener('keydown', function (e) {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                e.preventDefault();
+                const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+                tabs[next].focus();
+                open(next, true);
+            });
+        });
+
+        open(0, false);
     }
 
-    escapeHtml(text) {
-        const div = document.createElement('div');
-        div.textContent = text;
-        return div.innerHTML;
-    }
-}
-
-document.addEventListener('DOMContentLoaded', function() {
-    const codeElement = document.getElementById('vscode-code');
-
-    if (codeElement) {
-        new VSCodeTypewriter();
-        console.log('VSCodeTypewriter: Ready!');
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
     } else {
-        console.log('VSCodeTypewriter: Code element not found, skipping initialization');
+        init();
     }
-});
+})();

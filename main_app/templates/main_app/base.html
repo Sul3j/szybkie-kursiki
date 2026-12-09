@@ -60,7 +60,7 @@
                     <li><a href="{% if is_home_page %}#courses{% else %}{% url 'courses' %}{% endif %}" class="nav-link"><i class="fas fa-graduation-cap nav-icon-mobile"></i><span class="nav-text">Kursy</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#tools" class="nav-link"><i class="fas fa-toolbox nav-icon-mobile"></i><span class="nav-text">Narzędzia</span></a></li>
                     <li><a href="{% if not is_home_page %}/{% endif %}#projects" class="nav-link"><i class="fas fa-diagram-project nav-icon-mobile"></i><span class="nav-text">Projekty</span></a></li>
-                    <li><a href="{% if not is_home_page %}/{% endif %}#posts" class="nav-link"><i class="fas fa-newspaper nav-icon-mobile"></i><span class="nav-text">Blog</span></a></li>
+                    <li><a href="{% url 'blog_list' %}" class="nav-link"><i class="fas fa-newspaper nav-icon-mobile"></i><span class="nav-text">Blog</span></a></li>
                     <li><a href="{% url 'exams:list' %}" class="nav-link"><i class="fas fa-file-pen nav-icon-mobile"></i><span class="nav-text">Sprawdziany</span></a></li>
                     <li id="theme-switch" style="display: flex;">
                         <a href="{% url 'courses' %}" class="nav-button">
@@ -82,7 +82,7 @@
 
     <footer class="site-footer">
         <div class="container">
-            <div class="site-footer-top">
+            <div class="site-footer-grid">
                 <div class="site-footer-brand">
                     <a href="/" class="logo">
                         <div class="logo-icon">
@@ -99,30 +99,30 @@
                             <span class="logo-sub">Nauka w ekspresowym tempie</span>
                         </div>
                     </a>
+                    <p class="site-footer-tagline">Darmowe kursy, zadania i narzędzia do nauki programowania oraz przygotowań do egzaminów INF.03 i INF.04.</p>
+                    <p class="site-footer-copy">&copy; 2026 szybkie-kursiki.pl · autor: <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener noreferrer">Szymon Sulejczak</a></p>
                 </div>
 
-                <div class="site-footer-social">
-                    <a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-                        <i class="fab fa-youtube"></i>
-                    </a>
-                    <a href="https://github.com/szybkie-kursiki" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://discord.gg/NcV6g6Up" target="_blank" rel="noopener noreferrer" aria-label="Discord" title="Discord">
-                        <i class="fab fa-discord"></i>
-                    </a>
-                    <a href="mailto:kontakt@szybkie-kursiki.pl" aria-label="E-mail" title="kontakt@szybkie-kursiki.pl">
-                        <i class="far fa-envelope"></i>
-                    </a>
-                </div>
-            </div>
+                <nav class="site-footer-col" aria-label="Szybkie linki">
+                    <h2 class="site-footer-heading">Szybkie linki</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="{% if not is_home_page %}/{% endif %}#tools"><i class="fas fa-toolbox"></i>Narzędzia</a></li>
+                        <li><a href="{% url 'courses' %}"><i class="fas fa-graduation-cap"></i>Kursy</a></li>
+                        <li><a href="{% url 'course_detail' 'inf-03' %}"><i class="fas fa-award"></i>Egzamin INF.03</a></li>
+                        <li><a href="{% url 'exams:list' %}"><i class="fas fa-file-pen"></i>Sprawdziany</a></li>
+                    </ul>
+                </nav>
 
-            <div class="site-footer-bottom">
-                <p>&copy; 2026 szybkie-kursiki.pl</p>
-                <div class="site-footer-links">
-                    <a href="{% url 'privacy_policy' %}">Polityka prywatności</a>
-                    <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
-                    <span>autor: <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener noreferrer">Szymon Sulejczak</a></span>
+                <div class="site-footer-col">
+                    <h2 class="site-footer-heading">Społeczność i kontakt</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="{% url 'blog_list' %}"><i class="fas fa-newspaper"></i>Blog</a></li>
+                        <li><a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i>YouTube</a></li>
+                        <li><a href="https://github.com/szybkie-kursiki" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a></li>
+                        <li><a href="https://discord.gg/NcV6g6Up" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i>Discord</a></li>
+                        <li><a href="mailto:kontakt@szybkie-kursiki.pl"><i class="far fa-envelope"></i>kontakt@szybkie-kursiki.pl</a></li>
+                        <li><a href="{% url 'privacy_policy' %}"><i class="fas fa-shield-halved"></i>Polityka prywatności</a></li>
+                    </ul>
                 </div>
             </div>
         </div>

@@ -602,8 +602,10 @@ class ViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'main_app/index.html')
         self.assertIn('featured_courses', response.context)
-        self.assertIn('recent_posts', response.context)
         self.assertIn('video_playlists', response.context)
+        # sekcja postów została usunięta ze strony głównej, blog ma osobną stronę
+        self.assertNotIn('recent_posts', response.context)
+        self.assertContains(response, reverse('blog_list'))
 
     def test_courses_view(self):
         """Test courses view returns 200 and lists courses"""
@@ -715,6 +717,19 @@ class ViewsTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'main_app/blog_post_detail.html')
         self.assertEqual(response.context['blog_post'], self.blog_post)
+
+    def test_blog_list_view(self):
+        """Lista wpisów pokazuje tylko opublikowane posty"""
+        response = self.client.get(reverse('blog_list'))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'main_app/blog_list.html')
+        self.assertIn(self.blog_post, response.context['posts'])
+        self.assertContains(response, self.blog_post.title)
+
+        self.blog_post.is_published = False
+        self.blog_post.save()
+        response = self.client.get(reverse('blog_list'))
+        self.assertNotIn(self.blog_post, response.context['posts'])
 
     def test_blog_post_detail_unpublished(self):
         """Test that unpublished blog posts return 404"""

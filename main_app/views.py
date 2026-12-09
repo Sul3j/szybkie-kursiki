@@ -19,10 +19,6 @@ def home(request):
         is_active=True
     ).prefetch_related('tags').order_by('-created_at')[:3]
 
-    recent_posts = BlogPost.objects.filter(
-        is_published=True
-    ).only('id', 'title', 'slug', 'short_description', 'published_date').order_by('-published_date')[:6]
-
     video_playlists = VideoPlaylist.objects.filter(
         is_active=True
     ).only('id', 'title', 'youtube_playlist_url', 'thumbnail', 'description', 'order').order_by('order', '-created_at')[:6]
@@ -51,7 +47,6 @@ def home(request):
 
     return render(request, 'main_app/index.html', {
         'featured_courses': featured_courses,
-        'recent_posts': recent_posts,
         'video_playlists': video_playlists,
         'projects': projects,
         'total_courses': total_courses,
@@ -281,6 +276,16 @@ def practical_task_detail(request, course_slug, lesson_slug):
         'pygments_style': pygments_css,
         'is_home_page': False
     })
+
+def blog_list(request):
+    posts = BlogPost.objects.filter(
+        is_published=True
+    ).only('id', 'title', 'slug', 'short_description', 'author_name', 'published_date').order_by('-published_date')
+    return render(request, 'main_app/blog_list.html', {
+        'posts': posts,
+        'is_home_page': False
+    })
+
 
 def blog_post_detail(request, slug):
     blog_post = get_object_or_404(BlogPost, slug=slug, is_published=True)

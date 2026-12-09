@@ -30,6 +30,9 @@
                         <span>Rozpocznij naukę</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
+                    <a href="#tools" class="btn btn-outline btn-hero btn-hero-ghost">
+                        <span>Wypróbuj narzędzia</span>
+                    </a>
                 </div>
 
                 <div class="hero-stats">
@@ -60,6 +63,15 @@
                             <div class="hero-stat-label">Kursów</div>
                         </div>
                     </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-icon">
+                            <i class="fas fa-toolbox"></i>
+                        </div>
+                        <div class="hero-stat-content">
+                            <div class="hero-stat-value">7</div>
+                            <div class="hero-stat-label">Narzędzi online</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -72,19 +84,29 @@
                             <span class="vscode-light vscode-light-maximize"></span>
                         </div>
                         <div class="vscode-title">
-                            <span id="vscode-filename">main.py</span>
+                            <span id="vscode-filename">scraper.py</span>
                             <span class="vscode-title-sep">—</span>
                             <span class="vscode-project">Szybkie Kursiki</span>
                         </div>
                         <div class="vscode-titlebar-end"></div>
                     </div>
 
-                    <div class="vscode-tabs">
-                        <div class="vscode-tab vscode-tab-active">
-                            <i class="vscode-tab-icon" id="vscode-tab-icon"></i>
-                            <span class="vscode-tab-name" id="vscode-tab-name">main.py</span>
-                            <div class="vscode-tab-close">×</div>
-                        </div>
+                    <div class="vscode-tabs" role="tablist" aria-label="Otwarte pliki">
+                        <button type="button" class="vscode-tab vscode-tab-active" role="tab" aria-selected="true" data-file="0">
+                            <i class="vscode-tab-icon fab fa-python" style="color:#3776ab"></i>
+                            <span class="vscode-tab-name">scraper.py</span>
+                            <span class="vscode-tab-close" aria-hidden="true">×</span>
+                        </button>
+                        <button type="button" class="vscode-tab" role="tab" aria-selected="false" data-file="1">
+                            <i class="vscode-tab-icon fab fa-js" style="color:#e8b800"></i>
+                            <span class="vscode-tab-name">app.js</span>
+                            <span class="vscode-tab-close" aria-hidden="true">×</span>
+                        </button>
+                        <button type="button" class="vscode-tab" role="tab" aria-selected="false" data-file="2">
+                            <i class="vscode-tab-icon fas fa-database" style="color:#e38c00"></i>
+                            <span class="vscode-tab-name">database.sql</span>
+                            <span class="vscode-tab-close" aria-hidden="true">×</span>
+                        </button>
                     </div>
 
                     <div class="vscode-main">
@@ -116,35 +138,23 @@
                                     <i class="far fa-folder-open"></i>
                                     <span>SZYBKIE KURSIKI</span>
                                 </div>
-                                <div class="vscode-file vscode-file-active" id="vscode-explorer-file">
-                                    <i class="vscode-file-icon"></i>
-                                    <span>main.py</span>
-                                </div>
-                                <div class="vscode-file">
-                                    <i class="fab fa-js"></i>
+                                <button type="button" class="vscode-file vscode-file-active" data-file="0">
+                                    <i class="fab fa-python" style="color:#3776ab"></i>
+                                    <span>scraper.py</span>
+                                </button>
+                                <button type="button" class="vscode-file" data-file="1">
+                                    <i class="fab fa-js" style="color:#e8b800"></i>
                                     <span>app.js</span>
-                                </div>
-                                <div class="vscode-file">
-                                    <i class="fas fa-database"></i>
+                                </button>
+                                <button type="button" class="vscode-file" data-file="2">
+                                    <i class="fas fa-database" style="color:#e38c00"></i>
                                     <span>database.sql</span>
-                                </div>
+                                </button>
                             </div>
                         </div>
                         <div class="vscode-editor">
-                            <div class="vscode-line-numbers" id="vscode-line-numbers">
-                                <div class="vscode-line-number">1</div>
-                                <div class="vscode-line-number">2</div>
-                                <div class="vscode-line-number">3</div>
-                                <div class="vscode-line-number">4</div>
-                                <div class="vscode-line-number">5</div>
-                                <div class="vscode-line-number">6</div>
-                                <div class="vscode-line-number">7</div>
-                                <div class="vscode-line-number">8</div>
-                                <div class="vscode-line-number">9</div>
-                                <div class="vscode-line-number">10</div>
-                            </div>
-                            <div class="vscode-code" id="vscode-code">
-                            </div>
+                            <div class="vscode-line-numbers" id="vscode-line-numbers"></div>
+                            <div class="vscode-code" id="vscode-code"></div>
                             <div class="vscode-minimap">
                                 <div class="vscode-minimap-content"></div>
                             </div>
@@ -165,7 +175,7 @@
                             <span class="vscode-statusbar-item">LF</span>
                             <span class="vscode-statusbar-item" id="vscode-language">Python</span>
                             <span class="vscode-statusbar-item">
-                                <i class="fas fa-check-circle"></i> Prettier
+                                <i class="fas fa-check-circle"></i> <span id="vscode-formatter">Ruff</span>
                             </span>
                         </div>
                     </div>
@@ -174,7 +184,7 @@
         </div>
     </div>
 
-    <a href="#mission" class="hero-scroll-indicator">
+    <a href="#trust" class="hero-scroll-indicator" aria-label="Przewiń w dół">
         <div class="mouse-scroll">
             <div class="mouse">
                 <div class="mouse-wheel"></div>
@@ -183,50 +193,146 @@
     </a>
 </section>
 
-<section id="mission" class="mission">
-    <div class="mission-particles"></div>
+<section id="trust" class="trust-bar" aria-label="Dlaczego Szybkie Kursiki">
+    <div class="container">
+        <ul class="trust-list">
+            <li class="trust-item">
+                <span class="trust-icon"><i class="fas fa-gift"></i></span>
+                <span class="trust-text">100% za darmo</span>
+            </li>
+            <li class="trust-item">
+                <span class="trust-icon"><i class="fas fa-user-lock"></i></span>
+                <span class="trust-text">Bez logowania</span>
+            </li>
+            <li class="trust-item">
+                <span class="trust-icon"><i class="fas fa-award"></i></span>
+                <span class="trust-text">Pod egzaminy INF.03 / INF.04</span>
+            </li>
+            <li class="trust-item">
+                <span class="trust-icon"><i class="fas fa-laptop-code"></i></span>
+                <span class="trust-text">Praktyka w przeglądarce</span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<section id="tools" class="tools">
+    <div class="tools-particles"></div>
     <div class="container">
         <div class="section-header">
-            <h2 class="section-title">Nasza Misja</h2>
+            <h2 class="section-title">Narzędzia</h2>
             <p class="section-description">
-                Wierzymy, że pogłębianie wiedzy technicznej z zakresu technologii informatycznych nie musi być nude i mozolne, dlatego platforma ma na celu przekazywać wiedzę w sposób inspirujący daleki od monotonii.
+                Interaktywne aplikacje do ćwiczeń: programowanie, bazy danych, strony WWW i algorytmy. Wszystkie za darmo, w przeglądarce.
             </p>
         </div>
 
-        <div class="values">
-            <div class="value-card scroll-reveal">
-                <div class="value-card-glow"></div>
-                <div class="value-icon">
-                    <i class="fas fa-lock-open"></i>
+        <div class="tools-grid">
+            <a href="https://sql-playground.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fas fa-database"></i></span>
+                    <div>
+                        <h3 class="tool-title">SQL Playground</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">Bazy danych</span>
+                            <span class="tool-tag">Pod INF.03</span>
+                        </div>
+                    </div>
                 </div>
-                <h3 class="value-title">Dostępność</h3>
-                <p class="value-description">
-                    Wszystkie kursy są całkowicie darmowe. Treści nie są ukrywane pod płatnymi abonamentami.
-                </p>
-            </div>
+                <p class="tool-description">Pisz zapytania SQL na prawdziwej bazie MySQL ze sklepem internetowym, z zadaniami jak na egzaminie.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://schema-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fas fa-project-diagram"></i></span>
+                    <div>
+                        <h3 class="tool-title">Schema Lab</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">Projektowanie baz</span>
+                            <span class="tool-tag">Diagram ERD</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="tool-description">Projektuj schematy baz danych na diagramie ERD i eksportuj gotowy kod SQL do MySQL.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://code-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fas fa-code"></i></span>
+                    <div>
+                        <h3 class="tool-title">Code Lab</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">Programowanie</span>
+                            <span class="tool-tag">Pod INF.04</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="tool-description">C++, C# i Python w przeglądarce: materiały, przykłady i zadania sprawdzane automatycznie.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://web-academy.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fas fa-laptop-code"></i></span>
+                    <div>
+                        <h3 class="tool-title">Web Academy</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">JavaScript i PHP</span>
+                            <span class="tool-tag">Symulator</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="tool-description">Kurs JavaScriptu i PHP z symulatorem serwera PHP 8, formularzami, sesjami i bazą danych.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://algorithm-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fas fa-sitemap"></i></span>
+                    <div>
+                        <h3 class="tool-title">Algorithm Lab</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">Algorytmika</span>
+                            <span class="tool-tag">Pod maturę</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="tool-description">Buduj schematy blokowe, uruchamiaj je krok po kroku i zamieniaj na C++, Pythona lub pseudokod.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
+            <a href="https://web-dev-academy.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
+                <div class="tool-card-head">
+                    <span class="tool-icon-wrapper"><i class="fab fa-html5"></i></span>
+                    <div>
+                        <h3 class="tool-title">Web Dev Academy</h3>
+                        <div class="tool-meta">
+                            <span class="tool-category">HTML i CSS</span>
+                            <span class="tool-tag">Podgląd na żywo</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="tool-description">HTML i CSS od zera z edytorem i podglądem strony na żywo. Na końcu budujesz własne portfolio.</p>
+                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
+            </a>
 
-            <div class="value-card scroll-reveal">
-                <div class="value-card-glow"></div>
-                <div class="value-icon">
-                    <i class="fas fa-chalkboard-teacher"></i>
+            <a href="https://byte-war.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-banner scroll-reveal">
+                <div class="tool-banner-deco" aria-hidden="true">
+                    <i class="fas fa-microchip"></i>
+                    <i class="fas fa-network-wired"></i>
+                    <i class="fas fa-database"></i>
+                    <i class="fas fa-code"></i>
+                    <i class="fas fa-shield-halved"></i>
                 </div>
-                <h3 class="value-title">Jakość</h3>
-                <p class="value-description">
-                    Kursy tworzone są w sposób zwięzły i konkretny.
-                    Uczą tego, co naprawdę przydaje się w pracy.
-                </p>
-            </div>
-
-            <div class="value-card scroll-reveal">
-                <div class="value-card-glow"></div>
-                <div class="value-icon">
-                    <i class="fas fa-hands-helping"></i>
+                <span class="tool-banner-icon"><i class="fas fa-gamepad"></i></span>
+                <div class="tool-banner-body">
+                    <span class="tool-tag tool-tag-light">Gra edukacyjna</span>
+                    <h3 class="tool-banner-title">Byte War</h3>
+                    <p class="tool-banner-text">Kampania z informatyki: od sprzętu i sieci po HTML, bazy danych i algorytmy. Mini-gry, bossowie i postępy zapisywane w przeglądarce.</p>
+                    <ul class="tool-banner-stats">
+                        <li><i class="fas fa-layer-group"></i> 6 sektorów</li>
+                        <li><i class="fas fa-flag"></i> 15 misji</li>
+                        <li><i class="fas fa-skull"></i> Bossowie</li>
+                    </ul>
                 </div>
-                <h3 class="value-title">Wsparcie</h3>
-                <p class="value-description">
-                    Poza materiałami teoretycznymi na platformie znajdziesz, zadania praktyczne i interaktywne.
-                </p>
-            </div>
+                <span class="tool-banner-button">Zagraj teraz <i class="fas fa-play"></i></span>
+            </a>
         </div>
     </div>
 </section>
@@ -290,7 +396,7 @@
                 </div>
                 <h3 class="course-title">Elektronika & AI</h3>
                 <p class="course-description">
-                    Od RaspberryPI po zaawansowane systemy AI.
+                    Od Raspberry Pi po zaawansowane systemy AI.
                 </p>
                 <ul class="course-features">
                     <li class="course-feature"><i class="fas fa-check"></i><span>IoT i systemy wbudowane</span></li>
@@ -318,7 +424,7 @@
 
         {% if video_playlists %}
         <div class="video-slider-wrapper">
-            <button class="video-nav video-prev" aria-label="Previous videos">
+            <button class="video-nav video-prev" aria-label="Poprzednie playlisty">
                 <i class="fas fa-chevron-left"></i>
             </button>
 
@@ -326,40 +432,26 @@
                 <div class="video-track">
                     {% for playlist in video_playlists %}
                     <a href="{{ playlist.youtube_playlist_url }}" target="_blank" rel="noopener noreferrer" class="video-card">
-                        <div class="video-card-glow"></div>
-                        <div class="video-card-gradient"></div>
-
                         <div class="video-thumbnail">
-                            <img src="{{ playlist.thumbnail.url }}" alt="{{ playlist.title }}" loading="lazy">
-                            <div class="video-gradient-overlay"></div>
-
-                            <div class="video-overlay">
-                                <span class="video-overlay-text">Zobacz playlistę na YouTube</span>
-                                <i class="fas fa-arrow-right"></i>
-                            </div>
+                            <img src="{{ playlist.thumbnail.url }}" alt="" loading="lazy">
+                            <span class="video-play" aria-hidden="true"><i class="fas fa-play"></i></span>
                         </div>
 
                         <div class="video-body">
+                            <span class="video-meta"><i class="fab fa-youtube"></i> YouTube • Playlista</span>
                             <h3 class="video-title">{{ playlist.title }}</h3>
                             <p class="video-description">{{ playlist.description }}</p>
-
-                            <div class="video-footer">
-                                <div class="video-platform">
-                                    <i class="fab fa-youtube"></i>
-                                    <span>YouTube</span>
-                                </div>
-                                <div class="video-cta">
-                                    <span>Oglądaj teraz</span>
-                                    <i class="fas fa-external-link-alt"></i>
-                                </div>
-                            </div>
+                            <span class="video-button">
+                                <i class="fab fa-youtube"></i>
+                                <span>Oglądaj na YouTube</span>
+                            </span>
                         </div>
                     </a>
                     {% endfor %}
                 </div>
             </div>
 
-            <button class="video-nav video-next" aria-label="Next videos">
+            <button class="video-nav video-next" aria-label="Następne playlisty">
                 <i class="fas fa-chevron-right"></i>
             </button>
 
@@ -370,98 +462,6 @@
             <p>Brak dostępnych kursów wideo.</p>
         </div>
         {% endif %}
-    </div>
-</section>
-
-<section id="tools" class="tools">
-    <div class="tools-particles"></div>
-    <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Narzędzia</h2>
-            <p class="section-description">
-                Interaktywne aplikacje do ćwiczeń: programowanie, bazy danych, strony WWW i algorytmy. Wszystkie za darmo, w przeglądarce.
-            </p>
-        </div>
-
-        <div class="tools-grid">
-            <a href="https://sql-playground.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-database"></i></span>
-                    <div>
-                        <h3 class="tool-title">SQL Playground</h3>
-                        <span class="tool-category">Bazy danych</span>
-                    </div>
-                </div>
-                <p class="tool-description">Pisz zapytania SQL na prawdziwej bazie MySQL ze sklepem internetowym. Pod egzamin INF.03.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://schema-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-project-diagram"></i></span>
-                    <div>
-                        <h3 class="tool-title">Schema Lab</h3>
-                        <span class="tool-category">Projektowanie baz</span>
-                    </div>
-                </div>
-                <p class="tool-description">Projektuj schematy baz danych na diagramie ERD i eksportuj gotowy kod SQL do MySQL.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://code-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-code"></i></span>
-                    <div>
-                        <h3 class="tool-title">Code Lab</h3>
-                        <span class="tool-category">Programowanie</span>
-                    </div>
-                </div>
-                <p class="tool-description">C++, C# i Python w przeglądarce: materiały, przykłady i zadania sprawdzane automatycznie.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://web-academy.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-laptop-code"></i></span>
-                    <div>
-                        <h3 class="tool-title">Web Academy</h3>
-                        <span class="tool-category">JavaScript i PHP</span>
-                    </div>
-                </div>
-                <p class="tool-description">Kurs JavaScriptu i PHP z symulatorem serwera PHP 8, formularzami, sesjami i bazą danych.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://algorithm-lab.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-sitemap"></i></span>
-                    <div>
-                        <h3 class="tool-title">Algorithm Lab</h3>
-                        <span class="tool-category">Algorytmika</span>
-                    </div>
-                </div>
-                <p class="tool-description">Buduj schematy blokowe, uruchamiaj je krok po kroku i zamieniaj na C++, Pythona lub pseudokod.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://web-dev-academy.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fab fa-html5"></i></span>
-                    <div>
-                        <h3 class="tool-title">Web Dev Academy</h3>
-                        <span class="tool-category">HTML i CSS</span>
-                    </div>
-                </div>
-                <p class="tool-description">HTML i CSS od zera z edytorem i podglądem strony na żywo. Na końcu budujesz własne portfolio.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-            <a href="https://byte-war.szybkie-kursiki.pl" target="_blank" rel="noopener noreferrer" class="tool-card scroll-reveal">
-                <div class="tool-card-head">
-                    <span class="tool-icon-wrapper"><i class="fas fa-gamepad"></i></span>
-                    <div>
-                        <h3 class="tool-title">Byte War</h3>
-                        <span class="tool-category">Gra edukacyjna</span>
-                    </div>
-                </div>
-                <p class="tool-description">Kampania z informatyki: od sprzętu i sieci po HTML, bazy danych i algorytmy. Mini-gry i bossowie.</p>
-                <span class="tool-button">Otwórz <i class="fas fa-arrow-right"></i></span>
-            </a>
-        </div>
     </div>
 </section>
 
@@ -477,7 +477,7 @@
 
         {% if projects %}
         <div class="projects-slider-wrapper">
-            <button class="projects-nav projects-prev" aria-label="Previous projects">
+            <button class="projects-nav projects-prev" aria-label="Poprzednie projekty">
                 <i class="fas fa-chevron-left"></i>
             </button>
 
@@ -525,7 +525,7 @@
                 </div>
             </div>
 
-            <button class="projects-nav projects-next" aria-label="Next projects">
+            <button class="projects-nav projects-next" aria-label="Następne projekty">
                 <i class="fas fa-chevron-right"></i>
             </button>
 
@@ -539,77 +539,36 @@
     </div>
 </section>
 
-<section id="posts" class="posts">
-    <div class="posts-particles"></div>
+<section id="about" class="about-author">
     <div class="container">
-        <div class="section-header">
-            <h2 class="section-title">Posty</h2>
-            <p class="section-description">
-                Najnowsze artykuły i wpisy z naszego bloga
-            </p>
-        </div>
-
-        {% if recent_posts %}
-        <div class="posts-slider-wrapper">
-            <button class="posts-nav posts-prev" aria-label="Previous posts">
-                <i class="fas fa-chevron-left"></i>
-            </button>
-
-            <div class="posts-slider">
-                <div class="posts-track">
-                    {% for post in recent_posts %}
-                    <a href="{% url 'blog_post_detail' post.slug %}" class="post-card">
-                        <div class="post-card-glow"></div>
-                        <div class="post-card-gradient"></div>
-
-                        <div class="post-header">
-                            <div class="post-badge">
-                                <i class="fas fa-newspaper"></i>
-                                <span>Artykuł</span>
-                            </div>
-                            <div class="post-bookmark">
-                                <i class="far fa-bookmark"></i>
-                            </div>
-                        </div>
-
-                        <div class="post-body">
-                            <h3 class="post-title">{{ post.title }}</h3>
-                            <p class="post-description">{{ post.short_description }}</p>
-
-                            <div class="post-footer">
-                                <div class="post-meta">
-                                    <span class="post-author">
-                                        <i class="fas fa-user"></i>
-                                        {{ post.author_name }}
-                                    </span>
-                                    <span class="post-date">
-                                        <i class="fas fa-calendar"></i>
-                                        {{ post.published_date|date:"d M Y" }}
-                                    </span>
-                                </div>
-
-                                <div class="post-read-more">
-                                    <span>Czytaj więcej</span>
-                                    <i class="fas fa-arrow-right"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    {% endfor %}
+        <div class="about-card scroll-reveal">
+            <div class="about-photo">
+                {# Miejsce na zdjęcie: zamień ten blok na <img src="..." alt="Szymon Sulejczak"> #}
+                <div class="about-photo-placeholder" aria-hidden="true">
+                    <span>SS</span>
                 </div>
             </div>
-
-            <button class="posts-nav posts-next" aria-label="Next posts">
-                <i class="fas fa-chevron-right"></i>
-            </button>
-
-            <div class="posts-dots"></div>
+            <div class="about-body">
+                <span class="about-eyebrow">O autorze</span>
+                <h2 class="about-name">Szymon Sulejczak</h2>
+                <p class="about-text">
+                    Platformę tworzę jako praktyczne wsparcie w nauce programowania i przygotowaniach do egzaminów zawodowych
+                    INF.03 i INF.04. Lekcje, zadania i narzędzia powstają na podstawie zajęć z uczniami, więc skupiają się na tym,
+                    co naprawdę trzeba umieć.
+                </p>
+                <div class="about-links">
+                    <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener noreferrer" class="about-link">
+                        <i class="fas fa-globe"></i><span>szymonsulejczak.com</span>
+                    </a>
+                    <a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener noreferrer" class="about-link">
+                        <i class="fab fa-youtube"></i><span>YouTube</span>
+                    </a>
+                    <a href="https://github.com/szybkie-kursiki" target="_blank" rel="noopener noreferrer" class="about-link">
+                        <i class="fab fa-github"></i><span>GitHub</span>
+                    </a>
+                </div>
+            </div>
         </div>
-        {% else %}
-        <div class="no-posts">
-            <p>Brak opublikowanych postów.</p>
-        </div>
-        {% endif %}
     </div>
 </section>
 

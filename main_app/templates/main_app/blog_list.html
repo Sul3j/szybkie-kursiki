@@ -1,0 +1,63 @@
+{% extends 'main_app/base.html' %}
+
+{% block title %}Blog – Szybkie Kursiki{% endblock %}
+{% block og_title %}Blog – Szybkie Kursiki{% endblock %}
+{% block meta_description %}Artykuły i wpisy o programowaniu, bazach danych i egzaminach zawodowych na blogu Szybkie Kursiki.{% endblock %}
+{% block og_description %}Artykuły i wpisy o programowaniu, bazach danych i egzaminach zawodowych na blogu Szybkie Kursiki.{% endblock %}
+
+{% block content %}
+<section class="posts blog-list">
+    <div class="posts-particles"></div>
+    <div class="container">
+        <div class="section-header">
+            <h1 class="section-title">Blog</h1>
+            <p class="section-description">Artykuły i wpisy o programowaniu, bazach danych i egzaminach zawodowych</p>
+        </div>
+
+        {% if posts %}
+        <div class="blog-grid">
+            {% for post in posts %}
+            <a href="{% url 'blog_post_detail' post.slug %}" class="post-card">
+                <div class="post-card-glow"></div>
+                <div class="post-card-gradient"></div>
+
+                <div class="post-header">
+                    <div class="post-badge">
+                        <i class="fas fa-newspaper"></i>
+                        <span>Artykuł</span>
+                    </div>
+                </div>
+
+                <div class="post-body">
+                    <h2 class="post-title">{{ post.title }}</h2>
+                    <p class="post-description">{{ post.short_description }}</p>
+
+                    <div class="post-footer">
+                        <div class="post-meta">
+                            <span class="post-author">
+                                <i class="fas fa-user"></i>
+                                {{ post.author_name }}
+                            </span>
+                            <span class="post-date">
+                                <i class="fas fa-calendar"></i>
+                                {{ post.published_date|date:"d.m.Y" }}
+                            </span>
+                        </div>
+
+                        <div class="post-read-more">
+                            <span>Czytaj więcej</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-posts">
+            <p>Brak opublikowanych postów.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
