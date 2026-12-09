@@ -125,6 +125,15 @@
 {% endblock %}
 
 {% block extra_js %}
+<script>
+try {
+    (function (c, l) {
+        var k = 'sk:seen:' + c, seen = JSON.parse(localStorage.getItem(k) || '[]');
+        if (seen.indexOf(l) === -1) { seen.push(l); localStorage.setItem(k, JSON.stringify(seen)); }
+        localStorage.setItem('sk:last:' + c, l);
+    })('{{ course.slug|escapejs }}', '{{ lesson.slug|escapejs }}');
+} catch (e) {}
+</script>
 <script src="{% static 'main_app/js/lesson-detail.js' %}"></script>
 <script src="{% static 'main_app/js/lesson-reading.js' %}" defer></script>
 {% endblock %}

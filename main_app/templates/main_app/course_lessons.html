@@ -24,45 +24,118 @@
                 <div class="course-title-content">
                     <h1>{{ course.title }}</h1>
                     <p class="course-description">{{ course.short_description }}</p>
+                    {% if lessons %}
+                    <ul class="toc-stats">
+                        {% for n, label, icon in stats %}
+                        <li><i class="fas {{ icon }}"></i> <strong>{{ n }}</strong> {{ label }}</li>
+                        {% endfor %}
+                    </ul>
+                    <div class="toc-start">
+                        {% with first=lessons.0 %}
+                        <a href="{{ first.get_absolute_url }}" class="btn btn-primary toc-start-btn" data-toc-continue>
+                            <i class="fas fa-play"></i> <span data-toc-continue-label>Zacznij od lekcji 1</span>
+                        </a>
+                        {% endwith %}
+                        <span class="toc-start-hint" data-toc-progress hidden></span>
+                    </div>
+                    {% endif %}
                 </div>
             </div>
         </div>
 
-        <div class="lessons-container">
-            <h2 class="section-title"><i class="fas fa-list-ol"></i> Spis lekcji</h2>
-            <div class="lessons-grid">
-                {% for lesson in lessons %}
-                <a href="{{ lesson.get_absolute_url }}" class="lesson-card">
-                    <div class="lesson-number">
-                        <span>{{ forloop.counter }}</span>
-                    </div>
-                    <div class="lesson-content">
-                        <h3>{{ lesson.title }}</h3>
-                        <div class="lesson-meta">
-                            <span><i class="far fa-file-alt"></i> Materiały</span>
-                            {% if lesson.quiz %}
-                                <span><i class="fa-solid fa-question"></i> Quiz</span>
-                            {% endif %}
-                            {% if lesson.practicaltask %}
-                                <span><i class="fa-solid fa-code"></i> Zadanie praktyczne </span>
-                            {% endif %}
-                        </div>
-                    </div>
-                    <div class="lesson-arrow">
-                        <i class="fas fa-chevron-right"></i>
-                    </div>
-                </a>
-                {% empty %}
-                <div class="empty-lessons">
-                    <i class="fas fa-book-open"></i>
-                    <p>Ten kurs nie ma jeszcze żadnych lekcji.</p>
-                    <a href="{% url 'courses' %}" class="btn btn-primary">
-                        <i class="fas fa-arrow-left"></i> Zobacz inne kursy
-                    </a>
-                </div>
-                {% endfor %}
+        <div class="lessons-container toc" data-course="{{ course.slug }}">
+            <div class="toc-head">
+                <h2 class="section-title"><i class="fas fa-list-ol"></i> Spis lekcji</h2>
+                {% if sections.0.name and sections|length > 1 %}
+                <nav class="toc-jump" aria-label="Działy kursu">
+                    {% for sec in sections %}
+                    <a href="#dzial-{{ sec.number }}"><span>{{ sec.number }}</span>{{ sec.name }}</a>
+                    {% endfor %}
+                </nav>
+                {% endif %}
             </div>
+
+            {% for sec in sections %}
+            <section class="toc-section"{% if sec.name %} id="dzial-{{ sec.number }}"{% endif %}>
+                {% if sec.name %}
+                <header class="toc-section-head">
+                    <span class="toc-section-num">Dział {{ sec.number }}</span>
+                    <h3>{{ sec.name }}</h3>
+                    <span class="toc-section-range">{% if sec.first == sec.last %}lekcja {{ sec.first }}{% else %}lekcje {{ sec.first }}–{{ sec.last }}{% endif %}</span>
+                </header>
+                {% endif %}
+                <ol class="toc-list">
+                    {% for row in sec.lessons %}
+                    <li>
+                        <a href="{{ row.lesson.get_absolute_url }}" class="toc-item{% if row.is_project %} is-project{% endif %}" data-slug="{{ row.lesson.slug }}">
+                            <span class="toc-num">
+                                <span class="toc-num-n">{{ row.n }}</span>
+                                <i class="fas fa-check toc-num-done" aria-hidden="true"></i>
+                            </span>
+                            <span class="toc-title">
+                                {% if row.is_project %}<i class="fas fa-trophy toc-trophy" aria-hidden="true"></i>{% endif %}{{ row.lesson.title }}
+                                <span class="toc-visited-label">otwarta</span>
+                            </span>
+                            <span class="toc-badges">
+                                {% if row.has_quiz %}<span class="toc-badge b-quiz" title="Quiz do lekcji"><i class="fas fa-circle-question"></i><span>Quiz</span></span>{% endif %}
+                                {% if row.has_task %}<span class="toc-badge b-task" title="Zadanie praktyczne"><i class="fas fa-code"></i><span>Zadanie</span></span>{% endif %}
+                                {% if row.tools %}<span class="toc-badge b-tools" title="Ćwiczenia w narzędziach: {{ row.tools|join:', ' }}"><i class="fas fa-flask"></i><span>Narzędzia</span></span>{% endif %}
+                            </span>
+                            <i class="fas fa-chevron-right toc-arrow" aria-hidden="true"></i>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ol>
+            </section>
+            {% empty %}
+            {% endfor %}
+
+            {% if not lessons %}
+            <div class="empty-lessons">
+                <i class="fas fa-book-open"></i>
+                <p>Ten kurs nie ma jeszcze żadnych lekcji.</p>
+                <a href="{% url 'courses' %}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i> Zobacz inne kursy
+                </a>
+            </div>
+            {% endif %}
+
+            {% if lessons %}
+            <p class="toc-legend">
+                <span><i class="fas fa-circle-question"></i> quiz</span>
+                <span><i class="fas fa-code"></i> zadanie praktyczne</span>
+                <span><i class="fas fa-flask"></i> ćwiczenia w naszych narzędziach</span>
+                <span><i class="fas fa-check"></i> lekcja już otwarta na tym urządzeniu</span>
+            </p>
+            {% endif %}
         </div>
     </div>
 </section>
+<script>
+(function () {
+    var box = document.querySelector('.toc');
+    if (!box) return;
+    var course = box.dataset.course, seen = [], last = null;
+    try {
+        seen = JSON.parse(localStorage.getItem('sk:seen:' + course) || '[]');
+        last = localStorage.getItem('sk:last:' + course);
+    } catch (e) {}
+    var items = box.querySelectorAll('.toc-item'), lastItem = null, count = 0;
+    items.forEach(function (a) {
+        if (seen.indexOf(a.dataset.slug) !== -1) { a.classList.add('is-seen'); count++; }
+        if (a.dataset.slug === last) { a.classList.add('is-last'); lastItem = a; }
+    });
+    if (lastItem) {
+        var btn = document.querySelector('[data-toc-continue]');
+        btn.href = lastItem.href;
+        btn.querySelector('[data-toc-continue-label]').textContent =
+            'Kontynuuj: lekcja ' + lastItem.querySelector('.toc-num-n').textContent;
+    }
+    if (count) {
+        var p = document.querySelector('[data-toc-progress]');
+        p.textContent = 'Otwarte lekcje: ' + count + ' z ' + items.length;
+        p.hidden = false;
+    }
+})();
+</script>
 {% endblock %}

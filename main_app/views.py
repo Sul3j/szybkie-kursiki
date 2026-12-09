@@ -9,6 +9,7 @@ from django.utils.text import slugify
 from django.db.models import Count, Q
 from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
 from .tool_links import links_for
+from .course_sections import lesson_toc
 
 logger = logging.getLogger(__name__)
 
@@ -109,12 +110,35 @@ def course_detail(request, slug):
 
 def course_lessons(request, course_slug):
     course = get_object_or_404(Course, slug=course_slug, is_active=True)
-    lessons = course.lessons.all().order_by('order')
+    lessons = list(
+        course.lessons.select_related('quiz', 'practicaltask').defer('content_markdown').order_by('order')
+    )
+    sections = lesson_toc(course, lessons)
+    rows = [r for s in sections for r in s['lessons']]
+    quizzes = sum(r['has_quiz'] for r in rows)
+    tasks = sum(r['has_task'] for r in rows)
+    stats = [
+        (len(rows), plural_pl(len(rows), 'lekcja', 'lekcje', 'lekcji'), 'fa-book-open'),
+        (quizzes, plural_pl(quizzes, 'quiz', 'quizy', 'quizów'), 'fa-circle-question'),
+        (tasks, plural_pl(tasks, 'zadanie', 'zadania', 'zadań'), 'fa-code'),
+    ]
+    if sections[0]['name']:
+        stats.append((len(sections), plural_pl(len(sections), 'dział', 'działy', 'działów'), 'fa-layer-group'))
     return render(request, 'main_app/course_lessons.html', {
         'course': course,
         'lessons': lessons,
+        'sections': sections,
+        'stats': [s for s in stats if s[0]],
         'is_home_page': False
     })
+
+
+def plural_pl(n, one, few, many):
+    if n == 1:
+        return one
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return few
+    return many
 
 def lesson_detail(request, course_slug, lesson_slug):
     # Optimize with select_related to avoid extra query for course
