@@ -1,5 +1,7 @@
 {% load static %}
-<article class="tshow scroll-reveal{% if wide %} tshow--wide{% endif %}" style="--tc1: {{ tool.colors.0 }}; --tc2: {{ tool.colors.1 }};" data-tool-demo>
+<article class="tshow tslider-slide{% if tool.slug == 'bytewar' %} tshow--wide{% endif %}{% if first %} is-current{% endif %}" id="tool-{{ tool.slug }}"
+         role="tabpanel" aria-labelledby="tool-tab-{{ tool.slug }}" aria-roledescription="slajd"{% if not first %} aria-hidden="true" inert{% endif %}
+         style="--tc1: {{ tool.colors.0 }}; --tc2: {{ tool.colors.1 }};" data-tool-demo>
     <div class="tshow-media">
         <a class="tdemo" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer" aria-label="Otwórz {{ tool.name }} (nowa karta)">
             <span class="tdemo-bar">

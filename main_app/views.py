@@ -48,8 +48,7 @@ def home(request):
         cache.set('stats_total_quizzes', total_quizzes, 3600)
 
     return render(request, 'main_app/index.html', {
-        'tools': TOOLS,
-        'byte_war': BYTE_WAR,
+        'tools': TOOLS + [BYTE_WAR],
         'featured_courses': featured_courses,
         'video_playlists': video_playlists,
         'projects': projects,

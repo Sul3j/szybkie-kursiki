@@ -227,11 +227,33 @@
             </p>
         </div>
 
-        <div class="tools-showcase">
-            {% for tool in tools %}
-            {% include 'main_app/_tool_showcase.html' with tool=tool wide=False %}
-            {% endfor %}
-            {% include 'main_app/_tool_showcase.html' with tool=byte_war wide=True %}
+        <div class="tslider scroll-reveal" data-tool-slider>
+            <div class="tslider-tabs" role="tablist" aria-label="Wybierz narzędzie">
+                {% for tool in tools %}
+                <button type="button" class="tslider-tab{% if forloop.first %} is-active{% endif %}" role="tab" id="tool-tab-{{ tool.slug }}"
+                        aria-controls="tool-{{ tool.slug }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                        tabindex="{% if forloop.first %}0{% else %}-1{% endif %}" style="--tc1: {{ tool.colors.0 }}; --tc2: {{ tool.colors.1 }};">
+                    <i class="{{ tool.icon }}" aria-hidden="true"></i><span>{{ tool.name }}</span>
+                </button>
+                {% endfor %}
+            </div>
+
+            <div class="tslider-viewport">
+                <div class="tslider-track">
+                    {% for tool in tools %}
+                    {% include 'main_app/_tool_showcase.html' with tool=tool first=forloop.first %}
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="tslider-nav">
+                <button type="button" class="tslider-arrow" data-dir="-1" aria-label="Poprzednie narzędzie"><i class="fas fa-arrow-left" aria-hidden="true"></i></button>
+                <div class="tslider-dots" aria-hidden="true">
+                    {% for tool in tools %}<span class="{% if forloop.first %}is-active{% endif %}"></span>{% endfor %}
+                </div>
+                <span class="tslider-count" aria-live="polite">1 / {{ tools|length }}</span>
+                <button type="button" class="tslider-arrow" data-dir="1" aria-label="Następne narzędzie"><i class="fas fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
         </div>
     </div>
 </section>
