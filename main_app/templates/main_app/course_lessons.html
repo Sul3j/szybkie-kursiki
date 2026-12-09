@@ -53,6 +53,14 @@
                     {% endfor %}
                 </nav>
                 {% endif %}
+                {% if lessons %}
+                <p class="toc-legend">
+                    <span class="lg-quiz"><i class="fas fa-circle-question"></i> quiz</span>
+                    <span class="lg-task"><i class="fas fa-code"></i> zadanie praktyczne</span>
+                    <span class="lg-tools"><i class="fas fa-flask"></i> ćwiczenia w naszych narzędziach</span>
+                    <span class="lg-done"><i class="fas fa-check"></i> lekcja już otwarta na tym urządzeniu</span>
+                </p>
+                {% endif %}
             </div>
 
             {% for sec in sections %}
@@ -100,14 +108,6 @@
             </div>
             {% endif %}
 
-            {% if lessons %}
-            <p class="toc-legend">
-                <span><i class="fas fa-circle-question"></i> quiz</span>
-                <span><i class="fas fa-code"></i> zadanie praktyczne</span>
-                <span><i class="fas fa-flask"></i> ćwiczenia w naszych narzędziach</span>
-                <span><i class="fas fa-check"></i> lekcja już otwarta na tym urządzeniu</span>
-            </p>
-            {% endif %}
         </div>
     </div>
 </section>

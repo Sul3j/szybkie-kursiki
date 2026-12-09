@@ -499,21 +499,31 @@
 .toc-item.is-project .toc-num { color: #b45309; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.3); }
 
 .toc-legend {
-    display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 28px 0 0; padding-top: 16px;
-    border-top: 1px solid rgba(15, 23, 42, 0.08); font-size: 0.82rem; color: var(--gray);
+    display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 16px 0 0;
+    font-size: 0.82rem; color: var(--gray);
 }
-.toc-legend i { margin-right: 4px; color: #94a3b8; }
+.toc-legend i { margin-right: 4px; }
+.toc-legend .lg-quiz i { color: #4338ca; }
+.toc-legend .lg-task i { color: #0f766e; }
+.toc-legend .lg-tools i { color: #6d28d9; }
+.toc-legend .lg-done i { color: #10b981; }
+
+/* w wierszach same ikony (opis w legendzie i w title) */
+.toc-badge span { display: none; }
+.toc-badge { padding: 0; width: 26px; height: 26px; justify-content: center; }
 
 .dark-mode .toc-stats li { color: #cbd5e1; background: rgba(72, 149, 239, 0.12); }
 .dark-mode .toc-stats strong,
 .dark-mode .toc-section-head h3 { color: #f1f5f9; }
 .dark-mode .toc-jump a { background: rgba(30, 41, 59, 0.6); border-color: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-.dark-mode .toc-section-head,
-.dark-mode .toc-legend { border-color: rgba(148, 163, 184, 0.15); }
+.dark-mode .toc-section-head { border-color: rgba(148, 163, 184, 0.15); }
 .dark-mode .toc-item:hover { background: rgba(72, 149, 239, 0.1); }
 .dark-mode .toc-title { color: #e2e8f0; }
 .dark-mode .toc-num { background: rgba(72, 149, 239, 0.12); border-color: rgba(72, 149, 239, 0.25); color: #93c5fd; }
 .dark-mode .toc-num-done { border-color: #1e293b; }
+.dark-mode .toc-legend .lg-quiz i { color: #a5b4fc; }
+.dark-mode .toc-legend .lg-task i { color: #5eead4; }
+.dark-mode .toc-legend .lg-tools i { color: #c4b5fd; }
 .dark-mode .toc-badge.b-quiz { color: #a5b4fc; background: rgba(99, 102, 241, 0.18); }
 .dark-mode .toc-badge.b-task { color: #5eead4; background: rgba(20, 184, 166, 0.16); }
 .dark-mode .toc-badge.b-tools { color: #c4b5fd; background: rgba(139, 92, 246, 0.18); }
@@ -525,8 +535,7 @@
     .lessons-container.toc { padding: 24px 20px; }
 }
 @media (max-width: 640px) {
-    .toc-badge span { display: none; }
-    .toc-badge { padding: 0; width: 24px; height: 24px; justify-content: center; }
+    .toc-badge { width: 24px; height: 24px; }
     .toc-arrow { display: none; }
     .toc-item { gap: 10px; padding: 9px 8px; margin: 2px -8px; }
     .toc-title { font-size: 0.95rem; }
