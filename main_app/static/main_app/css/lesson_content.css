@@ -2414,7 +2414,7 @@
 .lesson-tools-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
 .lesson-tools-head > div { display: flex; flex-direction: column; gap: 2px; }
 .lesson-tools-head strong { color: #0f172a; font-size: 1.05rem; }
-.lesson-tools-head span { color: var(--gray); font-size: 0.93rem; }
+.lesson-tools-head > div > span { color: var(--gray); font-size: 0.93rem; }
 .lesson-tools-icon {
     flex: 0 0 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
     color: #fff; background: linear-gradient(135deg, #8b5cf6, #4361ee);
