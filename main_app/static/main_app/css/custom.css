@@ -7787,10 +7787,6 @@ body.dark-mode .projects {
     transition: opacity 0.4s ease;
 }
 
-.tshow.is-current:hover {
-    box-shadow: 0 26px 60px -18px color-mix(in srgb, var(--tc1) 45%, transparent), var(--uc-shadow);
-}
-
 .tshow.is-current:hover::before {
     opacity: 1;
 }
