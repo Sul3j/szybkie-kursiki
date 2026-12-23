@@ -231,20 +231,3 @@
         init();
     }
 })();
-
-// Mini-quiz pod edytorem
-(function () {
-    'use strict';
-    const quiz = document.getElementById('heroQuiz');
-    if (!quiz) return;
-    const hint = quiz.querySelector('.hero-quiz-hint');
-    const buttons = Array.from(quiz.querySelectorAll('button'));
-    quiz.addEventListener('submit', e => e.preventDefault());
-    buttons.forEach(btn => btn.addEventListener('click', () => {
-        const ok = 'ok' in btn.dataset;
-        buttons.forEach(b => b.classList.remove('is-ok', 'is-bad'));
-        btn.classList.add(ok ? 'is-ok' : 'is-bad');
-        hint.className = 'hero-quiz-hint ' + (ok ? 'is-ok' : 'is-bad');
-        hint.textContent = btn.dataset.hint;
-    }));
-})();
