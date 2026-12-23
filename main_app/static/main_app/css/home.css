@@ -110,8 +110,8 @@
 .vscode-editor { flex: 1; display: flex; background: #ffffff; overflow-y: auto; overflow-x: hidden; min-height: 0; }
 .vscode-line-numbers { width: 50px; background: #ffffff; padding: 12px 8px; text-align: right; color: #237893; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 22px; user-select: none; flex-shrink: 0; }
 .vscode-line-number { height: 22px; }
-.vscode-code { flex: 1; padding: 12px 16px; color: #333333; font-family: 'Fira Code', monospace; font-size: 14px; line-height: 22px; overflow: visible; min-width: 0; }
-.vscode-code-line { min-height: 22px; white-space: pre-wrap; word-break: break-word; overflow-wrap: break-word; }
+.vscode-code { flex: 1; padding: 12px 16px; color: #333333; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 22px; overflow: hidden; min-width: 0; }
+.vscode-code-line { min-height: 22px; white-space: pre; }
 .vscode-keyword { color: #0000ff; font-weight: 600; }
 .vscode-function { color: #795e26; }
 .vscode-string { color: #a31515; }
@@ -308,7 +308,7 @@
 @media (max-width: 560px) { .vscode-sidebar, .vscode-explorer { display: none; } }
 @media (max-width: 560px) {
     .vscode-code { font-size: 12.5px; }
-    .vscode-code-line { white-space: pre; }
     .vscode-statusbar { overflow: hidden; white-space: nowrap; }
     .vscode-statusbar-right .vscode-statusbar-item:first-child, .vscode-statusbar-right .vscode-statusbar-item:last-child { display: none; }
 }
+@media (min-width: 561px) { .hero .vscode-explorer { width: 150px; min-width: 0; flex: none; } .hero .vscode-sidebar { width: 40px; flex: none; } .hero .vscode-code { padding-inline: 8px; } }

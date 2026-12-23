@@ -39,8 +39,10 @@ CACHE_TIMEOUT = 24 * 3600
 
 def _lexer(language, code):
     options = {'stripnl': False, 'ensurenl': True}
+    if language == 'php' and '<?' in code:
+        return get_lexer_by_name('html+php', **options)
     if language == 'php':
-        return PhpLexer(startinline='<?' not in code, **options)
+        return PhpLexer(startinline=True, **options)
     try:
         return get_lexer_by_name(LEXERS.get(language, language), **options)
     except ClassNotFound:
