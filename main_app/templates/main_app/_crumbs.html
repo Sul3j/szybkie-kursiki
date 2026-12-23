@@ -1,0 +1,3 @@
+<nav class="crumbs" aria-label="Okruszki">
+    <ol>{% for name, url in crumbs %}<li>{% if forloop.last %}<span aria-current="page">{{ name }}</span>{% else %}<a href="{{ url }}">{{ name }}</a>{% endif %}</li>{% endfor %}</ol>
+</nav>

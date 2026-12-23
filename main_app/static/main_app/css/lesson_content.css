@@ -1,2433 +1,251 @@
-.lesson-detail {
-    background: linear-gradient(180deg, var(--bg-secondary) 0%, rgba(67, 97, 238, 0.03) 100%);
-    min-height: 100vh;
-    padding: 120px 0 80px;
-    position: relative;
-    overflow: hidden;
-}
-
-.lesson-detail::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 150%;
-    height: 150%;
-    background: radial-gradient(circle at 50% 0%, rgba(67, 97, 238, 0.08), transparent 50%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.lesson-content {
-    position: relative;
-    z-index: 1;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-radius: 30px;
-    padding: 60px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(67, 97, 238, 0.12);
-    max-width: 900px;
-    margin: 0 auto;
-}
-
-.markdown-content {
-    line-height: 1.8;
-    color: #374151;
-    font-size: 1.1rem;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-.markdown-content h1 {
-    font-size: 2.2rem;
-    font-weight: 800;
-    margin: 0 0 3rem 0;
-    padding: 1.8rem 3rem 1.8rem 2rem;
-    position: relative;
-    line-height: 1.3;
-    letter-spacing: -0.03em;
-    color: #1e293b;
-
-    /* Glass effect background */
-    background: linear-gradient(135deg,
-        rgba(255, 255, 255, 0.25) 0%,
-        rgba(255, 255, 255, 0.15) 50%,
-        rgba(255, 255, 255, 0.1) 100%);
-
-    /* Enhanced glassmorphism blur */
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-
-    /* Beautiful glass border with gradient */
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    border-radius: 20px;
-
-    /* Multi-layered glass shadows */
-    box-shadow:
-        /* Outer glow */
-        0 8px 32px rgba(67, 97, 238, 0.15),
-        0 20px 60px rgba(67, 97, 238, 0.1),
-        /* Glass reflection */
-        inset 0 1px 2px rgba(255, 255, 255, 0.9),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.2),
-        /* Subtle inner glow */
-        inset 0 0 60px rgba(255, 255, 255, 0.05);
-
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    padding-left: 1.8rem;
-    overflow: hidden;
-}
-
-/* Glass shimmer effect */
-.markdown-content h1::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 255, 255, 0.3) 50%,
-        transparent 100%
-    );
-    transition: left 0.7s ease;
-    pointer-events: none;
-    z-index: 1;
-}
-
-.markdown-content h1::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    background: linear-gradient(180deg,
-        #4361ee 0%,
-        #4895ef 40%,
-        #4cc9f0 80%,
-        #7dd3fc 100%);
-    border-radius: 20px 0 0 20px;
-    box-shadow:
-        0 0 25px rgba(67, 97, 238, 0.6),
-        0 0 50px rgba(72, 149, 239, 0.3),
-        inset 1px 0 0 rgba(255, 255, 255, 0.5);
-    z-index: 2;
-}@keyframes floatIcon {
-    0%, 100% {
-        transform: translateY(-50%) translateX(0);
-    }
-    50% {
-        transform: translateY(-50%) translateX(3px);
-    }
-}
-
-.markdown-content h2 {
-    font-size: 1.8rem;
-    margin: 2rem 0 1.2rem;
-    color: var(--dark);
-    position: relative;
-    padding-left: 1.2rem;
-}
-
-.markdown-content h2:before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.4em;
-    height: 0.8em;
-    width: 5px;
-    background: linear-gradient(to bottom, var(--primary), var(--accent));
-    border-radius: 3px;
-}
-
-.markdown-content h3 {
-    font-size: 1.5rem;
-    margin: 1.8rem 0 1rem;
-    color: var(--dark);
-    font-weight: 600;
-}
-
-.markdown-content h4 {
-    font-size: 1.3rem;
-    margin: 1.5rem 0 0.8rem;
-    color: var(--dark);
-    font-weight: 600;
-}
-
-.markdown-content h5 {
-    font-size: 1.15rem;
-    margin: 1.3rem 0 0.7rem;
-    color: var(--dark);
-    font-weight: 600;
-}
-
-.markdown-content h6 {
-    font-size: 1.05rem;
-    margin: 1.2rem 0 0.6rem;
-    color: #6b7280;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-
-.markdown-content p {
-    margin-bottom: 1.5em;
-    text-align: justify;
-    hyphens: auto;
-    line-height: 1.9;
-}
-
-.markdown-content ul {
-    margin-bottom: 1.8em;
-    padding-left: 1.8em;
-    list-style-type: none;
-}
-
-.markdown-content ul li {
-    position: relative;
-    margin-bottom: 0.6em;
-    padding-left: 1.5em;
-}
-
-.markdown-content ul li:before {
-    content: '•';
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-    font-size: 1.4em;
-    line-height: 1;
-}
-
-/* Ordered Lists */
-.markdown-content ol {
-    margin-bottom: 1.8em;
-    padding-left: 1.8em;
-    counter-reset: item;
-    list-style: none;
-}
-
-.markdown-content ol li {
-    position: relative;
-    margin-bottom: 0.6em;
-    padding-left: 1.5em;
-    counter-increment: item;
-}
-
-.markdown-content ol li:before {
-    content: counter(item) ".";
-    position: absolute;
-    left: 0;
-    color: var(--primary);
-    font-weight: 700;
-    font-size: 1em;
-}
-
-.markdown-content ul ul,
-.markdown-content ol ol,
-.markdown-content ul ol,
-.markdown-content ol ul {
-    margin-top: 0.5em;
-    margin-bottom: 0.5em;
-}
-
-.markdown-content code {
-    background: rgba(67, 97, 238, 0.08);
-    color: var(--secondary, #3f37c9);
-    padding: 0.2em 0.5em;
-    border-radius: 4px;
-    font-family: 'Fira Code', 'Consolas', 'Monaco', monospace;
-    font-size: 0.9em;
-    font-weight: 500;
-    border: 1px solid #e2e8f0;
-}
-
-.markdown-content pre code {
-    background: none;
-    color: inherit;
-    padding: 0;
-    border-radius: 0;
-    border: none;
-    font-weight: normal;
-}
-
-.markdown-content a {
-    color: var(--primary);
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-    transition: all 0.3s ease;
-    font-weight: 500;
-}
-
-.markdown-content a:hover {
-    color: var(--secondary);
-    border-bottom-color: var(--accent);
-}
-
-.markdown-content strong {
-    color: var(--dark);
-    font-weight: 700;
-}
-
-.markdown-content em {
-    font-style: italic;
-    color: #4b5563;
-}
-
-.markdown-content input[type="checkbox"] {
-    margin-right: 0.5em;
-    cursor: default;
-}
-
-.markdown-content li input[type="checkbox"] {
-    margin-left: -1.5em;
-}
-
-.markdown-content h1 + p,
-.markdown-content h2 + p,
-.markdown-content h3 + p,
-.markdown-content h4 + p,
-.markdown-content h5 + p,
-.markdown-content h6 + p {
-    margin-top: 0.5em;
-}
-
-.markdown-content p + .codehilite,
-.markdown-content ul + .codehilite,
-.markdown-content ol + .codehilite {
-    margin-top: 1.5em;
-}
-
-.markdown-content .codehilite + p,
-.markdown-content .codehilite + ul,
-.markdown-content .codehilite + ol {
-    margin-top: 1.5em;
-}
-
-.markdown-content del {
-    text-decoration: line-through;
-    opacity: 0.7;
-}
-
-.markdown-content mark {
-    background: #fef08a;
-    padding: 0.1em 0.3em;
-    border-radius: 3px;
-}
-
-.markdown-content kbd {
-    background: #f3f4f6;
-    border: 1px solid #d1d5db;
-    border-bottom-width: 2px;
-    border-radius: 4px;
-    padding: 0.1em 0.5em;
-    font-family: 'Fira Code', monospace;
-    font-size: 0.9em;
-    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1);
-}
-
-.markdown-content abbr {
-    text-decoration: underline dotted;
-    cursor: help;
-}
-
-.markdown-content dl {
-    margin-bottom: 1.8em;
-}
-
-.markdown-content dt {
-    font-weight: 700;
-    color: var(--dark);
-    margin-top: 1em;
-}
-
-.markdown-content dd {
-    margin-left: 2em;
-    margin-bottom: 0.5em;
-    color: #6b7280;
-}
-
-/* Monaco Editor Code Blocks */
-.monaco-code-block {
-    position: relative;
-    border-radius: 12px;
-    margin: 2em 0;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    background: #ffffff;
-    border: 1px solid #e5e7eb;
-    padding-top: 15px;
-}
-
-/* Prevent Monaco from capturing vertical scroll - allows page scrolling over code blocks */
-.monaco-code-block .monaco-scrollable-element {
-    overflow-y: hidden !important;
-}
-
-.monaco-code-block .monaco-editor .overflow-guard {
-    overflow: hidden !important;
-}
-
-.monaco-editor-container {
-    width: 100%;
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-/* Single line code blocks - centered appearance */
-.monaco-editor-container.single-line {
-    display: flex;
-    align-items: center;
-    padding-top: 8px;
-    padding-bottom: 8px;
-}
-
-.monaco-editor-container.two-lines {
-    padding-top: 6px;
-    padding-bottom: 6px;
-}
-
-/* Monaco Copy Button */
-.monaco-copy-btn {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #cbd5e1;
-    color: #64748b;
-    padding: 0.5rem;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    width: 36px;
-    height: 36px;
-    z-index: 10;
-    opacity: 0.6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.monaco-code-block:hover .monaco-copy-btn {
-    opacity: 1;
-}
-
-.monaco-copy-btn:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: #94a3b8;
-    color: #475569;
-    transform: scale(1.05);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.monaco-copy-btn:active {
-    transform: scale(0.95);
-}
-
-.monaco-copy-btn.copied {
-    background: #10b981;
-    border-color: #10b981;
-    color: white;
-}
-
-/* Dark Mode */
-.dark-mode .monaco-code-block {
-    background: #0f172a !important;
-    border: 1px solid #1e293b;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-.dark-mode .monaco-editor-container {
-    background: #0f172a !important;
-}
-
-.dark-mode .monaco-editor .monaco-editor-background {
-    background-color: #0f172a !important;
-}
-
-.dark-mode .monaco-copy-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.08);
-    color: #d4d4d4;
-}
-
-.dark-mode .monaco-copy-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.15);
-    color: #ffffff;
-}
-
-.dark-mode .monaco-copy-btn.copied {
-    background: #10b981;
-    border-color: #10b981;
-    color: white;
-}
-
-/* Legacy .codehilite for backwards compatibility */
-.codehilite {
-    position: relative;
-    border-radius: 12px;
-    margin: 2em 0;
-    overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    background: #f8fafc;
-    border: 1px solid #e5e7eb;
-    padding-top: 15px;
-}
-
-.codehilite .header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(90deg, #2d2d2d, #1a1a1a);
-    color: #a0aec0;
-    padding: 0.6em 1.2em;
-    font-size: 0.85rem;
-    font-family: 'Fira Code', monospace;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.codehilite .language {
-    font-weight: 600;
-    color: #e2e8f0;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
-}
-
-.codehilite .copy-btn {
-    position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #cbd5e1;
-    color: #64748b;
-    padding: 0.5rem;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    font-size: 0.9rem;
-    font-family: 'Inter', sans-serif;
-    font-weight: 500;
-    width: 36px;
-    height: 36px;
-    z-index: 10;
-    opacity: 0.6;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
-}
-
-.codehilite:hover .copy-btn {
-    opacity: 1;
-}
-
-.codehilite .copy-btn:hover {
-    background: rgba(255, 255, 255, 1);
-    border-color: #94a3b8;
-    color: #475569;
-    transform: scale(1.05);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-}
-
-.codehilite .copy-btn:active {
-    transform: scale(0.95);
-}
-
-.codehilite .copy-btn i {
-    font-size: 1em;
-}
-
-.codehilite pre {
-    margin: 0;
-    padding: 1.5em;
-    overflow-x: auto;
-    font-size: 0.95rem;
-    line-height: 1.6;
-    tab-size: 4;
-    font-family: 'Fira Code', 'Consolas', 'Monaco', 'Courier New', monospace;
-    background: #1e1e1e;
-    color: #d4d4d4;
-}
-
-.codehilite {
-    background: #ffffff !important;
-}
-
-.codehilite pre {
-    background: #ffffff;
-    color: #000000;
-}
-
-.codehilite .k,
-.codehilite .kc,
-.codehilite .kd,
-.codehilite .kn,
-.codehilite .kp,
-.codehilite .kr,
-.codehilite .kt {
-    color: #0000ff;
-    font-weight: normal;
-}
-
-.codehilite .s,
-.codehilite .sb,
-.codehilite .sc,
-.codehilite .s2,
-.codehilite .se,
-.codehilite .sh,
-.codehilite .sx,
-.codehilite .sr,
-.codehilite .s1,
-.codehilite .ss,
-.codehilite .sd {
-    color: #a31515;
-}
-
-.codehilite .c,
-.codehilite .ch,
-.codehilite .cm,
-.codehilite .cp,
-.codehilite .cpf,
-.codehilite .c1,
-.codehilite .cs {
-    color: #008000;
-    font-style: italic;
-}
-
-.codehilite .m,
-.codehilite .mb,
-.codehilite .mf,
-.codehilite .mh,
-.codehilite .mi,
-.codehilite .mo {
-    color: #098658;
-}
-
-.codehilite .nf,
-.codehilite .fm,
-.codehilite .nb {
-    color: #795e26;
-}
-
-.codehilite .nc,
-.codehilite .nn {
-    color: #267f99;
-}
-
-.codehilite .n,
-.codehilite .nv,
-.codehilite .vc,
-.codehilite .vg,
-.codehilite .vi,
-.codehilite .vm {
-    color: #001080;
-}
-
-.codehilite .o,
-.codehilite .ow {
-    color: #000000;
-}
-
-.codehilite .nd {
-    color: #795e26;
-}
-
-.codehilite .bp {
-    color: #0000ff;
-}
-
-.codehilite .err {
-    color: #f44747;
-    background: none;
-}
-
-.codehilite .ge {
-    font-style: italic;
-}
-
-.codehilite .gs {
-    font-weight: bold;
-}
-
-/* HTML/XML Tags (e.g., <div>, <span>, <?php>) */
-.codehilite .nt {
-    color: #800000;
-    font-weight: 600;
-}
-
-/* HTML/XML Attributes (e.g., class="", id="") */
-.codehilite .na {
-    color: #ff0000;
-}
-
-/* Punctuation and brackets (e.g., <, >, =, :) */
-.codehilite .p {
-    color: #000000;
-}
-
-/* String interpolation - Light Mode */
-.codehilite .si {
-    color: #0000ff;
-}
-
-/* Entity names - Light Mode */
-.codehilite .ni {
-    color: #795e26;
-}
-
-/* Exceptions - Light Mode */
-.codehilite .ne {
-    color: #267f99;
-}
-
-/* Labels - Light Mode */
-.codehilite .nl {
-    color: #000000;
-}
-
-/* Other constants - Light Mode */
-.codehilite .no {
-    color: #0000ff;
-}
-
-/* Properties - Light Mode */
-.codehilite .py {
-    color: #001080;
-}
-
-/* Diff inserted - Light Mode */
-.codehilite .gi {
-    color: #098658;
-}
-
-/* Diff deleted - Light Mode */
-.codehilite .gd {
-    color: #a31515;
-}
-
-/* JavaScript/TypeScript specific tokens - Light Mode */
-.codehilite .nx {
-    color: #001080;
-}
-
-/* String affixes (f-strings, r-strings, etc) - Light Mode */
-.codehilite .sa {
-    color: #a31515;
-}
-
-/* Whitespace - Light Mode */
-.codehilite .w {
-    color: transparent;
-}
-
-/* YAML scalars - Light Mode */
-.codehilite .l,
-.codehilite .l-Scalar,
-.codehilite .l-Scalar-Plain {
-    color: #a31515;
-}
-
-/* YAML indicators - Light Mode */
-.codehilite .p-Indicator {
-    color: #0000ff;
-}
-
-/* Generic heading (markdown) - Light Mode */
-.codehilite .gh {
-    color: #0000ff;
-    font-weight: bold;
-}
-
-/* Generic subheading - Light Mode */
-.codehilite .gu {
-    color: #267f99;
-    font-weight: bold;
-}
-
-.markdown-content blockquote {
-    border-left: 4px solid var(--primary);
-    background: linear-gradient(to right, #f8fafc, #ffffff);
-    padding: 1.5em;
-    margin: 2em 0;
-    border-radius: 0 12px 12px 0;
-    position: relative;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-}
-
-.markdown-content blockquote:before {
-    content: '"';
-    position: absolute;
-    top: 0;
-    left: 10px;
-    font-size: 4rem;
-    color: rgba(67, 97, 238, 0.1);
-    font-family: Georgia, serif;
-    line-height: 1;
-}
-
-.markdown-content blockquote p {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-}
-
-.markdown-content table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 2em 0;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-.markdown-content table th {
-    background: linear-gradient(to right, var(--primary), var(--secondary));
-    color: white;
-    font-weight: 500;
-    text-align: left;
-}
-
-.markdown-content table th, 
-.markdown-content table td {
-    padding: 1em 1.2em;
-    border: 1px solid #e5e7eb;
-}
-
-.markdown-content table tr:nth-child(even) {
-    background-color: #f9fafb;
-}
-
-.markdown-content table tr:hover {
-    background-color: #f0f4f8;
-}
-
-.markdown-content hr {
-    border: 0;
-    height: 2px;
-    background: linear-gradient(to right, transparent, var(--primary), transparent);
-    margin: 3em 0;
-    opacity: 0.3;
-}
-
-.markdown-content .callout {
-    padding: 1.5em;
-    border-radius: 10px;
-    margin: 2em 0;
-    background: #f0f7ff;
-    border-left: 4px solid var(--primary);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
-}
-
-.markdown-content .callout.warning {
-    background: #fffaf0;
-    border-left-color: #f59e0b;
-}
-
-.markdown-content .callout.danger {
-    background: #fef2f2;
-    border-left-color: #ef4444;
-}
-
-.dark-mode .lesson-detail {
-    background: linear-gradient(180deg, var(--bg-primary) 0%, rgba(72, 149, 239, 0.05) 100%);
-}
-
-.dark-mode .lesson-detail::before {
-    background: radial-gradient(circle at 50% 0%, rgba(72, 149, 239, 0.12), transparent 50%);
-}
-
-.dark-mode .lesson-content {
-    background: rgba(26, 35, 50, 0.7);
-    border-color: rgba(72, 149, 239, 0.15);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-}
-
-.dark-mode .lesson-navigation {
-    border-top-color: rgba(72, 149, 239, 0.15);
-}
-
-.dark-mode .btn-outline {
-    background: rgba(26, 35, 50, 0.6);
-    border-color: rgba(72, 149, 239, 0.3);
-    color: #4895ef;
-}
-
-.dark-mode .btn-outline:hover {
-    background: linear-gradient(135deg, #4895ef, #4cc9f0);
-    color: white;
-    box-shadow: 0 8px 25px rgba(72, 149, 239, 0.4);
-}
-
-.dark-mode .btn-primary {
-    background: linear-gradient(135deg, #4895ef, #4cc9f0);
-    background-size: 200% 200%;
-}
-
-.dark-mode .btn-primary:hover {
-    box-shadow: 0 8px 25px rgba(72, 149, 239, 0.5);
-}
-
-.dark-mode .markdown-content {
-    color: #e5e7eb;
-}
-
-.dark-mode .markdown-content h1 {
-    color: #f1f5f9;
-
-    /* Dark mode glass effect */
-    background: linear-gradient(135deg,
-        rgba(30, 41, 59, 0.4) 0%,
-        rgba(30, 41, 59, 0.3) 50%,
-        rgba(30, 41, 59, 0.2) 100%);
-
-    /* Enhanced dark mode blur */
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-
-    /* Dark glass border */
-    border: 1px solid rgba(148, 163, 184, 0.2);
-
-    /* Dark mode glass shadows */
-    box-shadow:
-        /* Outer glow */
-        0 8px 32px rgba(72, 149, 239, 0.2),
-        0 20px 60px rgba(0, 0, 0, 0.6),
-        /* Glass reflections */
-        inset 0 1px 2px rgba(255, 255, 255, 0.1),
-        inset 0 -1px 2px rgba(255, 255, 255, 0.05),
-        /* Inner glow */
-        inset 0 0 60px rgba(72, 149, 239, 0.05);
-}
-
-.dark-mode .markdown-content h1::after {
-    background: linear-gradient(180deg,
-        #4895ef 0%,
-        #4cc9f0 40%,
-        #7dd3fc 80%,
-        #a5f3fc 100%);
-    box-shadow:
-        0 0 30px rgba(72, 149, 239, 0.7),
-        0 0 60px rgba(76, 201, 240, 0.4),
-        inset 1px 0 0 rgba(255, 255, 255, 0.3);
-}.dark-mode .markdown-content h2,
-.dark-mode .markdown-content h3,
-.dark-mode .markdown-content h4,
-.dark-mode .markdown-content h5 {
-    color: #f3f4f6;
-}
-
-.dark-mode .markdown-content h6 {
-    color: #9ca3af;
-}
-
-.dark-mode .markdown-content code {
-    background: rgba(72, 149, 239, 0.15);
-    color: var(--accent, #4cc9f0);
-    border-color: #374151;
-}
-
-.dark-mode .markdown-content pre code {
-    background: none;
-    border: none;
-}
-
-.dark-mode .markdown-content a {
-    color: var(--accent);
-}
-
-.dark-mode .markdown-content a:hover {
-    color: var(--accent);
-}
-
-.dark-mode .markdown-content strong {
-    color: #f3f4f6;
-}
-
-.dark-mode .markdown-content em {
-    color: #d1d5db;
-}
-
-.dark-mode .markdown-content mark {
-    background: #854d0e;
-    color: #fef08a;
-}
-
-.dark-mode .markdown-content kbd {
-    background: #1f2937;
-    border-color: #4b5563;
-    color: #e5e7eb;
-}
-
-.dark-mode .markdown-content dt {
-    color: #f3f4f6;
-}
-
-.dark-mode .markdown-content dd {
-    color: #9ca3af;
-}
-
-.dark-mode .codehilite {
-    background: #1F1F1F !important;
-    border: none;
-    box-shadow: none;
-}
-
-.dark-mode .codehilite .header {
-    background: linear-gradient(90deg, #1a1a1a, #0d0d0d);
-    border-bottom-color: rgba(255, 255, 255, 0.03);
-}
-
-.dark-mode .codehilite .copy-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.08);
-    color: #d4d4d4;
-}
-
-.dark-mode .codehilite .copy-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.15);
-}
-
-.dark-mode .codehilite pre {
-    background: #1F1F1F;
-    color: #CCCCCC;
-}
-
-.dark-mode .codehilite .k,
-.dark-mode .codehilite .kc,
-.dark-mode .codehilite .kd,
-.dark-mode .codehilite .kn,
-.dark-mode .codehilite .kp,
-.dark-mode .codehilite .kr,
-.dark-mode .codehilite .kt {
-    color: #569cd6;
-}
-
-.dark-mode .codehilite .s,
-.dark-mode .codehilite .sb,
-.dark-mode .codehilite .sc,
-.dark-mode .codehilite .s2,
-.dark-mode .codehilite .se,
-.dark-mode .codehilite .sh,
-.dark-mode .codehilite .sx,
-.dark-mode .codehilite .sr,
-.dark-mode .codehilite .s1,
-.dark-mode .codehilite .ss,
-.dark-mode .codehilite .sd {
-    color: #ce9178;
-}
-
-.dark-mode .codehilite .c,
-.dark-mode .codehilite .ch,
-.dark-mode .codehilite .cm,
-.dark-mode .codehilite .cp,
-.dark-mode .codehilite .cpf,
-.dark-mode .codehilite .c1,
-.dark-mode .codehilite .cs {
-    color: #6a9955;
-}
-
-.dark-mode .codehilite .m,
-.dark-mode .codehilite .mb,
-.dark-mode .codehilite .mf,
-.dark-mode .codehilite .mh,
-.dark-mode .codehilite .mi,
-.dark-mode .codehilite .mo {
-    color: #b5cea8;
-}
-
-.dark-mode .codehilite .nf,
-.dark-mode .codehilite .fm,
-.dark-mode .codehilite .nb {
-    color: #dcdcaa;
-}
-
-.dark-mode .codehilite .nc,
-.dark-mode .codehilite .nn {
-    color: #4ec9b0;
-}
-
-.dark-mode .codehilite .n,
-.dark-mode .codehilite .nv,
-.dark-mode .codehilite .vc,
-.dark-mode .codehilite .vg,
-.dark-mode .codehilite .vi,
-.dark-mode .codehilite .vm {
-    color: #9cdcfe;
-}
-
-.dark-mode .codehilite .o,
-.dark-mode .codehilite .ow {
-    color: #d4d4d4;
-}
-
-.dark-mode .codehilite .nd {
-    color: #dcdcaa;
-}
-
-.dark-mode .codehilite .bp {
-    color: #569cd6;
-}
-
-.dark-mode .codehilite .err {
-    color: #f44747;
-}
-
-/* HTML/XML Tags - Dark Mode */
-.dark-mode .codehilite .nt {
-    color: #569cd6;
-    font-weight: normal;
-}
-
-/* HTML/XML Attributes - Dark Mode */
-.dark-mode .codehilite .na {
-    color: #9cdcfe;
-}
-
-/* Punctuation - Dark Mode */
-.dark-mode .codehilite .p {
-    color: #808080;
-}
-
-/* Entity names (HTML entities like &nbsp;) - Dark Mode */
-.dark-mode .codehilite .ni {
-    color: #DCDCAA;
-}
-
-/* Exceptions - Dark Mode */
-.dark-mode .codehilite .ne {
-    color: #4EC9B0;
-}
-
-/* Labels - Dark Mode */
-.dark-mode .codehilite .nl {
-    color: #C8C8C8;
-}
-
-/* Other constants - Dark Mode */
-.dark-mode .codehilite .no {
-    color: #4FC1FF;
-}
-
-/* Properties - Dark Mode */
-.dark-mode .codehilite .py {
-    color: #9CDCFE;
-}
-
-/* String interpolation - Dark Mode */
-.dark-mode .codehilite .si {
-    color: #D7BA7D;
-}
-
-/* Diff inserted - Dark Mode */
-.dark-mode .codehilite .gi {
-    color: #b5cea8;
-}
-
-/* Diff deleted - Dark Mode */
-.dark-mode .codehilite .gd {
-    color: #ce9178;
-}
-
-/* JavaScript/TypeScript specific tokens - Dark Mode */
-.dark-mode .codehilite .nx {
-    color: #9CDCFE;
-}
-
-/* String affixes (f-strings, r-strings, etc) - Dark Mode */
-.dark-mode .codehilite .sa {
-    color: #ce9178;
-}
-
-/* Whitespace - Dark Mode */
-.dark-mode .codehilite .w {
-    color: transparent;
-}
-
-/* YAML scalars - Dark Mode */
-.dark-mode .codehilite .l,
-.dark-mode .codehilite .l-Scalar,
-.dark-mode .codehilite .l-Scalar-Plain {
-    color: #ce9178;
-}
-
-/* YAML indicators - Dark Mode */
-.dark-mode .codehilite .p-Indicator {
-    color: #569cd6;
-}
-
-/* Generic heading (markdown) - Dark Mode */
-.dark-mode .codehilite .gh {
-    color: #569cd6;
-    font-weight: bold;
-}
-
-/* Generic subheading - Dark Mode */
-.dark-mode .codehilite .gu {
-    color: #4EC9B0;
-    font-weight: bold;
-}
-
-.dark-mode .markdown-content blockquote {
-    background: linear-gradient(to right, #1e1e1e, #2d2d2d);
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-}
-
-.dark-mode .markdown-content table th {
-    background: linear-gradient(to right, #3f37c9, #4361ee);
-}
-
-.dark-mode .markdown-content table tr:nth-child(even) {
-    background-color: #1f2937;
-}
-
-.dark-mode .markdown-content table tr:hover {
-    background-color: #1e3a8a;
-}
-
-.dark-mode .markdown-content .callout {
-    background: #1e293b;
-}
-
-.dark-mode .markdown-content .callout.warning {
-    background: #431407;
-}
-
-.dark-mode .markdown-content .callout.danger {
-    background: #450a0a;
-}
-
-.markdown-content img {
-    border-radius: 12px;
-    margin: 2em 0;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    max-width: 100%;
-}
-
-.markdown-content img:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-}
-
-.lesson-navigation {
-    margin-top: 60px;
-    padding-top: 40px;
-    border-top: 2px solid rgba(67, 97, 238, 0.1);
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.lesson-navigation .btn {
-    padding: 14px 28px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.15);
-}
-
-.lesson-navigation .btn i {
-    transition: transform 0.3s ease;
-}
-
-.lesson-navigation .btn:hover i {
-    transform: scale(1.2);
-}
-
+/* Treść lekcji, zadań i wpisów (markdown), układ strony lekcji. Kod: code.css, wspólne elementy: base.css. */
+.lesson-content { position: relative; z-index: 1; margin: 0 auto; }
+.markdown-content { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+.markdown-content h1 { position: relative; padding-left: 1.8rem; overflow: hidden; }
+.markdown-content h2 { position: relative; }
+.markdown-content h5 { font-size: 1.15rem; margin: 1.3rem 0 0.7rem; color: var(--dark); font-weight: 600; }
+.markdown-content h6 { font-size: 1.05rem; margin: 1.2rem 0 0.6rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+.markdown-content p { margin-bottom: 1.5em; }
+.markdown-content ul { margin-bottom: 1.8em; list-style-type: none; }
+.markdown-content ul li { position: relative; }
+.markdown-content ul li:before { position: absolute; color: var(--primary); font-size: 1.4em; line-height: 1; }
+.markdown-content ol { margin-bottom: 1.8em; counter-reset: item; list-style: none; }
+.markdown-content ol li { position: relative; counter-increment: item; }
+.markdown-content ol li:before { content: counter(item) "."; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+.markdown-content ul ul { margin-top: 0.5em; margin-bottom: 0.5em; }
+.markdown-content ol ol { margin-top: 0.5em; margin-bottom: 0.5em; }
+.markdown-content ul ol { margin-top: 0.5em; margin-bottom: 0.5em; }
+.markdown-content ol ul { margin-top: 0.5em; margin-bottom: 0.5em; }
+.markdown-content code { font-family: 'Fira Code', 'Consolas', 'Monaco', monospace; }
+.markdown-content pre code { background: none; color: inherit; padding: 0; border-radius: 0; border: none; font-weight: normal; }
+.markdown-content a { transition: all 0.3s ease; font-weight: 500; }
+.markdown-content a:hover { color: var(--secondary); border-bottom-color: var(--accent); }
+.markdown-content em { font-style: italic; color: #4b5563; }
+.markdown-content input[type="checkbox"] { margin-right: 0.5em; cursor: default; }
+.markdown-content li input[type="checkbox"] { margin-left: -1.5em; }
+.markdown-content h1 + p { margin-top: 0.5em; }
+.markdown-content h2 + p { margin-top: 0.5em; }
+.markdown-content h3 + p { margin-top: 0.5em; }
+.markdown-content h4 + p { margin-top: 0.5em; }
+.markdown-content h5 + p { margin-top: 0.5em; }
+.markdown-content h6 + p { margin-top: 0.5em; }
+.markdown-content del { text-decoration: line-through; opacity: 0.7; }
+.markdown-content mark { background: #fef08a; padding: 0.1em 0.3em; border-radius: 3px; }
+.markdown-content kbd { background: #f3f4f6; border: 1px solid #d1d5db; border-bottom-width: 2px; border-radius: 4px; padding: 0.1em 0.5em; font-family: 'Fira Code', monospace; font-size: 0.9em; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.1); }
+.markdown-content abbr { text-decoration: underline dotted; cursor: help; }
+.markdown-content dl { margin-bottom: 1.8em; }
+.markdown-content dt { font-weight: 700; color: var(--dark); margin-top: 1em; }
+.markdown-content dd { margin-left: 2em; margin-bottom: 0.5em; color: #6b7280; }
+.markdown-content blockquote:before { content: '"'; position: absolute; top: 0; left: 10px; font-size: 4rem; color: rgba(67, 97, 238, 0.1); font-family: Georgia, serif; line-height: 1; }
+.markdown-content blockquote p { position: relative; z-index: 1; }
+.markdown-content table tr:nth-child(even) { background-color: #f9fafb; }
+.markdown-content table tr:hover { background-color: #f0f4f8; }
+.markdown-content hr { border: 0; }
+.markdown-content .callout { padding: 1.5em; border-radius: 10px; margin: 2em 0; background: #f0f7ff; border-left: 4px solid var(--primary); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03); }
+.markdown-content .callout.warning { background: #fffaf0; border-left-color: #f59e0b; }
+.markdown-content .callout.danger { background: #fef2f2; border-left-color: #ef4444; }
+.dark-mode .markdown-content h5 { color: #f3f4f6; }
+.dark-mode .markdown-content h6 { color: #9ca3af; }
+.dark-mode .markdown-content code { border-color: #374151; }
+.dark-mode .markdown-content pre code { border: none; }
+.dark-mode .markdown-content a { color: var(--accent); }
+.dark-mode .markdown-content a:hover { color: var(--accent); }
+.dark-mode .markdown-content em { color: #d1d5db; }
+.dark-mode .markdown-content mark { background: #854d0e; color: #fef08a; }
+.dark-mode .markdown-content kbd { background: #1f2937; border-color: #4b5563; color: #e5e7eb; }
+.dark-mode .markdown-content dt { color: #f3f4f6; }
+.dark-mode .markdown-content dd { color: #9ca3af; }
+.dark-mode .markdown-content table tr:nth-child(even) { background-color: #1f2937; }
+.dark-mode .markdown-content table tr:hover { background-color: #1e3a8a; }
+.dark-mode .markdown-content .callout { background: #1e293b; }
+.dark-mode .markdown-content .callout.warning { background: #431407; }
+.dark-mode .markdown-content .callout.danger { background: #450a0a; }
+.markdown-content img { margin: 2em 0; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
 @media (max-width: 768px) {
-    .lesson-detail {
-        padding: 100px 0 60px;
-    }
-
-    .lesson-detail .container {
-        padding: 0 15px;
-    }
-
-    .lesson-content {
-        padding: 40px 20px;
-        border-radius: 20px;
-        margin: 0;
-    }
-
-    .markdown-content {
-        font-size: 1rem;
-    }
-
-    .markdown-content h1 {
-        font-size: 1.8rem;
-        padding: 2rem 2rem 2rem 1.6rem;
-        margin-bottom: 2.5rem;
-        border-radius: 18px;
-    }
-
-    .markdown-content h1::after {
-        width: 5px;
-        border-radius: 18px 0 0 18px;
-    }
-
-    .markdown-content h2 {
-        font-size: 1.5rem;
-    }
-
-    .markdown-content h3 {
-        font-size: 1.3rem;
-    }
-
-    .markdown-content h4 {
-        font-size: 1.15rem;
-    }
-
-    .markdown-content h5 {
-        font-size: 1.05rem;
-    }
-
-    .markdown-content h6 {
-        font-size: 0.95rem;
-    }
-
-    .codehilite pre {
-        font-size: 0.85rem;
-        padding: 1em;
-    }
-
+    .lesson-content { padding: 40px 20px; border-radius: 20px; margin: 0; }
+    .markdown-content { font-size: 1rem; }
+    .markdown-content h1 { font-size: 1.8rem; padding: 2rem 2rem 2rem 1.6rem; margin-bottom: 2.5rem; border-radius: 18px; }
+    .markdown-content h2 { font-size: 1.5rem; }
+    .markdown-content h3 { font-size: 1.3rem; }
+    .markdown-content h4 { font-size: 1.15rem; }
+    .markdown-content h5 { font-size: 1.05rem; }
+    .markdown-content h6 { font-size: 0.95rem; }
     .markdown-content ul,
-    .markdown-content ol {
-        padding-left: 1.2em;
-    }
-
+    .markdown-content ol { padding-left: 1.2em; }
     .markdown-content ul li,
-    .markdown-content ol li {
-        padding-left: 1em;
-    }
-
-    .lesson-navigation {
-        margin-top: 40px;
-        padding-top: 30px;
-        gap: 10px;
-    }
-
-    .lesson-navigation .btn {
-        padding: 12px 24px;
-        font-size: 0.95rem;
-    }
+    .markdown-content ol li { padding-left: 1em; }
 }
-
-.btn-primary {
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    color: white;
-    border: none;
-    background-size: 200% 200%;
-    animation: gradientPulse 3s ease infinite;
-}
-
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
-    animation: gradientPulse 1.5s ease infinite;
-}
-
-.btn-outline {
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 2px solid rgba(67, 97, 238, 0.3);
-    color: var(--primary);
-}
-
-.btn-outline:hover {
-    background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
-    color: white;
-    border-color: transparent;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.4);
-}
-
-@keyframes gradientPulse {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
 @media (max-width: 576px) {
-    .lesson-detail {
-        padding: 90px 0 50px;
-    }
-
-    .lesson-detail .container {
-        padding: 0 10px;
-    }
-
-    .lesson-content {
-        padding: 25px 15px;
-        border-radius: 15px;
-        margin: 0;
-    }
-
-    .lesson-navigation {
-        flex-direction: column;
-        margin-top: 30px;
-        padding-top: 25px;
-    }
-
-    .lesson-navigation .btn {
-        width: 100%;
-        justify-content: center;
-        padding: 14px 20px;
-        font-size: 0.9rem;
-    }
-
-    .markdown-content h1 {
-        font-size: 1.5rem;
-        padding: 1.8rem 1.5rem 1.8rem 1.4rem;
-        margin-bottom: 2rem;
-        border-radius: 16px;
-    }
-
-    .markdown-content h1::after {
-        width: 4px;
-        border-radius: 16px 0 0 16px;
-    }
-
-    .markdown-content h2 {
-        font-size: 1.35rem;
-    }
-
-    .markdown-content {
-        font-size: 0.95rem;
-    }
-
-    .codehilite .copy-btn {
-        width: 32px;
-        height: 32px;
-        font-size: 0.85rem;
-    }
+    .lesson-content { padding: 25px 15px; border-radius: 15px; margin: 0; }
+    .markdown-content h1 { font-size: 1.5rem; padding: 1.8rem 1.5rem 1.8rem 1.4rem; margin-bottom: 2rem; border-radius: 16px; }
+    .markdown-content h2 { font-size: 1.35rem; }
+    .markdown-content { font-size: 0.95rem; }
 }
-/* =====================================================================
-   Czytelność treści lekcji (2026-11)
-   ===================================================================== */
-
-/* --- Pasek postępu czytania --- */
-.reading-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 3px;
-    z-index: 1100;
-    pointer-events: none;
-}
-
-.reading-progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-    will-change: transform;
-}
-
-/* --- Układ: treść + spis treści z boku na szerokich ekranach --- */
-.lesson-layout {
-    position: relative;
-    z-index: 1;
-}
-
-.lesson-content {
-    max-width: 860px;
-    padding: 48px 56px;
-    border-radius: 24px;
-    background: var(--bg-primary, #fff);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 40px rgba(15, 23, 42, 0.06);
-    border: 1px solid rgba(15, 23, 42, 0.06);
-}
-
-.lesson-toc[hidden] {
-    display: none;
-}
-
+.reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 1100; pointer-events: none; }
+.reading-progress-bar { height: 100%; background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end)); transform: scaleX(0); transform-origin: 0 50%; will-change: transform; }
+.lesson-layout { position: relative; z-index: 1; }
+.lesson-content { max-width: 860px; padding: 48px 56px; border-radius: 24px; background: var(--bg-primary, #fff); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 40px rgba(15, 23, 42, 0.06); border: 1px solid rgba(15, 23, 42, 0.06); }
+.lesson-toc[hidden] { display: none; }
 @media (min-width: 1280px) {
-    .lesson-layout.has-toc {
-        display: grid;
-        grid-template-columns: minmax(0, 860px) 240px;
-        justify-content: center;
-        gap: 40px;
-        align-items: start;
-    }
-
-    .lesson-layout.has-toc .lesson-content {
-        margin: 0;
-    }
-
-    .lesson-toc {
-        position: sticky;
-        top: 100px;
-        max-height: calc(100vh - 130px);
-        overflow-y: auto;
-    }
+    .lesson-layout.has-toc { display: grid; grid-template-columns: minmax(0, 860px) 240px; justify-content: center; gap: 40px; align-items: start; }
+    .lesson-layout.has-toc .lesson-content { margin: 0; }
+    .lesson-toc { position: sticky; top: 100px; max-height: calc(100vh - 130px); overflow-y: auto; }
 }
-
 @media (max-width: 1279px) {
-    .lesson-toc {
-        display: none !important;
-    }
+    .lesson-toc { display: none !important; }
 }
-
-.lesson-toc-title {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin: 0 0 12px 14px;
-}
-
-.lesson-toc-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    border-left: 2px solid rgba(15, 23, 42, 0.08);
-}
-
-.lesson-toc-list a {
-    display: block;
-    margin-left: -2px;
-    padding: 6px 12px;
-    border-left: 2px solid transparent;
-    color: var(--gray);
-    font-size: 0.875rem;
-    line-height: 1.4;
-    text-decoration: none;
-    transition: color 0.15s ease, border-color 0.15s ease;
-}
-
-.lesson-toc-list a:hover {
-    color: var(--text-primary);
-}
-
-.lesson-toc-list a.active {
-    color: var(--primary);
-    border-left-color: var(--primary);
-    font-weight: 600;
-}
-
-/* --- Okruszki --- */
-.lesson-breadcrumb {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
-    font-size: 0.9rem;
-}
-
-.lesson-breadcrumb a {
-    color: var(--primary);
-    font-weight: 600;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.lesson-breadcrumb a:hover {
-    text-decoration: underline;
-}
-
-.lesson-breadcrumb-count {
-    color: var(--gray);
-    font-weight: 500;
-    background: rgba(100, 116, 139, 0.1);
-    padding: 4px 12px;
-    border-radius: 999px;
-}
-
-/* --- Tekst --- */
-.markdown-content {
-    font-size: 1.0625rem;
-    line-height: 1.75;
-    color: #334155;
-}
-
-.markdown-content p {
-    text-align: left;
-    hyphens: manual;
-    line-height: 1.75;
-    margin: 0 0 1.15em;
-}
-
-.markdown-content strong {
-    color: #0f172a;
-    font-weight: 650;
-}
-
-.markdown-content h2,
-.markdown-content h3,
-.markdown-content h4 {
-    scroll-margin-top: 100px;
-    color: #0f172a;
-    letter-spacing: -0.015em;
-    line-height: 1.3;
-}
-
-.markdown-content h1,
-.lesson-fallback-title {
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.03em;
-    color: #0f172a;
-    margin: 0 0 1.25rem;
-    padding: 0 0 1.25rem;
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    border: none;
-    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
-}
-
-.markdown-content h1::before,
-.markdown-content h1::after {
-    display: none;
-}.markdown-content h2 {
-    font-size: 1.6rem;
-    font-weight: 750;
-    margin: 2.4em 0 0.7em;
-    padding-left: 0;
-}
-
-.markdown-content h2:before {
-    display: none;
-}
-
-.markdown-content h1 + h2,
-.markdown-content hr + h2 {
-    margin-top: 0.4em;
-}
-
-.markdown-content h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin: 1.8em 0 0.6em;
-}
-
-.markdown-content h4 {
-    font-size: 1.075rem;
-    font-weight: 700;
-    margin: 1.5em 0 0.5em;
-}
-
-/* --- Listy --- */
-.markdown-content ul,
-.markdown-content ol {
-    padding-left: 0.4em;
-    margin: 0 0 1.25em;
-}
-
-.markdown-content ul li,
-.markdown-content ol li {
-    margin-bottom: 0.45em;
-    padding-left: 1.6em;
-}
-
-.markdown-content ul li:before {
-    content: '';
-    top: 0.72em;
-    left: 0.35em;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary);
-}
-
-.markdown-content ol li:before {
-    font-size: 0.95em;
-    font-variant-numeric: tabular-nums;
-}
-
-.markdown-content li > p {
-    margin-bottom: 0.4em;
-}
-
-/* --- Kod w tekście --- */
-.markdown-content code {
-    background: rgba(67, 97, 238, 0.08);
-    color: #3730a3;
-    border: none;
-    border-radius: 6px;
-    padding: 0.15em 0.4em;
-    font-size: 0.875em;
-    font-weight: 500;
-    white-space: break-spaces;
-    word-break: break-word;
-}
-
-.markdown-content h1 code,
-.markdown-content h2 code,
-.markdown-content h3 code {
-    font-size: 0.85em;
-    padding: 0.05em 0.35em;
-}
-
-/* --- Linki --- */
-.markdown-content a {
-    color: var(--primary);
-    text-decoration: underline;
-    text-decoration-color: rgba(67, 97, 238, 0.35);
-    text-underline-offset: 3px;
-    border-bottom: none;
-}
-
-.markdown-content a:hover {
-    text-decoration-color: currentColor;
-}
-
-/* --- Bloki kodu (Monaco) --- */
-.monaco-code-block {
-    margin: 1.5em 0 1.75em;
-    padding-top: 0;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    background: #f8fafc;
-    box-shadow: none;
-}
-
-.code-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 6px 8px 6px 16px;
-    border-bottom: 1px solid #e2e8f0;
-    background: #f1f5f9;
-    min-height: 40px;
-}
-
-.code-lang {
-    font-family: 'Fira Code', 'Consolas', monospace;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    color: #64748b;
-    text-transform: uppercase;
-}
-
-.monaco-editor-container,
-.monaco-editor-container.single-line,
-.monaco-editor-container.two-lines {
-    display: block;
-    padding: 0;
-    border-radius: 0 0 12px 12px;
-}
-
-.code-header .monaco-copy-btn {
-    position: static;
-    width: auto;
-    height: 28px;
-    padding: 0 10px;
-    gap: 6px;
-    opacity: 1;
-    border-radius: 6px;
-    border: 1px solid transparent;
-    background: transparent;
-    color: #64748b;
-    font-size: 0.8rem;
-    font-weight: 500;
-    box-shadow: none;
-}
-
-.code-header .monaco-copy-btn:hover {
-    transform: none;
-    background: #fff;
-    border-color: #e2e8f0;
-    color: #0f172a;
-    box-shadow: none;
-}
-
-.code-header .monaco-copy-btn.copied {
-    background: rgba(16, 185, 129, 0.12);
-    border-color: transparent;
-    color: #047857;
-}
-
-/* --- Cytaty / notatki --- */
-.markdown-content blockquote {
-    margin: 1.5em 0;
-    padding: 1em 1.25em;
-    border-left: 4px solid var(--primary);
-    border-radius: 0 12px 12px 0;
-    background: rgba(67, 97, 238, 0.06);
-    box-shadow: none;
-    color: #1e293b;
-}
-
-.markdown-content blockquote:before {
-    display: none;
-}
-
-.markdown-content blockquote p {
-    margin: 0 0 0.5em;
-}
-
-.markdown-content blockquote p:last-child {
-    margin-bottom: 0;
-}
-
-/* --- Tabele --- */
-.markdown-content .table-wrap {
-    margin: 1.5em 0 1.75em;
-    overflow-x: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    -webkit-overflow-scrolling: touch;
-}
-
-.markdown-content table {
-    width: 100%;
-    margin: 0;
-    border-collapse: collapse;
-    border-radius: 0;
-    box-shadow: none;
-    overflow: visible;
-    font-size: 0.95em;
-}
-
-.markdown-content table th {
-    background: #f1f5f9;
-    color: #0f172a;
-    font-weight: 650;
-    font-size: 0.9em;
-    text-align: left;
-    white-space: nowrap;
-}
-
-.markdown-content table th,
-.markdown-content table td {
-    padding: 0.7em 1em;
-    border: none;
-    border-bottom: 1px solid #e2e8f0;
-    vertical-align: top;
-    line-height: 1.55;
-}
-
-.markdown-content table tr:last-child td {
-    border-bottom: none;
-}
-
-.markdown-content table tr:nth-child(even) {
-    background: transparent;
-}
-
-.markdown-content table tbody tr:hover {
-    background: #f8fafc;
-}
-
-/* --- Linie poziome --- */
-.markdown-content hr {
-    height: 1px;
-    margin: 2.5em 0;
-    background: rgba(15, 23, 42, 0.08);
-    opacity: 1;
-}
-
-/* --- Obrazki i filmy --- */
-.markdown-content img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 12px;
-}
-
-.markdown-content iframe {
-    max-width: 100%;
-    border-radius: 12px;
-}
-
-/* --- Zadanie/quiz i nawigacja między lekcjami --- */
-.lesson-practice {
-    margin-top: 48px;
-    padding: 20px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    border-radius: 16px;
-    background: rgba(67, 97, 238, 0.06);
-    border: 1px solid rgba(67, 97, 238, 0.12);
-}
-
-.lesson-practice-text {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-
-.lesson-practice-text strong {
-    color: #0f172a;
-    font-size: 1.05rem;
-}
-
-.lesson-practice-text span {
-    color: var(--gray);
-    font-size: 0.95rem;
-}
-
-.lesson-practice-actions {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.lesson-practice-actions .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-}
-
-.lesson-pager {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 32px;
-    padding-top: 32px;
-    border-top: 1px solid rgba(15, 23, 42, 0.08);
-}
-
-.lesson-pager-link {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 16px 20px;
-    border-radius: 14px;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    text-decoration: none;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-.lesson-pager-link.next {
-    text-align: right;
-    align-items: flex-end;
-}
-
-.lesson-pager-link:hover {
-    border-color: var(--primary);
-    box-shadow: 0 6px 20px rgba(67, 97, 238, 0.12);
-    transform: translateY(-2px);
-}
-
-.lesson-pager-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--gray);
-}
-
-.lesson-pager-title {
-    color: var(--primary);
-    font-weight: 650;
-    font-size: 1rem;
-    line-height: 1.35;
-}
-
-/* --- Telefon i tablet --- */
+.lesson-toc-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray); margin: 0 0 12px 14px; }
+.lesson-toc-list { list-style: none; margin: 0; padding: 0; border-left: 2px solid rgba(15, 23, 42, 0.08); }
+.lesson-toc-list a { display: block; margin-left: -2px; padding: 6px 12px; border-left: 2px solid transparent; color: var(--gray); font-size: 0.875rem; line-height: 1.4; text-decoration: none; transition: color 0.15s ease, border-color 0.15s ease; }
+.lesson-toc-list a:hover { color: var(--text-primary); }
+.lesson-toc-list a.active { color: var(--primary); border-left-color: var(--primary); font-weight: 600; }
+.markdown-content { font-size: 1.0625rem; line-height: 1.75; color: #334155; }
+.markdown-content p { text-align: left; hyphens: manual; line-height: 1.75; margin: 0 0 1.15em; }
+.markdown-content strong { color: #0f172a; font-weight: 650; }
+.markdown-content h2 { scroll-margin-top: 100px; color: #0f172a; letter-spacing: -0.015em; line-height: 1.3; }
+.markdown-content h3 { scroll-margin-top: 100px; color: #0f172a; letter-spacing: -0.015em; line-height: 1.3; }
+.markdown-content h4 { scroll-margin-top: 100px; color: #0f172a; letter-spacing: -0.015em; line-height: 1.3; }
+.markdown-content h1 { font-size: 2.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; color: #0f172a; margin: 0 0 1.25rem; padding: 0 0 1.25rem; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; border-bottom: 1px solid rgba(15, 23, 42, 0.08); border-radius: 0; box-shadow: none; transform: none; }
+.lesson-fallback-title { font-size: 2.25rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; color: #0f172a; margin: 0 0 1.25rem; padding: 0 0 1.25rem; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; border-bottom: 1px solid rgba(15, 23, 42, 0.08); border-radius: 0; box-shadow: none; transform: none; }
+.markdown-content h2 { font-size: 1.6rem; font-weight: 750; margin: 2.4em 0 0.7em; padding-left: 0; }
+.markdown-content h1 + h2 { margin-top: 0.4em; }
+.markdown-content hr + h2 { margin-top: 0.4em; }
+.markdown-content h3 { font-size: 1.25rem; font-weight: 700; margin: 1.8em 0 0.6em; }
+.markdown-content h4 { font-size: 1.075rem; font-weight: 700; margin: 1.5em 0 0.5em; }
+.markdown-content ul { padding-left: 0.4em; margin: 0 0 1.25em; }
+.markdown-content ol { padding-left: 0.4em; margin: 0 0 1.25em; }
+.markdown-content ul li { margin-bottom: 0.45em; padding-left: 1.6em; }
+.markdown-content ol li { margin-bottom: 0.45em; padding-left: 1.6em; }
+.markdown-content ul li:before { content: ''; top: 0.72em; left: 0.35em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+.markdown-content ol li:before { font-size: 0.95em; font-variant-numeric: tabular-nums; }
+.markdown-content li > p { margin-bottom: 0.4em; }
+.markdown-content code { background: rgba(67, 97, 238, 0.08); color: #3730a3; border: none; border-radius: 6px; padding: 0.15em 0.4em; font-size: 0.875em; font-weight: 500; white-space: break-spaces; word-break: break-word; }
+.markdown-content h1 code { font-size: 0.85em; padding: 0.05em 0.35em; }
+.markdown-content h2 code { font-size: 0.85em; padding: 0.05em 0.35em; }
+.markdown-content h3 code { font-size: 0.85em; padding: 0.05em 0.35em; }
+.markdown-content a { color: var(--primary); text-decoration: underline; text-decoration-color: rgba(67, 97, 238, 0.35); text-underline-offset: 3px; border-bottom: none; }
+.markdown-content a:hover { text-decoration-color: currentColor; }
+.markdown-content blockquote { margin: 1.5em 0; color: #1e293b; }
+.markdown-content blockquote:before { display: none; }
+.markdown-content blockquote p { margin: 0 0 0.5em; }
+.markdown-content blockquote p:last-child { margin-bottom: 0; }
+.markdown-content .table-wrap { margin: 1.5em 0 1.75em; overflow-x: auto; border: 1px solid #e2e8f0; border-radius: 12px; -webkit-overflow-scrolling: touch; }
+.markdown-content table { width: 100%; margin: 0; border-collapse: collapse; border-radius: 0; box-shadow: none; overflow: visible; font-size: 0.95em; }
+.markdown-content table th { color: #0f172a; font-weight: 650; font-size: 0.9em; text-align: left; white-space: nowrap; }
+.markdown-content table th { padding: 0.7em 1em; border: none; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.55; }
+.markdown-content table td { padding: 0.7em 1em; border: none; border-bottom: 1px solid #e2e8f0; vertical-align: top; line-height: 1.55; }
+.markdown-content table tr:last-child td { border-bottom: none; }
+.markdown-content table tr:nth-child(even) { background: transparent; }
+.markdown-content table tbody tr:hover { background: #f8fafc; }
+.markdown-content hr { height: 1px; margin: 2.5em 0; background: rgba(15, 23, 42, 0.08); opacity: 1; }
+.markdown-content img { max-width: 100%; height: auto; border-radius: 12px; }
+.markdown-content iframe { max-width: 100%; border-radius: 12px; }
+.lesson-practice { margin-top: 48px; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-radius: 16px; background: rgba(67, 97, 238, 0.06); border: 1px solid rgba(67, 97, 238, 0.12); }
+.lesson-practice-text { display: flex; flex-direction: column; gap: 2px; }
+.lesson-practice-text strong { color: #0f172a; font-size: 1.05rem; }
+.lesson-practice-text span { color: var(--gray); font-size: 0.95rem; }
+.lesson-practice-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.lesson-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; padding-top: 32px; border-top: 1px solid rgba(15, 23, 42, 0.08); }
+.lesson-pager-link { display: flex; flex-direction: column; gap: 6px; padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(15, 23, 42, 0.1); text-decoration: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+.lesson-pager-link.next { text-align: right; align-items: flex-end; }
+.lesson-pager-link:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(67, 97, 238, 0.12); transform: translateY(-2px); }
+.lesson-pager-label { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray); }
+.lesson-pager-title { color: var(--primary); font-weight: 650; font-size: 1rem; line-height: 1.35; }
 @media (max-width: 768px) {
-    .lesson-content {
-        padding: 32px 24px;
-        border-radius: 20px;
-    }
-
+    .lesson-content { padding: 32px 24px; border-radius: 20px; }
     .markdown-content h1,
-    .lesson-fallback-title {
-        font-size: 1.85rem;
-        padding: 0 0 1rem;
-        margin-bottom: 1rem;
-        border-radius: 0;
-    }
-
-    .markdown-content h2 {
-        font-size: 1.4rem;
-    }
+    .lesson-fallback-title { font-size: 1.85rem; padding: 0 0 1rem; margin-bottom: 1rem; border-radius: 0; }
+    .markdown-content h2 { font-size: 1.4rem; }
 }
-
 @media (max-width: 576px) {
-    .lesson-detail .container {
-        padding: 0 8px;
-    }
-
-    .lesson-content {
-        padding: 24px 16px;
-        border-radius: 16px;
-    }
-
-    .markdown-content {
-        font-size: 1rem;
-    }
-
+    .lesson-content { padding: 24px 16px; border-radius: 16px; }
+    .markdown-content { font-size: 1rem; }
     .markdown-content h1,
-    .lesson-fallback-title {
-        font-size: 1.6rem;
-        padding: 0 0 0.9rem;
-    }
-
-    .markdown-content h2 {
-        font-size: 1.3rem;
-    }
-
-    .markdown-content h3 {
-        font-size: 1.125rem;
-    }
-
-    .monaco-code-block,
-    .markdown-content .table-wrap {
-        margin-left: -6px;
-        margin-right: -6px;
-    }
-
-    .markdown-content .table-wrap table {
-        min-width: 520px;
-    }
-
-    .lesson-practice {
-        padding: 16px;
-    }
-
-    .lesson-practice-actions,
-    .lesson-practice-actions .btn {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .lesson-pager {
-        grid-template-columns: 1fr;
-    }
-
-    .lesson-pager-link.next {
-        order: -1;
-    }
+    .lesson-fallback-title { font-size: 1.6rem; padding: 0 0 0.9rem; }
+    .markdown-content h2 { font-size: 1.3rem; }
+    .markdown-content h3 { font-size: 1.125rem; }
+    .markdown-content .table-wrap { margin-left: -6px; margin-right: -6px; }
+    .markdown-content .table-wrap table { min-width: 520px; }
+    .lesson-practice { padding: 16px; }
+    .lesson-practice-actions { width: 100%; justify-content: center; }
+    .lesson-pager { grid-template-columns: 1fr; }
+    .lesson-pager-link.next { order: -1; }
 }
-
-/* --- Tryb ciemny --- */
-.dark-mode .lesson-content {
-    background: rgba(17, 24, 39, 0.92);
-    border-color: rgba(148, 163, 184, 0.12);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
-}
-
-.dark-mode .markdown-content {
-    color: #cbd5e1;
-}
-
-.dark-mode .markdown-content strong,
-.dark-mode .markdown-content h1,
-.dark-mode .markdown-content h2,
-.dark-mode .markdown-content h3,
-.dark-mode .markdown-content h4,
-.dark-mode .lesson-fallback-title,
-.dark-mode .lesson-practice-text strong {
-    color: #f1f5f9;
-}
-
-.dark-mode .markdown-content h1,
-.dark-mode .lesson-fallback-title {
-    background: none;
-    border-bottom-color: rgba(148, 163, 184, 0.15);
-    box-shadow: none;
-}
-
-.dark-mode .markdown-content code {
-    background: rgba(72, 149, 239, 0.14);
-    color: #a5c8ff;
-    border: none;
-}
-
-.dark-mode .markdown-content pre code {
-    background: none;
-}
-
-.dark-mode .markdown-content a {
-    text-decoration-color: rgba(72, 149, 239, 0.45);
-}
-
-.dark-mode .monaco-code-block {
-    background: #0f172a;
-    border-color: #1e293b;
-    box-shadow: none;
-}
-
-.dark-mode .code-header {
-    background: #111c33;
-    border-bottom-color: #1e293b;
-}
-
-.dark-mode .code-lang {
-    color: #94a3b8;
-}
-
-.dark-mode .code-header .monaco-copy-btn {
-    background: transparent;
-    border-color: transparent;
-    color: #94a3b8;
-}
-
-.dark-mode .code-header .monaco-copy-btn:hover {
-    background: #1e293b;
-    border-color: #334155;
-    color: #f1f5f9;
-}
-
-.dark-mode .code-header .monaco-copy-btn.copied {
-    background: rgba(16, 185, 129, 0.15);
-    color: #34d399;
-}
-
-.dark-mode .markdown-content blockquote {
-    background: rgba(72, 149, 239, 0.1);
-    color: #e2e8f0;
-}
-
-.dark-mode .markdown-content .table-wrap {
-    border-color: #1e293b;
-}
-
-.dark-mode .markdown-content table th {
-    background: #111c33;
-    color: #f1f5f9;
-}
-
-.dark-mode .markdown-content table th,
-.dark-mode .markdown-content table td {
-    border-bottom-color: #1e293b;
-}
-
-.dark-mode .markdown-content table tbody tr:hover {
-    background: rgba(148, 163, 184, 0.05);
-}
-
-.dark-mode .markdown-content hr {
-    background: rgba(148, 163, 184, 0.15);
-}
-
-.dark-mode .lesson-breadcrumb-count {
-    background: rgba(148, 163, 184, 0.12);
-}
-
-.dark-mode .lesson-toc-list {
-    border-left-color: rgba(148, 163, 184, 0.15);
-}
-
-.dark-mode .lesson-practice {
-    background: rgba(72, 149, 239, 0.08);
-    border-color: rgba(72, 149, 239, 0.18);
-}
-
-.dark-mode .lesson-pager {
-    border-top-color: rgba(148, 163, 184, 0.15);
-}
-
-.dark-mode .lesson-pager-link {
-    border-color: rgba(148, 163, 184, 0.18);
-}
-
-.dark-mode .lesson-pager-link:hover {
-    border-color: var(--primary);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
-}
-
-.dark-mode .markdown-content table tr:nth-child(even) {
-    background: transparent;
-}/* poprawki po przeglądzie */
-.markdown-content table code {
-    white-space: nowrap;
-    word-break: normal;
-}
-
-.dark-mode .markdown-content h1,
-.dark-mode .lesson-fallback-title {
-    border: none;
-    border-bottom: 1px solid rgba(148, 163, 184, 0.15);
-    border-radius: 0;
-    padding: 0 0 1.25rem;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-}
-
+.dark-mode .lesson-content { background: rgba(17, 24, 39, 0.92); border-color: rgba(148, 163, 184, 0.12); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+.dark-mode .markdown-content { color: #cbd5e1; }
+.dark-mode .markdown-content strong { color: #f1f5f9; }
+.dark-mode .markdown-content h1 { color: #f1f5f9; }
+.dark-mode .markdown-content h2 { color: #f1f5f9; }
+.dark-mode .markdown-content h3 { color: #f1f5f9; }
+.dark-mode .markdown-content h4 { color: #f1f5f9; }
+.dark-mode .lesson-fallback-title { color: #f1f5f9; }
+.dark-mode .lesson-practice-text strong { color: #f1f5f9; }
+.dark-mode .markdown-content h1 { background: none; border-bottom-color: rgba(148, 163, 184, 0.15); box-shadow: none; }
+.dark-mode .lesson-fallback-title { background: none; border-bottom-color: rgba(148, 163, 184, 0.15); box-shadow: none; }
+.dark-mode .markdown-content code { background: rgba(72, 149, 239, 0.14); color: #a5c8ff; border: none; }
+.dark-mode .markdown-content pre code { background: none; }
+.dark-mode .markdown-content a { text-decoration-color: rgba(72, 149, 239, 0.45); }
+.dark-mode .markdown-content blockquote { color: #e2e8f0; }
+.dark-mode .markdown-content .table-wrap { border-color: #1e293b; }
+.dark-mode .markdown-content table th { color: #f1f5f9; }
+.dark-mode .markdown-content table th { border-bottom-color: #1e293b; }
+.dark-mode .markdown-content table td { border-bottom-color: #1e293b; }
+.dark-mode .markdown-content table tbody tr:hover { background: rgba(148, 163, 184, 0.05); }
+.dark-mode .markdown-content hr { background: rgba(148, 163, 184, 0.15); }
+.dark-mode .lesson-toc-list { border-left-color: rgba(148, 163, 184, 0.15); }
+.dark-mode .lesson-practice { background: rgba(72, 149, 239, 0.08); border-color: rgba(72, 149, 239, 0.18); }
+.dark-mode .lesson-pager { border-top-color: rgba(148, 163, 184, 0.15); }
+.dark-mode .lesson-pager-link { border-color: rgba(148, 163, 184, 0.18); }
+.dark-mode .lesson-pager-link:hover { border-color: var(--primary); box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); }
+.dark-mode .markdown-content table tr:nth-child(even) { background: transparent; }
+.markdown-content table code { white-space: nowrap; word-break: normal; }
+.dark-mode .markdown-content h1 { border: none; border-bottom: 1px solid rgba(148, 163, 184, 0.15); border-radius: 0; padding: 0 0 1.25rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.dark-mode .lesson-fallback-title { border: none; border-bottom: 1px solid rgba(148, 163, 184, 0.15); border-radius: 0; padding: 0 0 1.25rem; backdrop-filter: none; -webkit-backdrop-filter: none; }
 @media (max-width: 768px) {
-    .dark-mode .markdown-content h1 {
-        padding: 0 0 1rem;
-    }
+    .dark-mode .markdown-content h1 { padding: 0 0 1rem; }
 }
-
-/* nagłówki treści bez animacji przy najechaniu */
-.markdown-content h1,
-.markdown-content h2,
-.markdown-content h3,
-.markdown-content h4 {
-    transition: none;
-    animation: none;
-}
-
-/* =============================================================================
-   Wygląd lekcji (2026-12): wstęp, numery sekcji, wskazówki, podsumowanie
-   ============================================================================= */
-
-/* wstęp pod tytułem */
-.markdown-content h1 + p {
-    font-size: 1.15em;
-    line-height: 1.7;
-    color: #475569;
-    margin-bottom: 1.6em;
-}
-
-/* numer sekcji „## 1. Tytuł” */
-.markdown-content h2 {
-    display: flex;
-    align-items: baseline;
-    gap: 0.55em;
-}
-
-.markdown-content h2 .h-num {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.75em;
-    height: 1.75em;
-    padding: 0 0.35em;
-    border-radius: 0.55em;
-    background: linear-gradient(135deg, var(--primary, #4361ee), var(--accent, #4895ef));
-    color: #fff;
-    font-size: 0.72em;
-    font-weight: 800;
-    letter-spacing: 0;
-    font-variant-numeric: tabular-nums;
-    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.28);
-    transform: translateY(-0.12em);
-}
-
-/* odstęp nad sekcją: cienka linia oddzielająca */
-.markdown-content h2:not(:first-child) {
-    padding-top: 1.1em;
-    border-top: 1px solid rgba(15, 23, 42, 0.06);
-}
-
-.markdown-content hr + h2,
-.markdown-content .lesson-summary h2 {
-    border-top: none;
-    padding-top: 0;
-}
-
-/* wskazówki (> ...) z ikoną */
-.markdown-content blockquote {
-    position: relative;
-    padding: 1em 1.25em 1em 3.1em;
-    border-left: none;
-    border-radius: 14px;
-    background: rgba(67, 97, 238, 0.06);
-    box-shadow: inset 0 0 0 1px rgba(67, 97, 238, 0.12);
-}
-
-.markdown-content blockquote::before {
-    display: block !important;
-    content: '\f0eb';
-    position: absolute;
-    left: 1.05em;
-    top: 1.02em;
-    width: auto;
-    height: auto;
-    background: none;
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    font-size: 1em;
-    line-height: 1.75;
-    color: var(--primary, #4361ee);
-    opacity: 1;
-}
-
-/* podsumowanie */
-.markdown-content .lesson-summary {
-    margin: 2.6em 0 0.5em;
-    padding: 1.4em 1.6em 1.1em;
-    border-radius: 18px;
-    background:
-        radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.14), transparent 55%),
-        linear-gradient(135deg, rgba(67, 97, 238, 0.07), rgba(16, 185, 129, 0.05));
-    border: 1px solid rgba(67, 97, 238, 0.16);
-}
-
-.markdown-content .lesson-summary h2 {
-    margin: 0 0 0.7em;
-    font-size: 1.3rem;
-    align-items: center;
-}
-
-.markdown-content .lesson-summary h2::before {
-    display: inline-flex !important;
-    content: '\f5a2';
-    position: static;
-    align-items: center;
-    justify-content: center;
-    width: 1.7em;
-    height: 1.7em;
-    border-radius: 0.55em;
-    background: linear-gradient(135deg, #10b981, #14b8a6);
-    color: #fff;
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    font-size: 0.8em;
-    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-}
-
-.markdown-content .lesson-summary ul {
-    margin-bottom: 0.4em;
-}
-
-.markdown-content .lesson-summary ul li {
-    padding-left: 1.9em;
-}
-
-.markdown-content .lesson-summary ul li:before {
-    content: '\f00c';
-    top: 0.2em;
-    left: 0.1em;
-    width: auto;
-    height: auto;
-    border-radius: 0;
-    background: none;
-    font-family: 'Font Awesome 6 Free';
-    font-weight: 900;
-    font-size: 0.85em;
-    line-height: 1.75;
-    color: #10b981;
-}
-
-.markdown-content .lesson-summary p:last-child {
-    margin-bottom: 0.3em;
-}
-
-/* tabele: wyraźniejszy nagłówek */
-.markdown-content table th {
-    background: linear-gradient(180deg, #f1f5f9, #eef2f7);
-    text-transform: none;
-}
-
-.markdown-content table td:first-child {
-    font-weight: 500;
-}
-
+.markdown-content h1 { transition: none; animation: none; }
+.markdown-content h2 { transition: none; animation: none; }
+.markdown-content h3 { transition: none; animation: none; }
+.markdown-content h4 { transition: none; animation: none; }
+.markdown-content h1 + p { font-size: 1.15em; line-height: 1.7; color: #475569; margin-bottom: 1.6em; }
+.markdown-content h2 { display: flex; align-items: baseline; gap: 0.55em; }
+.markdown-content h2 .h-num { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 1.75em; height: 1.75em; padding: 0 0.35em; border-radius: 0.55em; background: var(--btn); color: #fff; font-size: 0.72em; font-weight: 800; letter-spacing: 0; font-variant-numeric: tabular-nums; box-shadow: 0 4px 12px rgba(67, 97, 238, 0.28); transform: translateY(-0.12em); }
+.markdown-content h2:not(:first-child) { padding-top: 1.1em; border-top: 1px solid rgba(15, 23, 42, 0.06); }
+.markdown-content hr + h2 { border-top: none; padding-top: 0; }
+.markdown-content .lesson-summary h2 { border-top: none; padding-top: 0; }
+.markdown-content blockquote { position: relative; padding: 1em 1.25em 1em 3.1em; border-left: none; border-radius: 14px; background: rgba(67, 97, 238, 0.06); box-shadow: inset 0 0 0 1px rgba(67, 97, 238, 0.12); }
+.markdown-content blockquote::before { display: block !important; content: '\f0eb'; position: absolute; left: 1.05em; top: 1.02em; width: auto; height: auto; background: none; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 1em; line-height: 1.75; color: var(--primary, #4361ee); opacity: 1; }
+.markdown-content .lesson-summary { margin: 2.6em 0 0.5em; padding: 1.4em 1.6em 1.1em; border-radius: 18px; background: radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.14), transparent 55%), linear-gradient(135deg, rgba(67, 97, 238, 0.07), rgba(16, 185, 129, 0.05)); border: 1px solid rgba(67, 97, 238, 0.16); }
+.markdown-content .lesson-summary h2 { margin: 0 0 0.7em; font-size: 1.3rem; align-items: center; }
+.markdown-content .lesson-summary h2::before { display: inline-flex !important; content: '\f5a2'; position: static; align-items: center; justify-content: center; width: 1.7em; height: 1.7em; border-radius: 0.55em; background: linear-gradient(135deg, #10b981, #14b8a6); color: #fff; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.8em; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+.markdown-content .lesson-summary ul { margin-bottom: 0.4em; }
+.markdown-content .lesson-summary ul li { padding-left: 1.9em; }
+.markdown-content .lesson-summary ul li:before { content: '\f00c'; top: 0.2em; left: 0.1em; width: auto; height: auto; border-radius: 0; background: none; font-family: 'Font Awesome 6 Free'; font-weight: 900; font-size: 0.85em; line-height: 1.75; color: #10b981; }
+.markdown-content .lesson-summary p:last-child { margin-bottom: 0.3em; }
+.markdown-content table th { background: linear-gradient(180deg, #f1f5f9, #eef2f7); text-transform: none; }
+.markdown-content table td:first-child { font-weight: 500; }
 @media (max-width: 576px) {
-    .markdown-content blockquote {
-        padding-left: 2.7em;
-    }
-
-    .markdown-content blockquote::before {
-        left: 0.9em;
-    }
-
-    .markdown-content .lesson-summary {
-        padding: 1.2em 1.1em 0.9em;
-    }
+    .markdown-content blockquote { padding-left: 2.7em; }
+    .markdown-content blockquote::before { left: 0.9em; }
+    .markdown-content .lesson-summary { padding: 1.2em 1.1em 0.9em; }
 }
-
-.dark-mode .markdown-content h1 + p {
-    color: #94a3b8;
-}
-
-.dark-mode .markdown-content h2:not(:first-child) {
-    border-top-color: rgba(148, 163, 184, 0.12);
-}
-
-.dark-mode .markdown-content blockquote {
-    background: rgba(72, 149, 239, 0.08);
-    box-shadow: inset 0 0 0 1px rgba(72, 149, 239, 0.2);
-}
-
-.dark-mode .markdown-content blockquote::before {
-    color: #7aa2ff;
-}
-
-.dark-mode .markdown-content .lesson-summary {
-    background:
-        radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.16), transparent 55%),
-        linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(16, 185, 129, 0.07));
-    border-color: rgba(72, 149, 239, 0.25);
-}
-
-.dark-mode .markdown-content table th {
-    background: #111c33;
-}
-
-/* --- Linki do narzędzi na subdomenach (main_app/tool_links.py) --- */
-.lesson-tools-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: -12px 0 24px;
-    padding: 8px 14px;
-    border-radius: 999px;
-    font-size: 0.88rem;
-    color: #5b21b6;
-    background: rgba(139, 92, 246, 0.08);
-    border: 1px solid rgba(139, 92, 246, 0.2);
-    text-decoration: none;
-    transition: background 0.2s ease;
-}
+.dark-mode .markdown-content h1 + p { color: #94a3b8; }
+.dark-mode .markdown-content h2:not(:first-child) { border-top-color: rgba(148, 163, 184, 0.12); }
+.dark-mode .markdown-content blockquote { background: rgba(72, 149, 239, 0.08); box-shadow: inset 0 0 0 1px rgba(72, 149, 239, 0.2); }
+.dark-mode .markdown-content blockquote::before { color: #7aa2ff; }
+.dark-mode .markdown-content .lesson-summary { background: radial-gradient(circle at 100% 0%, rgba(72, 149, 239, 0.16), transparent 55%), linear-gradient(135deg, rgba(67, 97, 238, 0.1), rgba(16, 185, 129, 0.07)); border-color: rgba(72, 149, 239, 0.25); }
+.dark-mode .markdown-content table th { background: #111c33; }
 .lesson-tools-chip:hover { background: rgba(139, 92, 246, 0.14); }
 .lesson-tools-chip strong { font-weight: 700; }
-
-.lesson-tools {
-    margin-top: 24px;
-    padding: 20px 24px 24px;
-    border-radius: 16px;
-    background: rgba(139, 92, 246, 0.05);
-    border: 1px solid rgba(139, 92, 246, 0.15);
-    scroll-margin-top: 90px;
-}
+.lesson-tools { margin-top: 24px; padding: 20px 24px 24px; border-radius: 16px; background: rgba(139, 92, 246, 0.05); border: 1px solid rgba(139, 92, 246, 0.15); scroll-margin-top: 90px; }
 .lesson-tools-head { display: flex; gap: 14px; align-items: center; margin-bottom: 16px; }
 .lesson-tools-head > div { display: flex; flex-direction: column; gap: 2px; }
 .lesson-tools-head strong { color: #0f172a; font-size: 1.05rem; }
 .lesson-tools-head > div > span { color: var(--gray); font-size: 0.93rem; }
-.lesson-tools-icon {
-    flex: 0 0 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-    color: #fff; background: linear-gradient(135deg, #8b5cf6, #4361ee);
-}
+.lesson-tools-icon { flex: 0 0 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; background: linear-gradient(135deg, #8b5cf6, #4361ee); }
 .lesson-tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.lesson-tool {
-    --lt: #4361ee;
-    background: #fff;
-    border: 1px solid rgba(15, 23, 42, 0.08);
-    border-top: 3px solid var(--lt);
-    border-radius: 12px;
-    padding: 14px 16px;
-}
+.lesson-tool { --lt: #4361ee; background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-top: 3px solid var(--lt); border-radius: 12px; padding: 14px 16px; }
 .lesson-tool.lt-amber { --lt: #f59e0b; }
 .lesson-tool.lt-rose { --lt: #f43f5e; }
 .lesson-tool.lt-violet { --lt: #8b5cf6; }
@@ -2438,29 +256,46 @@
 .lesson-tool-name a { color: #0f172a; font-weight: 700; text-decoration: none; }
 .lesson-tool-name a:hover { color: var(--lt); }
 .lesson-tool-name small { display: block; color: var(--gray); font-size: 0.8rem; line-height: 1.35; margin-top: 2px; }
-.lesson-tool-badge {
-    flex: 0 0 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center;
-    color: var(--lt); background: color-mix(in srgb, var(--lt) 12%, transparent);
-}
+.lesson-tool-badge { flex: 0 0 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; color: var(--lt); background: color-mix(in srgb, var(--lt) 12%, transparent); }
 .lesson-tool ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
-.lesson-tool li a {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 7px 10px; border-radius: 8px; font-size: 0.92rem; font-weight: 500;
-    color: #1e293b; text-decoration: none; background: rgba(15, 23, 42, 0.03);
-    transition: background 0.15s ease, color 0.15s ease;
-}
+.lesson-tool li a { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px; border-radius: 8px; font-size: 0.92rem; font-weight: 500; color: #1e293b; text-decoration: none; background: rgba(15, 23, 42, 0.03); transition: background 0.15s ease, color 0.15s ease; }
 .lesson-tool li a i { font-size: 0.75rem; color: var(--lt); opacity: 0.8; }
 .lesson-tool li a:hover { background: color-mix(in srgb, var(--lt) 12%, transparent); color: #0f172a; }
-
 .dark-mode .lesson-tools-chip { color: #c4b5fd; background: rgba(139, 92, 246, 0.12); border-color: rgba(139, 92, 246, 0.3); }
 .dark-mode .lesson-tools { background: rgba(139, 92, 246, 0.07); border-color: rgba(139, 92, 246, 0.2); }
-.dark-mode .lesson-tools-head strong,
+.dark-mode .lesson-tools-head strong { color: #f1f5f9; }
 .dark-mode .lesson-tool-name a { color: #f1f5f9; }
 .dark-mode .lesson-tool { background: #111827; border-color: rgba(148, 163, 184, 0.15); border-top-color: var(--lt); }
 .dark-mode .lesson-tool li a { color: #e2e8f0; background: rgba(148, 163, 184, 0.08); }
 .dark-mode .lesson-tool li a:hover { color: #fff; }
-
 @media (max-width: 640px) {
     .lesson-tools { padding: 16px; }
     .lesson-tools-chip { border-radius: 14px; align-items: flex-start; }
 }
+
+/* --- dopasowanie do base.css --- */
+.lesson-content { border-radius: var(--radius); border: 1px solid var(--border-color); box-shadow: var(--shadow); }
+.dark-mode .lesson-content { background: var(--card-bg); border-color: var(--border-color); box-shadow: none; }
+.reading-progress-bar { background: var(--primary); }
+.lesson-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 22px; }
+.lesson-head .crumbs { margin: 0; }
+.lesson-head-count { font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); white-space: nowrap; }
+.markdown-content h2 .h-num { box-shadow: none; }
+.markdown-content .lesson-summary { background: rgba(18, 147, 106, 0.06); border-color: rgba(18, 147, 106, 0.22); border-radius: 14px; }
+.markdown-content .lesson-summary h2::before { background: #12936a; box-shadow: none; }
+.dark-mode .markdown-content .lesson-summary { background: rgba(74, 222, 128, 0.06); border-color: rgba(74, 222, 128, 0.2); }
+.lesson-tools-chip { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; color: var(--text-secondary); background: var(--soft); border: 0; text-decoration: none; }
+.lesson-tools-chip:hover, .dark-mode .lesson-tools-chip { background: var(--soft); color: var(--text-primary); }
+.lesson-tools-chip i { color: var(--primary); }
+.lesson-tools, .dark-mode .lesson-tools { background: var(--bg-secondary); border-color: var(--border-color); }
+.lesson-tools-icon { color: var(--primary); background: var(--soft); }
+.lesson-tool, .dark-mode .lesson-tool { background: var(--card-bg); border: 1px solid var(--border-color); }
+.lesson-practice, .dark-mode .lesson-practice { background: var(--soft); border-color: var(--soft-border); }
+.lesson-pager-link:hover { transform: none; box-shadow: var(--shadow-hover); }
+.lesson-pager-label { text-transform: none; letter-spacing: 0; font-size: 0.86rem; }
+.lesson-toc-title { text-transform: none; letter-spacing: 0; font-size: 0.88rem; }
+.post-head { margin-bottom: 26px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.post-head .post-meta { margin-top: 12px; }
+.lesson-end { margin-top: 40px; }
+.markdown-content code { font-variant-ligatures: none; }
+.markdown-content ul li:before { font-size: 1em; }

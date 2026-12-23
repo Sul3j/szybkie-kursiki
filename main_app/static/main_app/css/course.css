@@ -1,0 +1,66 @@
+/* Strona kursu: opis, spis lekcji (działy: main_app/course_sections.py), podobne kursy */
+.course-top { padding: 28px; margin-bottom: 20px; }
+.course-top .page-head { margin-bottom: 20px; }
+.course-top .pills { margin-bottom: 22px; }
+.toc-start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.toc-start-hint { font-size: 0.9rem; color: var(--text-secondary); }
+.course-about { margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border-color); color: var(--text-secondary); }
+.course-about h2 { margin-bottom: 8px; font-size: 1.1rem; font-weight: 700; color: var(--text-primary); }
+.course-about p + p { margin-top: 10px; }
+
+.toc { padding: 28px; }
+.toc > h2, .course-more h2 { font-size: 1.35rem; font-weight: 800; }
+.toc-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.toc-jump a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border: 1px solid var(--border-color); border-radius: 999px;
+    font-size: 0.87rem; font-weight: 500; color: var(--text-primary); text-decoration: none; transition: border-color 0.15s, color 0.15s;
+}
+.toc-jump a:hover { border-color: var(--border-hover); color: var(--primary); }
+.toc-jump span { font-weight: 700; color: var(--primary); }
+.toc-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 0.83rem; color: var(--text-secondary); }
+.toc-legend i { margin-right: 5px; color: var(--primary); }
+.toc-legend .fa-check { color: var(--ok); }
+
+.toc-section { margin-top: 28px; scroll-margin-top: 84px; }
+.toc-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border-color); }
+.toc-section-head h3 { font-size: 1.1rem; font-weight: 700; }
+.toc-section-num { color: var(--primary); }
+.toc-section-range { margin-left: auto; font-size: 0.83rem; color: var(--text-secondary); }
+.toc-list { list-style: none; margin-top: 6px; }
+.toc-item {
+    display: flex; align-items: center; gap: 14px; margin: 0 -10px; padding: 9px 10px; border-radius: 12px;
+    color: var(--text-primary); text-decoration: none; transition: background 0.12s;
+}
+.toc-item:hover { background: var(--soft); }
+.toc-num {
+    position: relative; flex: 0 0 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px;
+    font-size: 0.89rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--primary); background: var(--soft);
+}
+.toc-num-done {
+    display: none; position: absolute; right: -5px; bottom: -5px; width: 17px; height: 17px; align-items: center; justify-content: center;
+    border: 2px solid var(--card-bg); border-radius: 50%; font-size: 0.5rem; color: #fff; background: #12936a;
+}
+.is-seen .toc-num-done { display: flex; }
+.toc-title { flex: 1; min-width: 0; font-weight: 600; line-height: 1.4; }
+.toc-item:hover .toc-title { color: var(--primary); }
+.toc-trophy { margin-right: 8px; color: #d98a06; }
+.toc-visited-label { display: none; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600; color: var(--ok); background: rgba(18, 147, 106, 0.12); }
+.is-last .toc-visited-label { display: inline-block; }
+.toc-badges { display: flex; gap: 14px; color: var(--text-secondary); font-size: 0.82rem; }
+.toc-badges i { width: 18px; text-align: center; }
+.toc-arrow { font-size: 0.75rem; color: var(--text-secondary); }
+.empty-lessons { margin-top: 16px; color: var(--text-secondary); }
+
+.course-more { margin-top: 44px; }
+.course-more-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 14px; margin-top: 16px; }
+.course-mini { display: flex; gap: 14px; padding: 18px; }
+.course-mini .page-icon { width: 42px; height: 42px; border-radius: 11px; font-size: 1.2rem; }
+.course-mini strong { display: block; line-height: 1.35; }
+.course-mini small { font-size: 0.86rem; color: var(--text-secondary); }
+@media (max-width: 640px) {
+    .course-top, .toc { padding: 20px 18px; }
+    .toc-item { gap: 11px; }
+    .toc-badges { gap: 5px; }
+    .toc-arrow { display: none; }
+    .toc-section-range { margin-left: 0; width: 100%; }
+}

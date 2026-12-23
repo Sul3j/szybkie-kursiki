@@ -11,6 +11,9 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 DEBUG = os.getenv("DJANGO_DEBUG", "0") not in ("0", "false", "False")
 
 allowed_hosts_raw = os.getenv("DJANGO_ALLOWED_HOSTS", "")
+# Adres kanoniczny (canonical, dane strukturalne, przekierowanie z www)
+SITE_URL = os.getenv("SITE_URL", "https://szybkie-kursiki.pl").rstrip("/")
+
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_raw.split(",") if h.strip()] or ["*"]
 
 INSTALLED_APPS = [
@@ -28,11 +31,12 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    'main_app.middleware.CanonicalHostMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # Serve static files
     'django.middleware.gzip.GZipMiddleware',  # Compress responses
+    'django.middleware.http.ConditionalGetMiddleware',  # ETag / 304 dla niezmienionych stron
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -53,6 +57,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'main_app.context_processors.site',
             ],
             'builtins': [
                 'main_app.templatetags.custom_filters',
@@ -153,12 +158,12 @@ MARKDOWN_EXTENSIONS = [
 PYGMENTS_STYLE = 'monokai'
 
 JAZZMIN_SETTINGS = {
-    "site_title": "Szybkie Kurski Admin",
-    "site_header": "Szybkie Kurski",
+    "site_title": "Szybkie Kursiki Admin",
+    "site_header": "Szybkie Kursiki",
     "site_brand": "Panel Administracyjny",
     "site_logo": None,
-    "welcome_sign": "Witaj w panelu administracyjnym Szybkie Kurski",
-    "copyright": "Szybkie Kurski",
+    "welcome_sign": "Witaj w panelu administracyjnym Szybkie Kursiki",
+    "copyright": "Szybkie Kursiki",
     "search_model": ["main_app.Course", "main_app.Lesson"],
     "user_avatar": None,
 

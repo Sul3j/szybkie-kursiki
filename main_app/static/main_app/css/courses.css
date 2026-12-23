@@ -6,54 +6,15 @@
 
 .catalog {
     --cat-bg: var(--bg-secondary);
-    --cat-card: #ffffff;
-    --cat-border: #e5e9f0;
-    --cat-border-hover: rgba(67, 97, 238, 0.45);
-    --cat-muted: #64748b;
-    --cat-chip: #ffffff;
-    --cat-icon-bg: rgba(67, 97, 238, 0.08);
-    --cat-header-h: 72px;
+    --cat-card: var(--card-bg);
+    --cat-border: var(--border-color);
+    --cat-border-hover: var(--border-hover);
+    --cat-muted: var(--text-secondary);
+    --cat-chip: var(--card-bg);
+    --cat-icon-bg: var(--soft);
+    --cat-header-h: var(--header-h);
 
     background: var(--cat-bg);
-    min-height: 100vh;
-    padding: 112px 0 80px;
-}
-
-.dark-mode .catalog {
-    --cat-card: #152030;
-    --cat-border: rgba(255, 255, 255, 0.08);
-    --cat-border-hover: rgba(76, 201, 240, 0.45);
-    --cat-muted: #9fb0c3;
-    --cat-chip: #152030;
-    --cat-icon-bg: rgba(76, 201, 240, 0.1);
-}
-
-/* overflow-x: hidden na html/body (custom.css) robi z body kontener przewijania
-   i psuje position: sticky paska filtrów. clip też ucina poziomy wyciek,
-   ale nie tworzy kontenera przewijania. Plik ładuje tylko ta podstrona. */
-html,
-body {
-    overflow-x: clip;
-    overflow-y: visible;
-}
-
-/* --- nagłówek --- */
-.catalog-head {
-    margin-bottom: 24px;
-}
-
-.catalog-title {
-    font-size: 2.1rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    margin: 0 0 6px;
-}
-
-.catalog-lead {
-    color: var(--cat-muted);
-    font-size: 1.02rem;
-    margin: 0;
 }
 
 /* --- pasek wyszukiwania + kategorie (przyklejony pod menu) --- */
@@ -207,8 +168,8 @@ body {
 }
 
 .catalog-chip.is-active {
-    background: var(--primary);
-    border-color: var(--primary);
+    background: var(--btn);
+    border-color: var(--btn);
     color: #fff;
 }
 
@@ -253,8 +214,7 @@ body {
 
 .catalog-card:hover {
     border-color: var(--cat-border-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px -10px rgba(67, 97, 238, 0.35);
+    box-shadow: var(--shadow-hover);
 }
 
 .catalog-card:focus-visible {
@@ -391,14 +351,6 @@ body {
 
 /* --- telefony --- */
 @media (max-width: 640px) {
-    .catalog {
-        padding-top: 92px;
-    }
-
-    .catalog-title {
-        font-size: 1.7rem;
-    }
-
     .catalog-kbd {
         display: none;
     }

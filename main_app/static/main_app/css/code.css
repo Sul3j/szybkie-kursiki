@@ -1,0 +1,51 @@
+/* Bloki kodu renderowane przez main_app/code_render.py (Pygments). Kolory: --k-* osobno dla jasnego i ciemnego motywu. */
+.code-block {
+    --k-bg: #f8fafc; --k-head: #f1f5f9; --k-text: #24292f; --k-num: #94a3b8; --k-com: #5f6b7a; --k-key: #c4182a;
+    --k-str: #0a3069; --k-lit: #0550ae; --k-type: #7a3fd1; --k-tag: #116329; --k-var: #953800;
+    margin: 1.5em 0 1.75em; border: 1px solid var(--border-color); border-radius: 12px; overflow: hidden; background: var(--k-bg);
+}
+.dark-mode .code-block {
+    --k-bg: #0c1424; --k-head: #16213a; --k-text: #e6edf3; --k-num: #56657f; --k-com: #8b98a9; --k-key: #ff8a80;
+    --k-str: #a5d6ff; --k-lit: #79c0ff; --k-type: #d2a8ff; --k-tag: #7ee787; --k-var: #ffb26b;
+}
+.code-header {
+    display: flex; align-items: center; justify-content: space-between; height: 38px; padding: 0 8px 0 16px;
+    background: var(--k-head); border-bottom: 1px solid var(--border-color);
+}
+.code-lang { font-family: var(--mono); font-size: 0.76rem; font-weight: 600; color: var(--text-secondary); }
+.code-copy {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 0; border-radius: 7px; background: none;
+    color: var(--text-secondary); font-size: 0.8rem; font-weight: 500; cursor: pointer;
+}
+.code-copy:hover { color: var(--primary); background: var(--soft); }
+.code-copy.copied { color: var(--ok); }
+.code-block pre {
+    margin: 0; padding: 14px 0; overflow-x: auto; counter-reset: line; font-family: var(--mono); font-size: 0.92rem; line-height: 1.6;
+    color: var(--k-text); background: none; border: 0; border-radius: 0; tab-size: 4; scrollbar-width: thin;
+}
+.code-block pre:focus-visible { outline-offset: -2px; }
+.code-block pre code, .markdown-content .code-block pre code, .task-content .code-block pre code {
+    display: block; width: max-content; min-width: 100%; padding: 0; background: none; color: inherit; font: inherit;
+    white-space: pre; word-break: normal; font-variant-ligatures: none;
+}
+.cl { display: inline-block; min-width: 100%; padding-right: 18px; counter-increment: line; min-height: 1.6em; vertical-align: top; }
+.cl::before {
+    content: counter(line); display: inline-block; width: 3.1em; margin-right: 1.1em; padding-right: 0; text-align: right;
+    color: var(--k-num); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums;
+}
+.is-single .cl::before { display: none; }
+.is-single .cl { padding-left: 16px; }
+.code-block :is(.c, .c1, .cm, .ch, .cs, .cp, .cpf, .sd) { color: var(--k-com); font-style: italic; }
+.code-block :is(.cp, .cpf) { font-style: normal; color: var(--k-key); }
+.code-block :is(.k, .kd, .kn, .kr, .kp, .ow) { color: var(--k-key); }
+.code-block :is(.s, .s1, .s2, .sb, .sc, .sa, .se, .sh, .si, .sx, .sr, .ss, .dl, .l-Scalar-Plain, .ld) { color: var(--k-str); }
+.code-block :is(.m, .mi, .mf, .mh, .mo, .mb, .il, .kc, .no, .nb, .bp, .na, .py) { color: var(--k-lit); }
+.code-block :is(.kt, .nc, .nf, .fm, .nd, .ne, .nn) { color: var(--k-type); }
+.code-block :is(.nt, .gi) { color: var(--k-tag); }
+.code-block :is(.nv, .vi, .vg, .vc, .vm) { color: var(--k-var); }
+.code-block .gd { color: var(--k-key); }
+.code-block .err { color: inherit; }
+@media (max-width: 576px) {
+    .code-block pre { font-size: 0.84rem; }
+    .cl::before { width: 2.2em; margin-right: 0.9em; }
+}

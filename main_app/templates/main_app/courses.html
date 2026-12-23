@@ -1,19 +1,17 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}Kursy – Szybkie Kursiki{% endblock %}
-{% block og_title %}Kursy – Szybkie Kursiki{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/courses.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="catalog">
+<section class="catalog page">
     <div class="container">
-        <header class="catalog-head">
-            <h1 class="catalog-title">Kursy</h1>
-            <p class="catalog-lead">Wpisz, czego szukasz, albo wybierz kategorię.</p>
+        <header class="page-head">
+            <h1 class="page-title">Darmowe kursy programowania i IT</h1>
+            <p class="page-lead">Programowanie, strony WWW, bazy danych i przygotowanie do egzaminów. Wpisz, czego szukasz, albo wybierz kategorię.</p>
         </header>
 
         <div class="catalog-toolbar" id="catalogToolbar">
@@ -45,10 +43,10 @@
             <li class="catalog-item"
                 data-tags="{% for tag in course.tags.all %}{{ tag.slug }} {% endfor %}"
                 data-search="{{ course.title }} {{ course.short_description }} {% for tag in course.tags.all %}{{ tag.name }} {% endfor %}">
-                <a href="{% url 'course_lessons' course.slug %}" class="catalog-card">
+                <a href="{{ course.get_absolute_url }}" class="catalog-card">
                     <span class="catalog-icon" aria-hidden="true"><i class="{{ course.icon }}"></i></span>
-                    <span class="catalog-body">
-                        <span class="catalog-card-title">{{ course.title }}</span>
+                    <div class="catalog-body">
+                        <h2 class="catalog-card-title">{{ course.title }}</h2>
                         <span class="catalog-desc">{{ course.short_description }}</span>
                         <span class="catalog-meta">
                             {% if course.lesson_count %}
@@ -58,7 +56,7 @@
                             {% endif %}
                             {% for tag in course.tags.all %}<span class="catalog-tag">{{ tag.name }}</span>{% endfor %}
                         </span>
-                    </span>
+                    </div>
                     <i class="fas fa-arrow-right catalog-arrow" aria-hidden="true"></i>
                 </a>
             </li>
@@ -75,5 +73,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'main_app/js/courses.js' %}"></script>
+<script src="{% static 'main_app/js/courses.js' %}" defer></script>
 {% endblock %}

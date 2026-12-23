@@ -1,82 +1,68 @@
-{% load static %}
-<!DOCTYPE html>
+{% load static %}<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Szybkie Kursiki – darmowe kursy programowania i IT{% endblock %}</title>
-    <meta name="description" content="{% block meta_description %}Darmowe kursy z programowania, baz danych, elektroniki i AI. Lekcje, quizy, zadania praktyczne i interaktywne narzędzia.{% endblock %}">
-    <link rel="canonical" href="https://{{ request.get_host }}{{ request.path }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark-mode')}catch(e){}})()</script>
+    {% with title=page_title|default:'Szybkie Kursiki: darmowe kursy programowania' description=page_description|default:'Darmowe kursy programowania po polsku: Python, C++, C#, JavaScript, PHP i SQL. Lekcje ze schematami, quizy, zadania i narzędzia w przeglądarce, bez logowania.' %}
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large, max-snippet:-1{% endif %}">
+    {% if canonical_url and not noindex %}<link rel="canonical" href="{{ canonical_url }}">{% endif %}
     <meta property="og:type" content="{% block og_type %}website{% endblock %}">
     <meta property="og:site_name" content="Szybkie Kursiki">
     <meta property="og:locale" content="pl_PL">
-    <meta property="og:url" content="https://{{ request.get_host }}{{ request.path }}">
-    <meta property="og:title" content="{% block og_title %}Szybkie Kursiki – darmowe kursy programowania i IT{% endblock %}">
-    <meta property="og:description" content="{% block og_description %}Darmowe kursy z programowania, baz danych, elektroniki i AI. Lekcje, quizy, zadania praktyczne i interaktywne narzędzia.{% endblock %}">
-    <meta name="twitter:card" content="summary">
-    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'main_app/images/favicon.png' %}">
-    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'main_app/images/favicon.png' %}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'main_app/images/favicon.png' %}">
-    <link rel="shortcut icon" href="{% static 'main_app/images/favicon.png' %}">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
-    <link rel="stylesheet" href="{% static 'main_app/css/custom.css' %}">
-
-    <style>
-        .monaco-code-block { min-height: 50px; }
-    </style>
-
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:image" content="{{ SITE_URL }}{% static 'main_app/images/og.png' %}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Szybkie Kursiki: darmowe kursy programowania z praktyką w przeglądarce">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endwith %}
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#111a2b" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="{% static 'main_app/images/logo.svg' %}" type="image/svg+xml">
+    <link rel="icon" href="{% static 'main_app/images/favicon.png' %}" sizes="48x48" type="image/png">
+    <link rel="apple-touch-icon" href="{% static 'main_app/images/apple-touch-icon.png' %}">
+    <link rel="preload" href="{% static 'main_app/fonts/inter-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{% static 'main_app/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'main_app/css/icons.css' %}">
     {% block extra_head %}{% endblock %}
+    {{ json_ld|default:'' }}
 </head>
 <body>
+    <a class="skip-link" href="#tresc">Przejdź do treści</a>
+    {% with match=request.resolver_match %}
     <header class="header">
         <div class="container">
-            <a href="/" class="logo">
-                <div class="logo-icon">
-                    <div class="logo-bg-layer"></div>
-                    <div class="code-symbol code-symbol-left">&lt;</div>
-                    <div class="code-symbol code-symbol-right">&gt;</div>
-                    <i class="fas fa-rocket rocket-icon"></i>
-                    <div class="trail-dot trail-dot-1"></div>
-                    <div class="trail-dot trail-dot-2"></div>
-                    <div class="trail-dot trail-dot-3"></div>
-                </div>
-                <div class="logo-text">
-                    <span class="logo-main">Szybkie<span class="logo-accent">Kursiki</span></span>
-                    <span class="logo-sub">Nauka w ekspresowym tempie</span>
-                </div>
+            <a href="{% url 'home' %}" class="logo">
+                <img src="{% static 'main_app/images/logo.svg' %}" alt="" width="36" height="36">
+                <span class="logo-main">Szybkie<span>Kursiki</span></span>
             </a>
-            
-            <button class="menu-toggle" id="menuToggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            
-            <nav class="nav" id="mainNav">
+            <nav class="nav" id="mainNav" aria-label="Menu główne">
                 <ul class="nav-list">
-                    <li><a href="{% if is_home_page %}#courses{% else %}{% url 'courses' %}{% endif %}" class="nav-link"><i class="fas fa-graduation-cap nav-icon-mobile"></i><span class="nav-text">Kursy</span></a></li>
-                    <li><a href="{% if not is_home_page %}/{% endif %}#tools" class="nav-link"><i class="fas fa-toolbox nav-icon-mobile"></i><span class="nav-text">Narzędzia</span></a></li>
-                    <li><a href="{% if not is_home_page %}/{% endif %}#projects" class="nav-link"><i class="fas fa-diagram-project nav-icon-mobile"></i><span class="nav-text">Projekty</span></a></li>
-                    <li><a href="{% url 'blog_list' %}" class="nav-link"><i class="fas fa-newspaper nav-icon-mobile"></i><span class="nav-text">Blog</span></a></li>
-                    <li><a href="{% url 'exams:list' %}" class="nav-link"><i class="fas fa-file-pen nav-icon-mobile"></i><span class="nav-text">Sprawdziany</span></a></li>
-                    <li id="theme-switch" style="display: flex;">
-                        <a href="{% url 'courses' %}" class="nav-button">
-                            Przeglądaj kursy
-                        </a>
-                        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
-                            <i class="fas fa-moon"></i>
-                            <i class="fas fa-sun"></i>
-                        </button>
-                    </li>
+                    <li><a href="{% url 'courses' %}" class="nav-link"{% if course or match.url_name == 'courses' %} aria-current="true"{% endif %}><i class="fas fa-graduation-cap" aria-hidden="true"></i>Kursy</a></li>
+                    <li><a href="{% url 'home' %}#tools" class="nav-link"><i class="fas fa-flask" aria-hidden="true"></i>Narzędzia</a></li>
+                    <li><a href="{% url 'home' %}#projects" class="nav-link"><i class="fas fa-diagram-project" aria-hidden="true"></i>Projekty</a></li>
+                    <li><a href="{% url 'blog_list' %}" class="nav-link"{% if match.url_name == 'blog_list' or match.url_name == 'blog_post_detail' %} aria-current="true"{% endif %}><i class="fas fa-newspaper" aria-hidden="true"></i>Blog</a></li>
+                    <li><a href="{% url 'exams:list' %}" class="nav-link"{% if match.app_name == 'exams' %} aria-current="true"{% endif %}><i class="fas fa-file-pen" aria-hidden="true"></i>Sprawdziany</a></li>
                 </ul>
             </nav>
+            <div class="header-tools">
+                <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Przełącz tryb jasny i ciemny">
+                    <i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Menu" aria-controls="mainNav" aria-expanded="false">
+                    <i class="fas fa-bars" aria-hidden="true"></i><i class="fas fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
     </header>
+    {% endwith %}
 
-    <main>
+    <main id="tresc">
         {% block content %}{% endblock %}
     </main>
 
@@ -84,84 +70,53 @@
         <div class="container">
             <div class="site-footer-grid">
                 <div class="site-footer-brand">
-                    <a href="/" class="logo">
-                        <div class="logo-icon">
-                            <div class="logo-bg-layer"></div>
-                            <div class="code-symbol code-symbol-left">&lt;</div>
-                            <div class="code-symbol code-symbol-right">&gt;</div>
-                            <i class="fas fa-rocket rocket-icon"></i>
-                            <div class="trail-dot trail-dot-1"></div>
-                            <div class="trail-dot trail-dot-2"></div>
-                            <div class="trail-dot trail-dot-3"></div>
-                        </div>
-                        <div class="logo-text">
-                            <span class="logo-main">Szybkie<span class="logo-accent">Kursiki</span></span>
-                            <span class="logo-sub">Nauka w ekspresowym tempie</span>
-                        </div>
+                    <a href="{% url 'home' %}" class="logo">
+                        <img src="{% static 'main_app/images/logo.svg' %}" alt="" width="36" height="36" loading="lazy">
+                        <span class="logo-main">Szybkie<span>Kursiki</span></span>
                     </a>
                     <p class="site-footer-tagline">Darmowe kursy, zadania i narzędzia do nauki programowania oraz przygotowań do egzaminów INF.03 i INF.04.</p>
-                    <p class="site-footer-copy">&copy; 2026 szybkie-kursiki.pl · autor: <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener noreferrer">Szymon Sulejczak</a></p>
                 </div>
-
-                <nav class="site-footer-col" aria-label="Szybkie linki">
-                    <h2 class="site-footer-heading">Szybkie linki</h2>
+                <nav aria-labelledby="stopka-kursy">
+                    <h2 class="site-footer-heading" id="stopka-kursy">Popularne kursy</h2>
                     <ul class="site-footer-list">
-                        <li><a href="{% if not is_home_page %}/{% endif %}#tools"><i class="fas fa-toolbox"></i>Narzędzia</a></li>
-                        <li><a href="{% url 'courses' %}"><i class="fas fa-graduation-cap"></i>Kursy</a></li>
-                        <li><a href="{% url 'course_detail' 'inf-03' %}"><i class="fas fa-award"></i>Egzamin INF.03</a></li>
-                        <li><a href="{% url 'exams:list' %}"><i class="fas fa-file-pen"></i>Sprawdziany</a></li>
+                        <li><a href="{% url 'course_detail' 'podstawy-python' %}">Kurs Python</a></li>
+                        <li><a href="{% url 'course_detail' 'kurs-html' %}">Kurs HTML</a></li>
+                        <li><a href="{% url 'course_detail' 'kurs-javascript' %}">Kurs JavaScript</a></li>
+                        <li><a href="{% url 'course_detail' 'bazy-danych' %}">Kurs SQL</a></li>
+                        <li><a href="{% url 'course_detail' 'inf-03' %}">Egzamin INF.03</a></li>
+                        <li><a href="{% url 'course_detail' 'algorytmika' %}">Matura z informatyki</a></li>
                     </ul>
                 </nav>
-
-                <div class="site-footer-col">
-                    <h2 class="site-footer-heading">Społeczność i kontakt</h2>
+                <nav aria-labelledby="stopka-serwis">
+                    <h2 class="site-footer-heading" id="stopka-serwis">Serwis</h2>
                     <ul class="site-footer-list">
-                        <li><a href="{% url 'blog_list' %}"><i class="fas fa-newspaper"></i>Blog</a></li>
-                        <li><a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i>YouTube</a></li>
-                        <li><a href="https://github.com/szybkie-kursiki" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i>GitHub</a></li>
-                        <li><a href="https://discord.gg/NcV6g6Up" target="_blank" rel="noopener noreferrer"><i class="fab fa-discord"></i>Discord</a></li>
-                        <li><a href="mailto:kontakt@szybkie-kursiki.pl"><i class="far fa-envelope"></i>kontakt@szybkie-kursiki.pl</a></li>
-                        <li><a href="{% url 'privacy_policy' %}"><i class="fas fa-shield-halved"></i>Polityka prywatności</a></li>
+                        <li><a href="{% url 'courses' %}">Wszystkie kursy</a></li>
+                        <li><a href="{% url 'home' %}#tools">Narzędzia</a></li>
+                        <li><a href="{% url 'blog_list' %}">Blog</a></li>
+                        <li><a href="{% url 'exams:list' %}">Sprawdziany</a></li>
+                        <li><a href="{% url 'privacy_policy' %}">Polityka prywatności</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2 class="site-footer-heading">Kontakt</h2>
+                    <ul class="site-footer-list">
+                        <li><a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a></li>
+                        <li><a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener">YouTube</a></li>
+                        <li><a href="https://github.com/szybkie-kursiki" target="_blank" rel="noopener">GitHub</a></li>
+                        <li><a href="https://discord.gg/NcV6g6Up" target="_blank" rel="noopener">Discord</a></li>
                     </ul>
                 </div>
             </div>
+            <p class="site-footer-copy">
+                <span>&copy; {% now "Y" %} szybkie-kursiki.pl</span>
+                <span>Autor: <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener">Szymon Sulejczak</a></span>
+            </p>
         </div>
     </footer>
 
-    <button id="scrollToTop" class="scroll-to-top" aria-label="Scroll to top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
+    <button type="button" id="scrollToTop" class="icon-btn scroll-to-top" aria-label="Wróć na górę strony"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
 
-    {% if is_home_page %}
-    <div class="scroll-progress-container">
-        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-    </div>
-    {% endif %}
-
-    <script src="{% static 'main_app/js/script.js' %}" defer></script>
-
-    <!-- Monaco ładowany tylko na stronach z blokami kodu (i tylko gdy strona nie ładuje go sama) -->
-    <script>
-    document.addEventListener('DOMContentLoaded', function () {
-        if (window.require && window.require.config) return;
-        if (!document.querySelector('.monaco-code-block')) return;
-        var base = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/';
-        var css = document.createElement('link');
-        css.rel = 'stylesheet';
-        css.href = base + 'editor/editor.main.css';
-        css.setAttribute('data-name', 'vs/editor/editor.main');
-        document.head.appendChild(css);
-        var loader = document.createElement('script');
-        loader.src = base + 'loader.js';
-        loader.onload = function () {
-            var init = document.createElement('script');
-            init.src = "{% static 'main_app/js/monaco-init.js' %}?v=6";
-            document.body.appendChild(init);
-        };
-        document.body.appendChild(loader);
-    });
-    </script>
-
+    <script src="{% static 'main_app/js/script.js' %}" data-icons="{% static 'main_app/css/icons-full.css' %}" defer></script>
     {% block extra_js %}{% endblock %}
 </body>
 </html>

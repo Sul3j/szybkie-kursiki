@@ -7,6 +7,10 @@ like django-jazzmin that still rely on deprecated filters.
 """
 
 from django import template
+from django.utils.safestring import mark_safe
+
+from ..code_render import render_code_blocks
+from ..thumbs import thumb_url
 
 register = template.Library()
 
@@ -23,3 +27,15 @@ def length_is(value, arg):
         return len(value) == int(arg)
     except (ValueError, TypeError):
         return False
+
+
+@register.filter(name='code_blocks')
+def code_blocks(html):
+    """Znaczniki bloków kodu -> pokolorowany <pre> (code_render.py). Wynik jest bezpiecznym HTML-em autora."""
+    return mark_safe(render_code_blocks(html))
+
+
+@register.filter(name='thumb')
+def thumb(image, width):
+    """Adres pomniejszonej kopii WebP zdjęcia z /media/ (tworzonej przy pierwszym użyciu)."""
+    return thumb_url(image, int(width))

@@ -1,25 +1,24 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}{{ lesson.title }} – {{ course.title }} – Szybkie Kursiki{% endblock %}
-{% block og_title %}{{ lesson.title }} – {{ course.title }} – Szybkie Kursiki{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_diagrams.css' %}">
+<link rel="stylesheet" href="{% static 'main_app/css/code.css' %}">
 {% endblock %}
 
 {% block content %}
 <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="readingProgress"></div></div>
 
-<section class="lesson-detail">
+<section class="lesson-detail page">
     <div class="container">
         <div class="lesson-layout">
             <article class="lesson-content">
-                <nav class="lesson-breadcrumb" aria-label="Okruszki">
-                    <a href="{% url 'course_lessons' course.slug %}"><i class="fas fa-arrow-left"></i> {{ course.title }}</a>
-                    <span class="lesson-breadcrumb-count">Lekcja {{ lesson_number }} z {{ lessons_total }}</span>
-                </nav>
+                <div class="lesson-head">
+                    {% include 'main_app/_crumbs.html' %}
+                    <span class="lesson-head-count">Lekcja {{ lesson_number }} z {{ lessons_total }}</span>
+                </div>
 
                 {% if tool_links %}
                 <a href="#narzedzia" class="lesson-tools-chip">
@@ -30,9 +29,9 @@
                 </a>
                 {% endif %}
 
-                {% if lesson.content_markdown %}
+                {% if content %}
                     <div class="markdown-content" id="lessonBody">
-                        {{ lesson.content_html|safe }}
+                        {{ content|safe }}
                     </div>
                 {% else %}
                     <h1 class="lesson-fallback-title">{{ lesson.title }}</h1>
@@ -105,7 +104,7 @@
                         <span class="lesson-pager-title">{{ next_lesson.title }}</span>
                     </a>
                     {% else %}
-                    <a href="{% url 'course_lessons' course.slug %}" class="lesson-pager-link next">
+                    <a href="{% url 'course_detail' course.slug %}" class="lesson-pager-link next">
                         <span class="lesson-pager-label">Koniec kursu <i class="fas fa-flag-checkered"></i></span>
                         <span class="lesson-pager-title">Wróć do spisu lekcji</span>
                     </a>
@@ -134,6 +133,5 @@ try {
     })('{{ course.slug|escapejs }}', '{{ lesson.slug|escapejs }}');
 } catch (e) {}
 </script>
-<script src="{% static 'main_app/js/lesson-detail.js' %}"></script>
 <script src="{% static 'main_app/js/lesson-reading.js' %}" defer></script>
 {% endblock %}

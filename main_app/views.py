@@ -3,7 +3,9 @@ import os
 import logging
 
 from django.shortcuts import render, get_object_or_404, redirect
-from django.http import JsonResponse
+from django.urls import reverse
+from django.core.cache import cache
+from django.http import Http404, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.utils.text import slugify
 from django.db.models import Count, Q
@@ -11,16 +13,32 @@ from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, 
 from .tool_links import links_for
 from .course_sections import lesson_toc
 from .home_tools import TOOLS, BYTE_WAR
+from .home_courses import course_groups
+from .code_render import render_code_blocks
+from . import seo
 
 logger = logging.getLogger(__name__)
 
 
-def home(request):
-    # Optimize with prefetch_related to avoid N+1 queries
-    featured_courses = Course.objects.filter(
-        is_active=True
-    ).prefetch_related('tags').order_by('-created_at')[:3]
+def crumbs(*items):
+    """Okruszki: [(nazwa, adres)], zawsze od strony głównej."""
+    return [('Strona główna', reverse('home')), *items]
 
+
+def course_crumbs(course, *items):
+    return crumbs(('Kursy', reverse('courses')), (course.title, course.get_absolute_url()), *items)
+
+
+def _active_courses():
+    """Aktywne kursy z liczbą lekcji: najpierw gotowe, puste na końcu."""
+    found = list(Course.objects.filter(is_active=True).annotate(
+        lesson_count=Count('lessons')).prefetch_related('tags'))
+    for course in found:
+        course.lesson_word = plural_pl(course.lesson_count, 'lekcja', 'lekcje', 'lekcji')
+    return sorted(found, key=lambda c: c.lesson_count == 0)
+
+
+def home(request):
     video_playlists = VideoPlaylist.objects.filter(
         is_active=True
     ).only('id', 'title', 'youtube_playlist_url', 'thumbnail', 'description', 'order').order_by('order', '-created_at')[:6]
@@ -29,9 +47,7 @@ def home(request):
         is_active=True
     ).order_by('order', '-created_at')[:6]
 
-    # Calculate real statistics for hero section (cached for performance)
-    from django.core.cache import cache
-
+    # Liczby w hero (z pamięcią podręczną na godzinę)
     total_courses = cache.get('stats_total_courses')
     if total_courses is None:
         total_courses = Course.objects.filter(is_active=True).count()
@@ -49,30 +65,18 @@ def home(request):
 
     return render(request, 'main_app/index.html', {
         'tools': TOOLS + [BYTE_WAR],
-        'featured_courses': featured_courses,
+        'course_groups': course_groups(_active_courses()),
+        'json_ld': seo.home_ld(),
         'video_playlists': video_playlists,
         'projects': projects,
         'total_courses': total_courses,
         'total_lessons': total_lessons,
         'total_quizzes': total_quizzes,
-        'is_home_page': True
     })
-
-def _lessons_word(n):
-    if n == 1:
-        return 'lekcja'
-    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
-        return 'lekcje'
-    return 'lekcji'
 
 
 def courses(request):
-    active_courses = Course.objects.filter(is_active=True).annotate(
-        lesson_count=Count('lessons')
-    ).prefetch_related('tags')
-    active_courses = list(active_courses)
-    for course in active_courses:
-        course.lesson_word = _lessons_word(course.lesson_count)
+    active_courses = _active_courses()
     # tylko tagi używane przez aktywne kursy (bez pozostałości po kursach testowych)
     all_tags = Tag.objects.annotate(
         active_count=Count('course', filter=Q(course__is_active=True))
@@ -81,33 +85,15 @@ def courses(request):
     return render(request, 'main_app/courses.html', {
         'courses': active_courses,
         'tags': all_tags,
-        'is_home_page': False
+        'page_title': seo.page_title('Kursy programowania i IT online za darmo'),
+        'page_description': 'Lista darmowych kursów: Python, C++, C#, HTML, CSS, JavaScript, PHP, SQL, Git, Docker, Linux oraz przygotowanie do INF.03 i matury z informatyki.',
+        'json_ld': seo.catalog_ld([c for c in active_courses if c.lesson_count],
+                                  crumbs(('Kursy', reverse('courses')))),
     })
 
 def course_detail(request, slug):
-    # Optimize with prefetch_related for tags and lessons
-    course = get_object_or_404(
-        Course.objects.prefetch_related('tags', 'lessons'),
-        slug=slug,
-        is_active=True
-    )
-
-    # Optimize suggested courses query
-    suggested_courses = Course.objects.filter(
-        tags__in=course.tags.all(),
-        is_active=True
-    ).exclude(
-        id=course.id
-    ).prefetch_related('tags').distinct()[:3]
-
-    return render(request, 'main_app/course_detail.html', {
-        'course': course,
-        'suggested_courses': suggested_courses,
-        'is_home_page': False
-    })
-
-def course_lessons(request, course_slug):
-    course = get_object_or_404(Course, slug=course_slug, is_active=True)
+    """Strona kursu: opis, spis lekcji i podobne kursy."""
+    course = get_object_or_404(Course.objects.prefetch_related('tags'), slug=slug, is_active=True)
     lessons = list(
         course.lessons.select_related('quiz', 'practicaltask').defer('content_markdown').order_by('order')
     )
@@ -122,13 +108,34 @@ def course_lessons(request, course_slug):
     ]
     if sections[0]['name']:
         stats.append((len(sections), plural_pl(len(sections), 'dział', 'działy', 'działów'), 'fa-layer-group'))
-    return render(request, 'main_app/course_lessons.html', {
+
+    tag_ids = [t.id for t in course.tags.all()]
+    suggested_courses = Course.objects.filter(is_active=True, tags__in=tag_ids).exclude(id=course.id).annotate(
+        shared=Count('tags', distinct=True), lesson_count=Count('lessons', distinct=True)
+    ).filter(lesson_count__gt=0).order_by('-shared', 'id')[:3]
+    suggested_courses = list(suggested_courses)
+    for c in suggested_courses:
+        c.lesson_word = plural_pl(c.lesson_count, 'lekcja', 'lekcje', 'lekcji')
+
+    trail = course_crumbs(course)
+    return render(request, 'main_app/course_detail.html', {
         'course': course,
         'lessons': lessons,
         'sections': sections,
         'stats': [s for s in stats if s[0]],
-        'is_home_page': False
+        'suggested_courses': suggested_courses,
+        'crumbs': trail,
+        'page_title': seo.course_title(course),
+        'page_description': seo.shorten(course.short_description),
+        'json_ld': seo.course_ld(course, sections, trail),
+        'noindex': not lessons,
     })
+
+
+def course_lessons(request, course_slug):
+    """Dawny osobny spis lekcji, dziś część strony kursu."""
+    course = get_object_or_404(Course, slug=course_slug, is_active=True)
+    return redirect(course, permanent=True)
 
 
 def plural_pl(n, one, few, many):
@@ -153,15 +160,28 @@ def lesson_detail(request, course_slug, lesson_slug):
     prev_lesson = siblings[index - 1] if index > 0 else None
     next_lesson = siblings[index + 1] if index + 1 < len(siblings) else None
 
+    # Markdown + kolorowanie kodu liczymy raz na wersję lekcji
+    key = f'lesson:{lesson.pk}:{lesson.updated_at.timestamp()}'
+    content = cache.get(key)
+    if content is None:
+        content = render_code_blocks(lesson.content_html)
+        cache.set(key, content, 24 * 3600)
+    description = seo.description_from_html(content, lesson.course.short_description)
+    trail = course_crumbs(lesson.course, (lesson.title, lesson.get_absolute_url()))
+
     return render(request, 'main_app/lesson_detail.html', {
         'course': lesson.course,
+        'content': content,
+        'page_title': seo.lesson_title(lesson),
+        'page_description': description,
+        'json_ld': seo.lesson_ld(lesson, description, trail),
+        'crumbs': trail,
         'lesson': lesson,
         'tool_links': links_for(lesson.course.slug, lesson.slug),
         'lesson_number': index + 1,
         'lessons_total': len(siblings),
         'prev_lesson': prev_lesson,
         'next_lesson': next_lesson,
-        'is_home_page': False
     })
 
 def quiz_detail(request, course_slug, lesson_slug):
@@ -169,23 +189,34 @@ def quiz_detail(request, course_slug, lesson_slug):
     lesson = get_object_or_404(
         Lesson.objects.select_related('course'),
         course__slug=course_slug,
-        slug=lesson_slug
+        slug=lesson_slug,
+        course__is_active=True
     )
 
     # Check if quiz exists
     if not hasattr(lesson, 'quiz'):
-        from django.http import Http404
         raise Http404("Quiz does not exist for this lesson")
 
     quiz = lesson.quiz
     questions = quiz.questions.prefetch_related('answers').order_by('order')
 
+    url = reverse('quiz_detail', args=[course_slug, lesson_slug])
+    trail = course_crumbs(lesson.course, (lesson.title, lesson.get_absolute_url()), ('Quiz', url))
+    count = len(questions)
+    description = seo.shorten(
+        f'Quiz „{quiz.title}” ({count} {plural_pl(count, "pytanie", "pytania", "pytań")}) do kursu '
+        f'{lesson.course.title}. {quiz.description or "Sprawdź, ile pamiętasz z lekcji."} Od razu widzisz wynik i wyjaśnienia.')
+
     return render(request, 'main_app/quiz_detail.html', {
         'course': lesson.course,
+        'crumbs': trail,
+        'question_word': plural_pl(count, 'pytanie', 'pytania', 'pytań'),
+        'page_title': seo.lesson_title(lesson, 'Quiz: '),
+        'page_description': description,
+        'json_ld': seo.lesson_ld(lesson, description, trail, 'Quiz', url, f'Quiz: {quiz.title}'),
         'lesson': lesson,
         'quiz': quiz,
         'questions': questions,
-        'is_home_page': False
     })
 
 def quiz_submit(request, course_slug, lesson_slug):
@@ -196,12 +227,12 @@ def quiz_submit(request, course_slug, lesson_slug):
     lesson = get_object_or_404(
         Lesson.objects.select_related('course'),
         course__slug=course_slug,
-        slug=lesson_slug
+        slug=lesson_slug,
+        course__is_active=True
     )
 
     # Check if quiz exists
     if not hasattr(lesson, 'quiz'):
-        from django.http import Http404
         raise Http404("Quiz does not exist for this lesson")
 
     quiz = lesson.quiz
@@ -251,7 +282,9 @@ def quiz_submit(request, course_slug, lesson_slug):
         'correct_answers': correct_answers,
         'incorrect_answers': incorrect_answers,
         'score': score,
-        'is_home_page': False
+        'crumbs': course_crumbs(lesson.course, (lesson.title, lesson.get_absolute_url()),
+                                ('Quiz', reverse('quiz_detail', args=[course_slug, lesson_slug]))),
+        'noindex': True,
     })
 
 def practical_task_detail(request, course_slug, lesson_slug):
@@ -265,19 +298,24 @@ def practical_task_detail(request, course_slug, lesson_slug):
 
     # Check if practical task exists
     if not hasattr(lesson, 'practicaltask'):
-        from django.http import Http404
         raise Http404("Practical task does not exist for this lesson")
 
     task = lesson.practicaltask
 
-    pygments_css = "monokai"
+    url = reverse('practical_task_detail', args=[course_slug, lesson_slug])
+    trail = course_crumbs(lesson.course, (lesson.title, lesson.get_absolute_url()), ('Zadanie', url))
+    description = seo.description_from_html(
+        task.content_html, f'Zadanie praktyczne do lekcji „{lesson.title}” ({lesson.course.title}).')
+    name = seo.course_name(lesson.course)
 
     return render(request, 'main_app/practical_task_detail.html', {
         'course': lesson.course,
         'lesson': lesson,
         'task': task,
-        'pygments_style': pygments_css,
-        'is_home_page': False
+        'crumbs': trail,
+        'page_title': seo.page_title(f'{task.title} – zadanie, {name}'),
+        'page_description': description,
+        'json_ld': seo.lesson_ld(lesson, description, trail, 'Zadanie praktyczne', url, task.title),
     })
 
 def blog_list(request):
@@ -286,21 +324,31 @@ def blog_list(request):
     ).only('id', 'title', 'slug', 'short_description', 'author_name', 'published_date').order_by('-published_date')
     return render(request, 'main_app/blog_list.html', {
         'posts': posts,
-        'is_home_page': False
+        'page_title': seo.page_title('Blog o programowaniu i IT'),
+        'page_description': 'Artykuły o programowaniu, bezpieczeństwie, sztucznej inteligencji i pracy w IT, pisane prostym językiem dla uczniów i początkujących.',
     })
 
 
 def blog_post_detail(request, slug):
     blog_post = get_object_or_404(BlogPost, slug=slug, is_published=True)
+    trail = crumbs(('Blog', reverse('blog_list')), (blog_post.title, blog_post.get_absolute_url()))
     return render(request, 'main_app/blog_post_detail.html', {
+        'crumbs': trail,
+        'page_title': seo.page_title(blog_post.title),
+        'page_description': seo.shorten(blog_post.short_description),
+        'json_ld': seo.post_ld(blog_post, trail),
         'blog_post': blog_post,
-        'is_home_page': False
     })
+
+
+def page_not_found(request, exception):
+    return render(request, '404.html', {'page_title': seo.page_title('Nie ma takiej strony'), 'noindex': True}, status=404)
 
 
 def privacy_policy(request):
     return render(request, 'main_app/privacy_policy.html', {
-        'is_home_page': False
+        'page_title': seo.page_title('Polityka prywatności'),
+        'page_description': 'Jakie dane przetwarza serwis szybkie-kursiki.pl, w jakim celu i jakie masz prawa.',
     })
 
 

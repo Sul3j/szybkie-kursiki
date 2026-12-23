@@ -601,7 +601,7 @@ class ViewsTest(TestCase):
         response = self.client.get(reverse('home'))
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, 'main_app/index.html')
-        self.assertIn('featured_courses', response.context)
+        self.assertIn('course_groups', response.context)
         self.assertIn('video_playlists', response.context)
         # sekcja postów została usunięta ze strony głównej, blog ma osobną stronę
         self.assertNotIn('recent_posts', response.context)
@@ -617,12 +617,12 @@ class ViewsTest(TestCase):
         self.assertEqual(len(response.context['courses']), 1)
 
     def test_course_lessons_view(self):
-        """Test course lessons view"""
-        response = self.client.get(
-            reverse('course_lessons', args=[self.course.slug])
-        )
+        """Spis lekcji jest na stronie kursu, stary adres przekierowuje na stałe"""
+        old = self.client.get(reverse('course_lessons', args=[self.course.slug]))
+        self.assertRedirects(old, self.course.get_absolute_url(), status_code=301)
+        response = self.client.get(self.course.get_absolute_url())
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'main_app/course_lessons.html')
+        self.assertTemplateUsed(response, 'main_app/course_detail.html')
         self.assertEqual(response.context['course'], self.course)
         self.assertIn(self.lesson, response.context['lessons'])
 
@@ -834,7 +834,7 @@ class IntegrationTest(TestCase):
 
         # 3. View course lessons
         response = self.client.get(
-            reverse('course_lessons', args=[self.course.slug])
+            reverse('course_detail', args=[self.course.slug])
         )
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Introduction")
@@ -889,7 +889,7 @@ class IntegrationTest(TestCase):
         # View course detail (this view has suggested_courses in the original views.py)
         # Note: course_detail view in urls.py has two patterns, need to check which one
         response = self.client.get(
-            reverse('course_lessons', args=[self.course.slug])
+            reverse('course_detail', args=[self.course.slug])
         )
         self.assertEqual(response.status_code, 200)
 
@@ -1010,6 +1010,7 @@ class CourseDetailViewTest(TestCase):
         )
         course3.tags.add(self.tag2)
 
+        Lesson.objects.create(course=course2, title="L", slug="l", order=1, content_markdown="x")
         response = self.client.get(reverse('course_detail', args=[self.course.slug]))
         suggested = response.context['suggested_courses']
 
@@ -1757,3 +1758,54 @@ def tearDownModule():
             shutil.rmtree(TEMP_MEDIA_ROOT)
     except Exception as e:
         print(f"Warning: Could not remove temporary media directory: {e}")
+
+
+class SeoTest(TestCase):
+    """Adresy kanoniczne, opisy, dane strukturalne i mapa strony"""
+
+    def setUp(self):
+        self.course = Course.objects.create(
+            title="Kurs PHP", slug="kurs-php", short_description="PHP od podstaw.", description="Opis", is_active=True)
+        self.lesson = Lesson.objects.create(
+            course=self.course, title="Tablice", slug="tablice", order=1,
+            content_markdown='# Tablice\n\nLista zakupów to wiele wartości naraz, więc przyda się tablica.\n\n```php\n<?php\necho "<b>";  // komentarz\n```\n')
+        self.hidden = Course.objects.create(
+            title="Ukryty", slug="ukryty", short_description="x", description="x", is_active=False)
+        Lesson.objects.create(course=self.hidden, title="L", slug="l", order=1, content_markdown="x")
+
+    def test_sitemap_has_only_active_courses(self):
+        response = self.client.get('/sitemap.xml')
+        self.assertContains(response, '/course/kurs-php/tablice/')
+        self.assertNotContains(response, 'ukryty')
+        self.assertNotContains(response, '/lessons/')
+
+    def test_www_redirects_to_canonical_host(self):
+        response = self.client.get('/courses/?q=php', headers={'host': 'www.szybkie-kursiki.pl'})
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response['Location'], 'https://szybkie-kursiki.pl/courses/?q=php')
+
+    def test_lesson_head(self):
+        response = self.client.get(self.lesson.get_absolute_url())
+        self.assertContains(response, '<link rel="canonical" href="https://szybkie-kursiki.pl/course/kurs-php/tablice/">', html=True)
+        self.assertIn('Lista zakupów', response.context['page_description'])
+        self.assertContains(response, 'application/ld+json')
+        self.assertContains(response, '<h1', count=1)
+
+    def test_code_is_rendered_on_server(self):
+        response = self.client.get(self.lesson.get_absolute_url())
+        self.assertContains(response, 'class="code-block"')
+        self.assertContains(response, '<span class="c1">// komentarz</span>')
+        self.assertContains(response, '&lt;b&gt;')
+        self.assertNotContains(response, 'monaco-code-block')
+
+    def test_every_page_has_one_h1_and_description(self):
+        for url in ('/', '/courses/', self.course.get_absolute_url(), '/blog/', '/polityka-prywatnosci/', '/sprawdziany/'):
+            with self.subTest(url=url):
+                response = self.client.get(url)
+                self.assertContains(response, '<h1', count=1)
+                self.assertContains(response, '<meta name="description" content="', count=1)
+
+    def test_404_page_is_polish_and_noindex(self):
+        response = self.client.get('/nie-ma-takiej/')
+        self.assertContains(response, 'Nie ma takiej strony', status_code=404)
+        self.assertContains(response, 'content="noindex', status_code=404)

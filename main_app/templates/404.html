@@ -1,0 +1,15 @@
+{% extends 'main_app/base.html' %}
+
+{% block content %}
+<section class="error-page">
+    <div class="container">
+        <p class="error-code">404</p>
+        <h1 class="page-title">Nie ma takiej strony</h1>
+        <p class="page-lead">Adres mógł się zmienić albo jest w nim literówka. Poszukaj lekcji w katalogu kursów.</p>
+        <div class="error-actions">
+            <a href="/courses/" class="btn btn-primary">Przejdź do kursów</a>
+            <a href="/" class="btn btn-outline">Strona główna</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

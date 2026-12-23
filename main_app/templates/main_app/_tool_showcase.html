@@ -1,5 +1,5 @@
 {% load static %}
-<article class="tshow tslider-slide{% if tool.slug == 'bytewar' %} tshow--wide{% endif %}{% if first %} is-current{% endif %}" id="tool-{{ tool.slug }}"
+<article class="tshow tslider-slide{% if first %} is-current{% endif %}" id="tool-{{ tool.slug }}"
          role="tabpanel" aria-labelledby="tool-tab-{{ tool.slug }}" aria-roledescription="slajd"{% if not first %} aria-hidden="true" inert{% endif %}
          style="--tc1: {{ tool.colors.0 }}; --tc2: {{ tool.colors.1 }};" data-tool-demo>
     <div class="tshow-media">
@@ -39,9 +39,7 @@
             <span class="tshow-icon"><i class="{{ tool.icon }}" aria-hidden="true"></i></span>
             <div>
                 <h3 class="tshow-name">{{ tool.name }}</h3>
-                <div class="tshow-meta">
-                    <span class="tshow-cat">{{ tool.category }}</span>
-                </div>
+                <span class="tshow-cat">{{ tool.category }}</span>
             </div>
         </div>
         <p class="tshow-headline">{{ tool.headline }}</p>
@@ -52,10 +50,9 @@
             {% endfor %}
         </ul>
         <div class="tshow-footer">
-            <a class="tshow-cta" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="{{ tool.url }}" target="_blank" rel="noopener noreferrer">
                 <span>{{ tool.cta }}</span><i class="fas fa-arrow-right" aria-hidden="true"></i>
             </a>
-            <span class="tshow-note"><i class="fas fa-bolt" aria-hidden="true"></i>Za darmo, bez logowania</span>
         </div>
     </div>
 </article>

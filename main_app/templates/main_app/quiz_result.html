@@ -1,11 +1,10 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}Wynik quizu: {{ quiz.title }} – Szybkie Kursiki{% endblock %}
-{% block og_title %}Wynik quizu: {{ quiz.title }} – Szybkie Kursiki{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/quiz.css' %}">
+<link rel="stylesheet" href="{% static 'main_app/css/code.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -13,13 +12,8 @@
     <div class="quiz-container">
 
         <header class="quiz-head">
-            <a class="quiz-back" href="{% url 'lesson_detail' course.slug lesson.slug %}">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji: {{ lesson.title }}
-            </a>
-            <p class="quiz-kicker">
-                <i class="{{ course.icon }}" aria-hidden="true"></i> {{ course.title }} · Wynik quizu
-            </p>
-            <h1 class="quiz-title">{{ quiz.title }}</h1>
+            {% include 'main_app/_crumbs.html' %}
+            <h1 class="quiz-title">Wynik quizu: {{ quiz.title }}</h1>
         </header>
 
         <div class="score {% if score >= 90 %}score--great{% elif score >= 70 %}score--good{% elif score >= 50 %}score--ok{% else %}score--low{% endif %}">
@@ -69,7 +63,7 @@
                     <span class="r-badge r-badge--empty"><i class="fas fa-minus" aria-hidden="true"></i> Brak odpowiedzi</span>
                     {% endif %}
                 </div>
-                <div class="q-text">{{ result.question.text_html|safe }}</div>
+                <div class="q-text">{{ result.question.text_html|code_blocks }}</div>
 
                 <ul class="q-answers r-answers">
                     {% for answer in result.question.answers.all %}
@@ -116,6 +110,3 @@
 </section>
 {% endblock %}
 
-{% block extra_js %}
-<script src="{% static 'main_app/js/quiz-result.js' %}"></script>
-{% endblock %}

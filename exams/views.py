@@ -41,7 +41,9 @@ def get_visible_exam(slug):
 @never_cache
 def exam_list(request):
     exams = Exam.objects.filter(is_active=True).only("title", "slug", "created_at", "submissions_open")
-    return render(request, "exams/exam_list.html", {"exams": exams})
+    return render(request, "exams/exam_list.html", {
+        "exams": exams, "noindex": True, "page_title": "Sprawdziany | Szybkie Kursiki",
+    })
 
 
 @never_cache
@@ -63,7 +65,9 @@ def exam_detail(request, slug):
         return redirect(exam.get_absolute_url())
 
     if not has_access(request, exam):
-        return render(request, "exams/exam_password.html", {"exam": exam})
+        return render(request, "exams/exam_password.html", {
+            "exam": exam, "noindex": True, "page_title": f"{exam.title} | Sprawdziany",
+        })
 
     taken = dict(exam.submissions.values_list("slot", "uploaded_at"))
     mine = {int(s) for s in request.session.get(mine_key(exam), {})}
@@ -73,6 +77,8 @@ def exam_detail(request, slug):
     ]
     return render(request, "exams/exam_detail.html", {
         "exam": exam,
+        "noindex": True,
+        "page_title": f"{exam.title} | Sprawdziany",
         "slots": slots,
         "taken_count": len(taken),
         "max_pdf_mb": settings.EXAM_PDF_MAX_SIZE // (1024 * 1024),

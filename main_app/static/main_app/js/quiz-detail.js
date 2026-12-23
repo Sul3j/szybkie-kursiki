@@ -2,21 +2,6 @@
 (function () {
     'use strict';
 
-    // Bloki kodu w pytaniach (Markdown → kontener Monaco) pokazujemy jako zwykłe <pre><code>,
-    // żeby nie ładować całego edytora na stronie quizu.
-    window.renderQuizCodeBlocks = function () {
-        document.querySelectorAll('.quiz-page .monaco-code-block').forEach(function (block) {
-            if (block.dataset.rendered) return;
-            var pre = document.createElement('pre');
-            var code = document.createElement('code');
-            code.textContent = block.dataset.code || '';
-            pre.appendChild(code);
-            block.appendChild(pre);
-            block.dataset.rendered = '1';
-        });
-    };
-    window.renderQuizCodeBlocks();
-
     var form = document.getElementById('quizForm');
     if (!form) return;
 

@@ -1,114 +1,77 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}{{ task.title }} – zadanie – Szybkie Kursiki{% endblock %}
-{% block og_title %}{{ task.title }} – zadanie – Szybkie Kursiki{% endblock %}
-
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
 <link rel="stylesheet" href="{% static 'main_app/css/practical_task.css' %}">
-<!-- Monaco Editor CSS -->
-<link rel="stylesheet" data-name="vs/editor/editor.main" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.main.css">
+<link rel="stylesheet" href="{% static 'main_app/css/code.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="practical-task">
-    <div class="task-header">
-        <div class="container">
-            <div class="header-content scroll-reveal">
-                <div class="task-header-icon">
-                    <i class="{{ course.icon }}"></i>
-                </div>
-                <h1>{{ task.title }}</h1>
-                <p class="task-description">Praktyczne ćwiczenie do wykonania</p>
-                <div class="task-meta">
-                    <span class="badge"><i class="fas fa-book"></i> {{ course.title }}</span>
-                    <span class="badge"><i class="fas fa-graduation-cap"></i> {{ lesson.title }}</span>
-                </div>
+<div class="page">
+    <div class="container container--narrow">
+        {% include 'main_app/_crumbs.html' %}
+        <header class="page-head page-head--icon">
+            <span class="page-icon"><i class="fas fa-code" aria-hidden="true"></i></span>
+            <div>
+                <h1 class="page-title">{{ task.title }}</h1>
+                <p class="page-lead">Zadanie praktyczne do lekcji „{{ lesson.title }}”</p>
             </div>
-        </div>
-    </div>
+        </header>
 
-    <div class="container task-body">
-        <div class="task-card">
+        <article class="task-card card">
             <div class="task-content">
-                {% if task.content_html %}
-                    <div class="markdown-content">
-                        {{ task.content_html|safe }}
-                    </div>
-                {% else %}
-                    <p>Treść zadania w przygotowaniu.</p>
-                {% endif %}
-                
+                <div class="markdown-content">
+                    {% if task.content_html %}{{ task.content_html|code_blocks }}{% else %}<p>Treść zadania w przygotowaniu.</p>{% endif %}
+                </div>
+
                 {% if task.instructions_html %}
-                    <div class="task-instructions">
-                        {{ task.instructions_html|safe }}
-                    </div>
+                <section class="task-part">
+                    <h2><i class="fas fa-list-check" aria-hidden="true"></i>Instrukcje</h2>
+                    <div class="markdown-content">{{ task.instructions_html|code_blocks }}</div>
+                </section>
                 {% endif %}
-                
+
                 {% if task.example_html %}
-                    <div class="task-example">
-                        {{ task.example_html|safe }}
-                    </div>
+                <section class="task-part">
+                    <h2><i class="fas fa-eye" aria-hidden="true"></i>Przykład</h2>
+                    <div class="markdown-content">{{ task.example_html|code_blocks }}</div>
+                </section>
                 {% endif %}
-                
+
                 {% if task.hints_html %}
-                    <div class="task-hints">
-                        {{ task.hints_html|safe }}
-                    </div>
+                <section class="task-part">
+                    <h2><i class="fas fa-lightbulb" aria-hidden="true"></i>Wskazówki</h2>
+                    <div class="markdown-content">{{ task.hints_html|code_blocks }}</div>
+                </section>
                 {% endif %}
-                
+
                 {% if task.solution_html %}
                     {% if task.solution_visible or user.is_staff %}
-                        <details class="task-solution">
-                            <summary>Pokaż przykładowe rozwiązanie</summary>
-                            {% if not task.solution_visible %}
-                                <p class="task-solution-admin"><i class="fas fa-eye"></i> Podgląd administratora: rozwiązanie jest zablokowane i uczniowie go nie widzą. Odblokujesz je w panelu admina.</p>
-                            {% endif %}
-                            <p class="task-solution-note">Najpierw spróbuj samodzielnie. Twoje rozwiązanie może się różnić i nadal być poprawne.</p>
-                            {{ task.solution_html|safe }}
-                        </details>
+                    <details class="task-part task-solution">
+                        <summary><i class="fas fa-key" aria-hidden="true"></i>Pokaż przykładowe rozwiązanie</summary>
+                        {% if not task.solution_visible %}
+                        <p class="task-note"><i class="fas fa-eye" aria-hidden="true"></i> Podgląd administratora: rozwiązanie jest zablokowane i uczniowie go nie widzą. Odblokujesz je w panelu admina.</p>
+                        {% endif %}
+                        <p class="task-note">Najpierw spróbuj samodzielnie. Twoje rozwiązanie może się różnić i nadal być poprawne.</p>
+                        <div class="markdown-content">{{ task.solution_html|code_blocks }}</div>
+                    </details>
                     {% else %}
-                        <div class="task-solution task-solution--locked">
-                            <p><i class="fas fa-lock"></i> <strong>Rozwiązanie jest zablokowane.</strong> Prowadzący udostępni je później. Do tego czasu spróbuj rozwiązać zadanie samodzielnie, korzystając ze wskazówek.</p>
-                        </div>
+                    <section class="task-part task-solution--locked">
+                        <h2><i class="fas fa-lock" aria-hidden="true"></i>Rozwiązanie jest zablokowane</h2>
+                        <p class="task-note">Prowadzący udostępni je później. Do tego czasu spróbuj rozwiązać zadanie samodzielnie, korzystając ze wskazówek.</p>
+                    </section>
                     {% endif %}
                 {% endif %}
             </div>
-            
-            <div class="task-actions">
-                <a href="{% url 'lesson_detail' course.slug lesson.slug %}" class="btn btn-outline">
-                    <i class="fas fa-arrow-left"></i> Wróć do lekcji
-                </a>
-                {% if lesson.quiz %}
-                <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="btn btn-primary">
-                    <i class="fas fa-question-circle"></i> Rozwiąż quiz
-                </a>
-                {% endif %}
-            </div>
-        </div>
-    </div>
-</section>
-{% endblock %}
 
-{% block extra_js %}
-<script src="{% static 'main_app/js/lesson-detail.js' %}"></script>
-<!-- Monaco Editor -->
-<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/loader.js"></script>
-<script src="{% static 'main_app/js/monaco-init.js' %}"></script>
-<script>
-    // Edytory w zwiniętym rozwiązaniu mierzą się na nowo po jego rozwinięciu
-    document.querySelectorAll('details.task-solution').forEach(function (details) {
-        details.addEventListener('toggle', function () {
-            if (!details.open) return;
-            details.querySelectorAll('.monaco-code-block').forEach(function (block) {
-                var editor = block.monacoEditor;
-                if (!editor) return;
-                var container = editor.getContainerDomNode();
-                container.style.height = editor.getContentHeight() + 'px';
-                editor.layout();
-            });
-        });
-    });
-</script>
+            <div class="task-actions">
+                {% if lesson.quiz %}
+                <a href="{% url 'quiz_detail' course.slug lesson.slug %}" class="btn btn-primary"><i class="fas fa-circle-question" aria-hidden="true"></i> Rozwiąż quiz</a>
+                {% endif %}
+                <a href="{% url 'lesson_detail' course.slug lesson.slug %}" class="btn btn-outline"><i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji</a>
+            </div>
+        </article>
+    </div>
+</div>
 {% endblock %}

@@ -1,11 +1,10 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}Quiz: {{ quiz.title }} – Szybkie Kursiki{% endblock %}
-{% block og_title %}Quiz: {{ quiz.title }} – Szybkie Kursiki{% endblock %}
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/quiz.css' %}">
+<link rel="stylesheet" href="{% static 'main_app/css/code.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -13,18 +12,13 @@
     <div class="quiz-container">
 
         <header class="quiz-head">
-            <a class="quiz-back" href="{% url 'lesson_detail' course.slug lesson.slug %}">
-                <i class="fas fa-arrow-left" aria-hidden="true"></i> Wróć do lekcji: {{ lesson.title }}
-            </a>
-            <p class="quiz-kicker">
-                <i class="{{ course.icon }}" aria-hidden="true"></i> {{ course.title }} · Quiz
-            </p>
-            <h1 class="quiz-title">{{ quiz.title }}</h1>
+            {% include 'main_app/_crumbs.html' %}
+            <h1 class="quiz-title">Quiz: {{ quiz.title }}</h1>
             {% if quiz.description %}
             <p class="quiz-lead">{{ quiz.description }}</p>
             {% endif %}
             <ul class="quiz-facts">
-                <li><i class="fas fa-list-ol" aria-hidden="true"></i> {{ questions|length }} pytań</li>
+                <li><i class="fas fa-list-ol" aria-hidden="true"></i> {{ questions|length }} {{ question_word }}</li>
                 <li><i class="fas fa-circle-check" aria-hidden="true"></i> jedna poprawna odpowiedź w każdym</li>
             </ul>
         </header>
@@ -37,7 +31,7 @@
                     <fieldset class="q-fieldset">
                         <legend class="q-legend">
                             <span class="q-number">Pytanie {{ forloop.counter }} z {{ questions|length }}</span>
-                            <span class="q-text">{{ question.text_html|safe }}</span>
+                            <span class="q-text">{{ question.text_html|code_blocks }}</span>
                         </legend>
                         <div class="q-answers">
                             {% for answer in question.answers.all %}
@@ -69,5 +63,5 @@
 {% endblock %}
 
 {% block extra_js %}
-<script src="{% static 'main_app/js/quiz-detail.js' %}"></script>
+<script src="{% static 'main_app/js/quiz-detail.js' %}" defer></script>
 {% endblock %}

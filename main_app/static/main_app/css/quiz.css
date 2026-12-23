@@ -5,19 +5,18 @@
    ===================================================================== */
 
 .quiz-page {
-    --q-bg: #f5f7fb;
-    --q-surface: #ffffff;
+    --q-bg: var(--bg-secondary);
+    --q-surface: var(--card-bg);
     --q-surface-2: #f8fafc;
-    --q-border: #e2e8f0;
+    --q-border: var(--border-color);
     --q-border-strong: #cbd5e1;
-    --q-text: #1e293b;
-    --q-text-soft: #475569;
-    --q-text-muted: #64748b;
+    --q-text: var(--text-primary);
+    --q-text-soft: var(--text-secondary);
+    --q-text-muted: var(--text-secondary);
     --q-accent: var(--primary, #4361ee);
     --q-accent-strong: var(--secondary, #3f37c9);
-    --q-accent-soft: rgba(67, 97, 238, 0.08);
-    --q-gradient: linear-gradient(135deg, var(--gradient-start, #4361ee), var(--gradient-end, #3a0ca3));
-    --q-title-gradient: linear-gradient(135deg, var(--gradient-start, #4361ee) 0%, var(--accent, #4895ef) 50%, var(--gradient-end, #3a0ca3) 100%);
+    --q-accent-soft: var(--soft);
+    --q-gradient: var(--btn, #4361ee);
     --q-ok: #15803d;
     --q-ok-soft: #ecfdf3;
     --q-ok-border: #86efac;
@@ -32,19 +31,12 @@
     background: var(--q-bg);
     color: var(--q-text);
     min-height: 100vh;
-    padding: 110px 16px 64px;
+    padding: var(--page-top) 20px 64px;
 }
 
 .dark-mode .quiz-page {
-    --q-bg: #0d1424;
-    --q-surface: #172033;
     --q-surface-2: #1c273d;
-    --q-border: #2a3650;
     --q-border-strong: #3a4866;
-    --q-text: #e8edf5;
-    --q-text-soft: #c3cddd;
-    --q-text-muted: #94a3b8;
-    --q-accent-soft: rgba(72, 149, 239, 0.15);
     --q-ok: #4ade80;
     --q-ok-soft: #0f2a1c;
     --q-ok-border: #166534;
@@ -98,10 +90,6 @@
 .quiz-title {
     margin: 0 0 10px;
     color: var(--q-text);
-    background: var(--q-title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
     font-size: clamp(1.75rem, 1.2rem + 2vw, 2.4rem);
     line-height: 1.2;
     font-weight: 800;
@@ -380,7 +368,7 @@
     min-height: 46px;
     padding: 10px 24px;
     border: 2px solid transparent;
-    border-radius: 50px;
+    border-radius: 12px;
     font: inherit;
     font-weight: 700;
     text-decoration: none;
@@ -391,12 +379,10 @@
 .quiz-btn--primary {
     background: var(--q-gradient);
     color: #ffffff;
-    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
 }
 
 .quiz-btn--primary:hover {
     color: #ffffff;
-    box-shadow: 0 8px 25px rgba(67, 97, 238, 0.5);
 }
 
 .quiz-btn--ghost {
@@ -685,7 +671,7 @@
 /* Tryb ciemny: gradient przycisków z ciemniejszej części palety strony,
    żeby biały napis był czytelny (jasny początek #4cc9f0 dawałby słaby kontrast) */
 .dark-mode .quiz-page {
-    --q-gradient: linear-gradient(135deg, #4361ee, #3a0ca3);
+    --q-gradient: var(--btn, #4361ee);
 }
 
 .dark-mode .quiz-btn--ghost:hover {

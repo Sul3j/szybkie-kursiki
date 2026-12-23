@@ -1,14 +1,12 @@
 {% extends 'main_app/base.html' %}
 {% load static %}
 
-{% block title %}{{ exam.title }} – sprawdzian – Szybkie Kursiki{% endblock %}
 {% block extra_head %}
-<meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="{% static 'exams/css/exams.css' %}">
 {% endblock %}
 
 {% block content %}
-<section class="exams">
+<section class="exams page">
     <div class="container exams-container">
         {% include 'exams/_header.html' with heading=exam.title subheading='Pobierz aplikację, wykonaj zadania i oddaj raport w PDF do slotu ze swoim numerem z dziennika.' %}
 
