@@ -127,6 +127,46 @@ TOOLS = [
             ('Moduły z teorią i Live Studio', None),
         ]),
     },
+    {
+        'slug': 'inf03',
+        'name': 'Egzamin INF.03',
+        'url': 'https://inf03.szybkie-kursiki.pl/',
+        'host': 'inf03.szybkie-kursiki.pl',
+        'icon': 'fas fa-file-pen',
+        'category': 'Próbne egzaminy INF.03',
+        'colors': ('#059669', '#0e7490'),
+        'headline': 'Prawdziwe arkusze bez XAMPP-a',
+        'text': 'Otwierasz arkusz CKE i od razu piszesz stronę: edytor, PHP i baza danych działają w przeglądarce. '
+                'Uczysz się z podpowiedziami albo zdajesz na czas.',
+        'features': ['126 arkuszy praktycznych z lat 2019–2026', '498 zapytań SQL sprawdzanych automatycznie',
+                     '560 pytań do części pisemnej'],
+        'cta': 'Otwórz Egzamin INF.03',
+        'frames': _frames('inf03', [
+            ('Piszesz kod i odhaczasz punkty z arkusza', (67.3, 16.0)),
+            ('Podgląd strony z PHP i bazą danych', (48.6, 3.6)),
+            ('Trener SQL sprawdza zapytanie', None),
+        ]),
+    },
+    {
+        'slug': 'netlab',
+        'name': 'NetLab',
+        'url': 'https://net-lab.szybkie-kursiki.pl/',
+        'host': 'net-lab.szybkie-kursiki.pl',
+        'icon': 'fas fa-network-wired',
+        'category': 'Sieci i egzamin INF.02',
+        'colors': ('#0ea5e9', '#0f766e'),
+        'headline': 'Zbuduj sieć bez kupowania sprzętu',
+        'text': 'Łączysz komputery, przełączniki i rutery, ustawiasz adresy, VLAN-y i Wi-Fi, a potem sprawdzasz pingiem, czy działa. '
+                'Gdy coś nie działa, Inspektor wyjaśnia dlaczego.',
+        'features': ['9 lekcji krok po kroku', '18 zadań i arkuszy w stylu INF.02 oraz generator nowych',
+                     '8 modułów: Linux, Windows Server, montaż i inne'],
+        'cta': 'Otwórz NetLab',
+        'frames': _frames('netlab', [
+            ('Sieć z zadania egzaminacyjnego', (74.0, 2.9)),
+            ('Moduły do reszty egzaminu INF.02', (54.1, 8.4)),
+            ('Terminal Linux z zadaniem do sprawdzenia', None),
+        ]),
+    },
 ]
 
 BYTE_WAR = {

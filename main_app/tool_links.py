@@ -7,7 +7,8 @@ LINKS[slug kursu][slug lekcji] = lista (narzędzie, ścieżka po adresie narzęd
   web-dev-academy  #/modul/<id modułu>
   algorithm-lab    #/zadanie/<id zadania>, #/sciezka            (src/App.jsx: linkFromHash)
   sql-playground   #/zadania/<temat>, #/przyklady/<id grupy>   (src/components/CheatSheet.jsx)
-  schema-lab, byte-war – bez adresów tematów (link do strony głównej).
+  inf03            #/arkusze, #/sql, #/pisemny, #/analiza, #/arkusz/<id arkusza>   (js/app.js: TRASY)
+  schema-lab, byte-war, net-lab – bez adresów tematów (link do strony głównej).
 Po zmianie id tematu w narzędziu popraw ten plik. Kolejność tematów w narzędziach jest dopasowana do kolejności lekcji.
 """
 
@@ -26,6 +27,10 @@ TOOLS = {
                    'desc': 'rysowanie tabel i relacji, skrypt CREATE TABLE generuje się sam'},
     'byte-war': {'name': 'Byte War', 'url': 'https://byte-war.szybkie-kursiki.pl/', 'icon': 'fa-gamepad', 'color': 'slate',
                  'desc': 'gra z informatyki – misje do rozegrania na kampanii'},
+    'inf03': {'name': 'Egzamin INF.03', 'url': 'https://inf03.szybkie-kursiki.pl/', 'icon': 'fa-file-pen', 'color': 'violet',
+              'desc': 'arkusze CKE z edytorem PHP i bazą w przeglądarce, trener SQL i testy pisemne'},
+    'net-lab': {'name': 'NetLab', 'url': 'https://net-lab.szybkie-kursiki.pl/', 'icon': 'fa-network-wired', 'color': 'blue',
+                'desc': 'symulator sieci i ćwiczenia do egzaminu INF.02, sprawdzane automatycznie'},
 }
 
 # --- tytuły tematów w narzędziach (jak w narzędziach) ---
@@ -138,6 +143,13 @@ def schema(label='Zaprojektuj tabele i relacje'):
 def game(mission):
     return [('byte-war', '', f'Misja „{mission}”')]
 
+
+def net(label):
+    return [('net-lab', '', label)]
+
+
+EX_SHEETS = [('inf03', '#/arkusze', 'Arkusze praktyczne INF.03')]
+EX_SQL = [('inf03', '#/sql', 'Trener SQL: zapytania z arkuszy')]
 
 ALG_PATH = [('algorithm-lab', '#/sciezka', 'Ścieżka nauki: algorytmy liniowe, warunkowe i pętle')]
 
@@ -340,25 +352,37 @@ LINKS = {
     },
     'inf-03': {
         'inkscape-obrobka-o-tworzenie-grafiki-wektorowej': game('Piksel czy Wektor?'),
-        'mysql-tworzenie-struktury-bazy-danych': schema() + sqlp('ddl') + sqlz('ddl'),
-        'mysql-proste-wyszukiwanie-select': sqlp('select') + sqlz('select'),
-        'mysql-wyszukiwanie-z-warunkami-where': sqlp('where') + sqlz('select'),
-        'mysql-sortowanie-order-by': sqlp('order-by') + sqlz('select'),
-        'grupowanie-group-by-i-having': sqlp('grupowanie') + sqlz('group'),
-        'zlaczenia-w-zapytaniach-join': sqlp('join') + sqlz('join'),
-        'mysql-funkcje-wbudowane': sqlp('tekst', 'daty') + sqlz('functions'),
+        'mysql-tworzenie-struktury-bazy-danych': schema() + sqlp('ddl') + sqlz('ddl') + EX_SQL,
+        'mysql-proste-wyszukiwanie-select': sqlp('select') + sqlz('select') + EX_SQL,
+        'mysql-wyszukiwanie-z-warunkami-where': sqlp('where') + sqlz('select') + EX_SQL,
+        'mysql-sortowanie-order-by': sqlp('order-by') + sqlz('select') + EX_SQL,
+        'grupowanie-group-by-i-having': sqlp('grupowanie') + sqlz('group') + EX_SQL,
+        'zlaczenia-w-zapytaniach-join': sqlp('join') + sqlz('join') + EX_SQL,
+        'mysql-funkcje-wbudowane': sqlp('tekst', 'daty') + sqlz('functions') + EX_SQL,
         'mysql-zarzadzanie-uzytkownikami-i-uprawnienia': sqlp('uzytkownicy') + sqlz('users'),
         'html-szkielet-strony-i-semantyka-html': wd('h-szkielet', 'h-body'),
-        'html-formularze': wd('h-formularze'),
+        'html-formularze': wd('h-formularze') + EX_SHEETS,
         'css-box-model-tekst-tlo-i-kolory': wd('c-pudelkowy', 'c-typografia', 'c-tla'),
-        'css-uklad-strony-layout': wd('c-flexbox', 'c-grid'),
+        'css-uklad-strony-layout': wd('c-flexbox', 'c-grid') + EX_SHEETS,
         'javascript-dom-pobieranie-i-zmiana-elementow': js('js-dom'),
-        'javascript-zdarzenia-i-walidacja-formularza': js('js-zdarzenia', 'js-formularze'),
+        'javascript-zdarzenia-i-walidacja-formularza': js('js-zdarzenia', 'js-formularze') + EX_SHEETS,
         'javascript-obliczenia-string-i-math': js('js-stringi', 'js-math'),
-        'php-polaczenie-z-baza-i-select': php('php-bazy'),
-        'php-dodawanie-danych-do-bazy': php('php-formularze', 'php-bazy'),
-        'php-pelna-strona-z-logika': php('php-szablony', 'php-include'),
-        'mysql-najtrudniejsze-zadania-egzaminacyjne': sqlz('subquery', 'join'),
+        'php-polaczenie-z-baza-i-select': php('php-bazy') + EX_SHEETS,
+        'php-dodawanie-danych-do-bazy': php('php-formularze', 'php-bazy') + EX_SHEETS,
+        'php-pelna-strona-z-logika': php('php-szablony', 'php-include') + EX_SHEETS,
+        'mysql-najtrudniejsze-zadania-egzaminacyjne': sqlz('subquery', 'join') + EX_SQL,
+        'javascript-najtrudniejsze-zadania-egzaminacyjne': EX_SHEETS,
+        'php-najtrudniejsze-zadania-egzaminacyjne': EX_SHEETS,
+    },
+    'linux': {
+        'terminal-twoje-glowne-narzedzie': net('Moduł „Terminal Linux”'),
+        'architektura-i-uprawnienia': net('Moduł „Terminal Linux”: użytkownicy i uprawnienia'),
+        'sieci-i-praca-zdalna': net('Moduł „Terminal Linux”: konfiguracja sieci') + net('Symulator sieci'),
+        'automatyzacja-bash-scripting': net('Moduł „Skrypty bash i .cmd”'),
+    },
+    'podstawy-informatyki': {
+        'elementy-i-funkcje-systemu-komputerowego': net('Moduł „Montaż komputera”'),
+        'parametry-urzadzen-techniki-komputerowej': net('Moduł „Identyfikacja podzespołów”'),
     },
 }
 
