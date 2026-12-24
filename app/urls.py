@@ -28,6 +28,7 @@ urlpatterns = [
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="django.contrib.sitemaps.views.sitemap"),
     path("favicon.ico", lambda r: redirect(static_url("main_app/images/favicon.ico"))),
     path("sprawdziany/", include("exams.urls")),
+    path("kontakt/", include("contact.urls")),
     path("", include("main_app.urls")),
 ]
 

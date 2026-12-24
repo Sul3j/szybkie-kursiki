@@ -17,8 +17,9 @@ SITE_URL = os.getenv("SITE_URL", "https://szybkie-kursiki.pl").rstrip("/")
 ALLOWED_HOSTS = [h.strip() for h in allowed_hosts_raw.split(",") if h.strip()] or ["*"]
 
 INSTALLED_APPS = [
+    'contact',  # przed jazzmin: rozszerza jego stronę główną panelu i logowanie
     'jazzmin',
-    'django.contrib.admin',
+    'app.admin_config.KursikiAdminConfig',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -28,6 +29,9 @@ INSTALLED_APPS = [
     'main_app',
     'exams',
     'ckeditor',
+    'django_otp',
+    'django_otp.plugins.otp_totp',
+    'django_otp.plugins.otp_static',
 ]
 
 MIDDLEWARE = [
@@ -40,6 +44,7 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django_otp.middleware.OTPMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -145,6 +150,32 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
 EXAM_PDF_MAX_SIZE = 25 * 1024 * 1024  # maks. rozmiar raportu PDF ucznia
 
+# --- Formularz kontaktowy ---
+CONTACT_NOTIFY_EMAIL = os.getenv("CONTACT_NOTIFY_EMAIL", "kontakt@szybkie-kursiki.pl")
+CONTACT_RETENTION_MONTHS = 6  # od zamknięcia sprawy; liczba jest też w polityce prywatności i regulaminie
+CONTACT_RATE_LIMIT = 10  # wiadomości na godzinę z jednego IP (cała klasa ma zwykle jeden adres)
+# Adres usługodawcy w regulaminie (art. 5 ust. 2 ustawy o świadczeniu usług drogą elektroniczną); repo jest publiczne
+CONTACT_PROVIDER_ADDRESS = os.getenv("CONTACT_PROVIDER_ADDRESS", "")
+# Gunicorn przyjmuje połączenia tylko z hosta (127.0.0.1:8000) i sieci Dockera; tylko tym adresom wierzymy w X-Real-IP
+CONTACT_TRUSTED_PROXIES = ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"]
+
+# --- Poczta (powiadomienia). Bez EMAIL_HOST wiadomości zapisują się w panelu, a powiadomienia czekają ---
+EMAIL_HOST = os.getenv("EMAIL_HOST", "")
+EMAIL_PORT = int(os.getenv("EMAIL_PORT") or 587)
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")
+EMAIL_USE_SSL = EMAIL_PORT == 465
+EMAIL_USE_TLS = not EMAIL_USE_SSL
+EMAIL_TIMEOUT = 5
+DEFAULT_FROM_EMAIL = os.getenv("DEFAULT_FROM_EMAIL") or "kontakt@szybkie-kursiki.pl"
+
+# --- Panel: drugi składnik (TOTP) ---
+# Włącz dopiero po `manage.py admin_2fa <login>`. Konto z włączonym 2FA zawsze musi podać kod.
+ADMIN_2FA_REQUIRED = os.getenv("ADMIN_2FA_REQUIRED", "0") in ("1", "true", "True")
+ADMIN_SESSION_AGE = 12 * 3600
+OTP_TOTP_ISSUER = "Szybkie Kursiki"
+OTP_ADMIN_HIDE_SENSITIVE_DATA = True
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MARKDOWN_EXTENSIONS = [
@@ -193,6 +224,7 @@ JAZZMIN_SETTINGS = {
         "main_app.VideoPlaylist": "fas fa-video",
         "exams.Exam": "fas fa-file-signature",
         "exams.Submission": "fas fa-file-pdf",
+        "contact.ContactMessage": "fas fa-envelope",
     },
 
     "default_icon_parents": "fas fa-chevron-circle-right",

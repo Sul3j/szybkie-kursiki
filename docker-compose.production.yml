@@ -38,6 +38,14 @@ services:
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
       COURSE_IMPORT_TOKEN: ${COURSE_IMPORT_TOKEN}
+      EMAIL_HOST: ${EMAIL_HOST:-}
+      EMAIL_PORT: ${EMAIL_PORT:-587}
+      EMAIL_HOST_USER: ${EMAIL_HOST_USER:-}
+      EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD:-}
+      DEFAULT_FROM_EMAIL: ${DEFAULT_FROM_EMAIL:-}
+      CONTACT_NOTIFY_EMAIL: ${CONTACT_NOTIFY_EMAIL:-kontakt@szybkie-kursiki.pl}
+      CONTACT_PROVIDER_ADDRESS: ${CONTACT_PROVIDER_ADDRESS:-}
+      ADMIN_2FA_REQUIRED: ${ADMIN_2FA_REQUIRED:-0}
     volumes:
       - kursiki_static_volume:/app/staticfiles
       - kursiki_media_volume:/app/media

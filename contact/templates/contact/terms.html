@@ -1,0 +1,77 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'main_app/css/lesson_content.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="container">
+        <article class="lesson-content">
+            {% include 'main_app/_crumbs.html' %}
+            <header class="post-head">
+                <h1 class="page-title">Regulamin formularza kontaktowego</h1>
+                <p class="post-meta">Obowiązuje od 24 grudnia 2026</p>
+            </header>
+            <div class="markdown-content">
+            <h2>1. Kto prowadzi formularz</h2>
+            <p>
+                Usługodawcą jest Szymon Sulejczak, prowadzący serwis szybkie-kursiki.pl{% if provider_address %}, {{ provider_address }}{% endif %}.
+                E-mail: <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
+            </p>
+
+            <h2>2. Co umożliwia formularz</h2>
+            <p>
+                Formularz pozwala bezpłatnie wysłać wiadomość do usługodawcy: zgłosić błąd w lekcji, zadać pytanie
+                albo zaproponować zmianę. Nie trzeba zakładać konta. Odpowiedź możemy wysłać tylko wtedy, gdy podasz adres e-mail.
+            </p>
+
+            <h2>3. Czego potrzebujesz</h2>
+            <ul>
+                <li>urządzenia z dostępem do internetu i aktualnej przeglądarki,</li>
+                <li>włączonej obsługi plików cookies,</li>
+                <li>adresu e-mail, jeśli chcesz dostać odpowiedź.</li>
+            </ul>
+            <p>JavaScript nie jest wymagany.</p>
+
+            <h2>4. Czego nie wolno wysyłać</h2>
+            <p>
+                Nie wolno przesyłać treści bezprawnych, np. gróźb, treści naruszających cudze prawa lub szkodliwego kodu.
+                Nie podawaj haseł, danych wrażliwych ani danych innych osób.
+            </p>
+
+            <h2>5. Zawarcie i zakończenie umowy</h2>
+            <p>
+                Umowa o świadczenie tej usługi zostaje zawarta, gdy klikniesz „Wyślij”. Kończy się, gdy sprawa zostanie
+                załatwiona. Możesz zrezygnować w każdej chwili i bez podania przyczyny: przed wysłaniem po prostu zamknij stronę,
+                a po wysłaniu napisz na kontakt@szybkie-kursiki.pl. Rezygnacja nic nie kosztuje.
+            </p>
+
+            <h2>6. Zagrożenia w sieci</h2>
+            <p>
+                Połączenie z formularzem jest szyfrowane. Jak przy każdej usłudze w internecie, zagrożeniem może być
+                złośliwe oprogramowanie na Twoim urządzeniu albo strona podszywająca się pod serwis. Sprawdź, czy adres
+                w przeglądarce to szybkie-kursiki.pl. Nigdy nie prosimy o hasła.
+            </p>
+
+            <h2>7. Reklamacje</h2>
+            <p>
+                Jeśli formularz nie działa prawidłowo, napisz na
+                <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>. Opisz problem i podaj adres
+                do odpowiedzi. Odpowiemy w ciągu 14 dni.
+            </p>
+
+            <h2>8. Dane osobowe</h2>
+            <p>
+                Wiadomość usuwamy {{ retention_months }} miesięcy po zamknięciu sprawy. Szczegóły opisuje
+                <a href="{% url 'privacy_policy' %}">polityka prywatności</a>.
+            </p>
+
+            <h2>9. Zapisanie regulaminu</h2>
+            <p>Regulamin możesz zapisać lub wydrukować w swojej przeglądarce (Ctrl+P, na Macu Cmd+P). Na prośbę wyślemy go e-mailem.</p>
+            </div>
+        </article>
+    </div>
+</div>
+{% endblock %}

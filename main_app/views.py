@@ -2,6 +2,7 @@ import json
 import os
 import logging
 
+from django.conf import settings
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from django.core.cache import cache
@@ -347,6 +348,7 @@ def page_not_found(request, exception):
 
 def privacy_policy(request):
     return render(request, 'main_app/privacy_policy.html', {
+        'contact_retention_months': settings.CONTACT_RETENTION_MONTHS,
         'page_title': seo.page_title('Polityka prywatności'),
         'page_description': 'Jakie dane przetwarza serwis szybkie-kursiki.pl, w jakim celu i jakie masz prawa.',
     })

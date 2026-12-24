@@ -1,0 +1,9 @@
+<div class="alert alert-light border">
+    <a href="{% url 'admin:contact_contactmessage_changelist' %}?status__exact=nowa">Nowe wiadomości: <strong>{{ contact_new_count }}</strong></a>
+</div>
+{% if contact_stale_count %}
+<div class="alert alert-warning" role="alert">
+    <a href="{% url 'admin:contact_contactmessage_changelist' %}?zalegle=1">Sprawy otwarte ponad 6 miesięcy: <strong>{{ contact_stale_count }}</strong></a>.
+    Zamknij je albo usuń: dopóki są otwarte, nie usuną się same.
+</div>
+{% endif %}

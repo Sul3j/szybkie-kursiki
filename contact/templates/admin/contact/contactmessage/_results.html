@@ -1,0 +1,12 @@
+<table class="table table-striped">
+    <thead><tr><th>Data</th><th>Temat</th><th>E-mail</th><th>Początek treści</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for m in results %}
+    <tr>
+        <td><a href="{% url 'admin:contact_contactmessage_change' m.pk %}">{{ m.created_at|date:"d.m.Y H:i" }}</a></td>
+        <td>{{ m.get_topic_display }}</td><td>{{ m.email }}</td><td>{{ m.body|truncatechars:80 }}</td><td>{{ m.get_status_display }}</td>
+    </tr>
+    {% empty %}<tr><td colspan="5">Brak wiadomości.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>

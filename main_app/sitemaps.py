@@ -9,7 +9,7 @@ class StaticViewSitemap(Sitemap):
     protocol = "https"
 
     def items(self):
-        return ["home", "courses", "blog_list", "privacy_policy"]
+        return ["home", "courses", "blog_list", "privacy_policy", "contact:form", "contact:terms"]
 
     def location(self, item):
         return reverse(item)

@@ -299,3 +299,5 @@
 .lesson-end { margin-top: 40px; }
 .markdown-content code { font-variant-ligatures: none; }
 .markdown-content ul li:before { font-size: 1em; }
+
+.lesson-report { margin-top: 24px; text-align: center; font-size: 0.92rem; color: var(--text-secondary); }

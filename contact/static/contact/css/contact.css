@@ -1,0 +1,23 @@
+/* Formularz kontaktowy: kolory ze zmiennych base.css */
+.contact { max-width: 720px; }
+.contact-form { padding: 28px; --error: #b91c1c; }
+.dark-mode .contact-form { --error: #fca5a5; }
+.contact-field { margin-bottom: 22px; }
+.contact-field label { display: block; margin-bottom: 6px; font-weight: 600; }
+.contact-field select, .contact-field textarea, .contact-field input {
+    width: 100%; padding: 11px 14px; border: 1px solid var(--text-secondary); border-radius: var(--radius-sm);
+    background: var(--bg-primary); color: var(--text-primary); font-size: 1rem;
+}
+.contact-field textarea { min-height: 180px; resize: vertical; }
+.contact-field [aria-invalid] { border-color: var(--error); border-width: 2px; }
+.contact-help { margin-top: 6px; font-size: 0.9rem; color: var(--text-secondary); }
+.contact-error { margin-top: 6px; font-weight: 600; color: var(--error); }
+.contact-alert { margin-bottom: 22px; padding: 14px 16px; border: 1px solid var(--error); border-radius: var(--radius-sm); color: var(--error); }
+.contact-lesson { margin-bottom: 22px; padding: 14px 16px; border: 1px solid var(--soft-border); border-radius: var(--radius-sm); background: var(--soft); overflow-wrap: anywhere; }
+.contact-lesson code { display: block; margin: 4px 0; font-family: var(--mono); font-size: 0.86rem; color: var(--text-secondary); }
+.contact-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact-privacy { margin-bottom: 22px; padding-top: 20px; border-top: 1px solid var(--border-color); font-size: 0.92rem; color: var(--text-secondary); }
+.contact-privacy p + p { margin-top: 8px; }
+.contact-privacy strong { color: var(--text-primary); }
+.contact-other { margin-top: 20px; }
+@media (max-width: 560px) { .contact-form { padding: 20px 16px; } .contact-form .btn { width: 100%; } }

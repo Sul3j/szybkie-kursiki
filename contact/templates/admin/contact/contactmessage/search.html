@@ -1,0 +1,29 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12"><div class="card"><div class="card-body">
+    <form method="post" action="{% url 'admin:contact_search' %}" class="mb-4">
+        {% csrf_token %}
+        <label for="id_q">{{ form.q.label }}</label>
+        {{ form.q }}
+        <button type="submit" class="btn btn-primary">Szukaj</button>
+        {{ form.q.errors }}
+        <p class="text-muted">Przeszukuje treść, e-mail, notatki i adres lekcji. Aby wyeksportować lub usunąć dane osoby, wpisz jej pełny adres.</p>
+    </form>
+    {% if address %}
+    <form method="post" action="{% url 'admin:contact_export' %}" class="d-inline">
+        {% csrf_token %}<input type="hidden" name="email" value="{{ address }}">
+        <button type="submit" class="btn btn-secondary">Eksportuj wszystkie z tego adresu (CSV)</button>
+    </form>
+    {% if can_delete %}
+    <form method="post" action="{% url 'admin:contact_delete_address' %}" class="d-inline">
+        {% csrf_token %}<input type="hidden" name="email" value="{{ address }}">
+        <button type="submit" class="btn btn-danger">Usuń wszystkie z tego adresu…</button>
+    </form>
+    {% endif %}
+    <p class="mt-3">Eksport zawiera też notatkę wewnętrzną. Przejrzyj plik, zanim go wyślesz.</p>
+    {% endif %}
+    {% if results is not None %}{% include "admin/contact/contactmessage/_results.html" %}{% endif %}
+</div></div></div>
+{% endblock %}

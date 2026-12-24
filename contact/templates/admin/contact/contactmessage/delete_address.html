@@ -1,0 +1,14 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12"><div class="card"><div class="card-body">
+    <p>Trwale usunąć wszystkie wiadomości z adresu <strong>{{ email }}</strong>? Tego nie można cofnąć. Liczba wiadomości: {{ results|length }}.</p>
+    {% include "admin/contact/contactmessage/_results.html" %}
+    <form method="post">
+        {% csrf_token %}<input type="hidden" name="email" value="{{ email }}"><input type="hidden" name="potwierdzam" value="tak">
+        {% if results %}<button type="submit" class="btn btn-danger">Usuń trwale</button>{% endif %}
+        <a class="btn btn-secondary" href="{% url 'admin:contact_search' %}">Anuluj</a>
+    </form>
+</div></div></div>
+{% endblock %}
