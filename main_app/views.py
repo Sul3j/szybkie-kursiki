@@ -13,6 +13,7 @@ from django.db.models import Count, Q
 from .models import Course, Tag, Lesson, Quiz, Question, Answer, PracticalTask, BlogPost, VideoPlaylist, Project
 from .tool_links import links_for
 from .course_sections import lesson_toc
+from contact.forms import ContactForm
 from .home_tools import TOOLS, BYTE_WAR
 from .home_courses import course_groups
 from .code_render import render_code_blocks
@@ -66,6 +67,8 @@ def home(request):
 
     return render(request, 'main_app/index.html', {
         'tools': TOOLS + [BYTE_WAR],
+        'contact_form': ContactForm(),
+        'contact_retention_months': settings.CONTACT_RETENTION_MONTHS,
         'course_groups': course_groups(_active_courses()),
         'json_ld': seo.home_ld(),
         'video_playlists': video_playlists,
