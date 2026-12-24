@@ -1,0 +1,14 @@
+{% extends 'main_app/base.html' %}
+
+{% block content %}
+<section class="error-page">
+    <div class="container">
+        <h1 class="page-title">Wiadomość wysłana</h1>
+        <p class="page-lead">Dziękujemy. Odpowiedź przyjdzie na e-mail, jeśli jest w formularzu.</p>
+        <div class="error-actions">
+            <a href="{% url 'courses' %}" class="btn btn-primary">Wróć do kursów</a>
+            <a href="{% url 'home' %}" class="btn btn-outline">Strona główna</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

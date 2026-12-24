@@ -11,102 +11,142 @@
         <article class="lesson-content">
             <header class="post-head">
                 <h1 class="page-title">Polityka prywatności</h1>
-                <p class="post-meta">Ostatnia aktualizacja: 23 grudnia 2026</p>
+                <p class="post-meta">Ostatnia aktualizacja: 24 grudnia 2026</p>
             </header>
             <div class="markdown-content">
             <h2>1. Administrator danych</h2>
             <p>
                 Administratorem danych osobowych jest Szymon Sulejczak, prowadzący serwis szybkie-kursiki.pl.
-                Kontakt z administratorem: <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
+                Kontakt: <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
             </p>
 
             <h2>2. Jakie dane zbieramy</h2>
-            <p>
-                Serwis szybkie-kursiki.pl nie wymaga rejestracji ani logowania. Nie zbieramy bezpośrednio
-                danych osobowych takich jak imię, nazwisko czy adres e-mail.
-            </p>
-            <p>Automatycznie mogą być zbierane następujące dane techniczne:</p>
+            <p>Z kursów możesz korzystać bez rejestracji i logowania. Zbieramy dane tylko w tych sytuacjach:</p>
+
+            <h3>Formularz kontaktowy</h3>
             <ul>
-                <li>Adres IP (w logach serwera)</li>
-                <li>Informacje o przeglądarce i systemie operacyjnym</li>
-                <li>Data i czas odwiedzin</li>
+                <li>temat i treść wiadomości,</li>
+                <li>adres e-mail, tylko jeśli go podasz,</li>
+                <li>adres lekcji, jeśli zgłaszasz w niej błąd,</li>
+                <li>data wysłania, stan sprawy i nasza notatka o tym, jak ją załatwiamy.</li>
+            </ul>
+            <p>
+                Podanie danych jest dobrowolne. Bez tematu i treści nie da się wysłać wiadomości, a bez adresu e-mail
+                nie odpowiemy. Nie podawaj danych wrażliwych, np. o zdrowiu, ani danych innych osób.
+            </p>
+            <p>
+                Przy wiadomości nie zapisujemy adresu IP. Żeby ograniczyć spam, tworzymy z niego zaszyfrowany skrót
+                (HMAC), którego nie łączymy z wiadomością. Skrót służy do liczenia wysyłek przez godzinę, a potem jest
+                usuwany, najpóźniej podczas codziennego czyszczenia.
+            </p>
+
+            <h3>Sprawdziany na zajęciach</h3>
+            <p>
+                Gdy oddajesz pracę w dziale Sprawdziany, zapisujemy plik PDF i jego nazwę, numer z dziennika, datę oddania
+                i adres IP.
+            </p>
+
+            <h3>Logi serwera</h3>
+            <p>
+                Serwer zapisuje adres IP, datę i godzinę, adres otwartej strony, stronę, z której nastąpiło przejście,
+                oraz informacje o przeglądarce i systemie. Treść wiadomości i adres e-mail z formularza nie trafiają do logów.
+            </p>
+
+            <h2>3. Po co używamy danych i na jakiej podstawie</h2>
+            <ul>
+                <li><strong>Formularz kontaktowy:</strong> obsługa korespondencji. Podstawą jest nasz prawnie uzasadniony
+                    interes (art. 6 ust. 1 lit. f RODO): chcemy odpowiadać na pytania i poprawiać błędy w lekcjach.</li>
+                <li><strong>Logi i ochrona przed spamem:</strong> działanie i bezpieczeństwo serwisu oraz szukanie przyczyn awarii.
+                    Podstawą jest nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO): serwis ma działać i być
+                    chroniony przed nadużyciami.</li>
+                <li><strong>Sprawdziany:</strong> przyjęcie i sprawdzenie oddanej pracy.</li>
+            </ul>
+            <p>
+                Nie używamy danych do marketingu. Nie podejmujemy na ich podstawie decyzji w sposób zautomatyzowany
+                i nie profilujemy użytkowników.
+            </p>
+
+            <h2>4. Prawo do sprzeciwu</h2>
+            <blockquote>
+                <p><strong>Możesz w każdej chwili sprzeciwić się używaniu Twoich danych</strong> z przyczyn związanych
+                    z Twoją szczególną sytuacją. Dotyczy to danych, których używamy na podstawie prawnie uzasadnionego interesu.
+                    Wystarczy napisać na <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>. Przestaniemy ich używać, chyba że
+                    istnieją ważne, nadrzędne podstawy prawne albo dane są potrzebne do ustalenia, dochodzenia lub obrony roszczeń.</p>
+            </blockquote>
+
+            <h2>5. Jak długo przechowujemy dane</h2>
+            <ul>
+                <li><strong>Wiadomości z formularza:</strong> {{ contact_retention_months }} miesięcy od zamknięcia sprawy. Potem są usuwane automatycznie.</li>
+                <li><strong>Korespondencja e-mail:</strong> jeśli odpowiemy na podany adres, usuwamy ją w tym samym terminie.</li>
+                <li><strong>Logi serwera:</strong> do 15 dni.</li>
+                <li><strong>Kopie zapasowe:</strong> około 14 dni. Usunięta wiadomość może przez ten czas pozostawać w kopii.</li>
+                <li><strong>Prace ze sprawdzianów:</strong> do usunięcia ich przez prowadzącego.</li>
             </ul>
 
-            <h2>3. Zewnętrzne usługi</h2>
+            <h2>6. Kto może otrzymać dane</h2>
+            <ul>
+                <li>OVH: serwer, na którym działa serwis i baza danych,</li>
+                <li>small.pl: skrzynka kontakt@szybkie-kursiki.pl. Powiadomienie o wiadomości z formularza zawiera tylko
+                    temat i link, bez treści i Twojego adresu,</li>
+                <li>Google (Dysk Google): kopie zapasowe, które szyfrujemy przed wysłaniem.</li>
+            </ul>
+            <p>
+                Google może przechowywać zaszyfrowane kopie poza Europejskim Obszarem Gospodarczym, także w USA.
+                Informację o stosowanych zabezpieczeniach znajdziesz na stronie
+                <a href="https://policies.google.com/privacy/frameworks" target="_blank" rel="noopener noreferrer">Google o przekazywaniu danych</a>.
+                Możesz też o nią zapytać, pisząc do nas.
+            </p>
+
+            <h2>7. Zewnętrzne usługi</h2>
             <p>
                 Fonty, ikony, skrypty i zdjęcia pochodzą z naszego serwera, więc samo otwarcie strony nie łączy Cię
-                z zewnętrznymi usługami. Dane możesz przekazać innym serwisom dopiero po przejściu pod link.
+                z zewnętrznymi usługami. Dane możesz przekazać innym serwisom dopiero po przejściu pod link, np. do
+                YouTube, GitHuba lub Discorda. Obowiązują tam ich zasady, np.
+                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">polityka prywatności Google/YouTube</a>.
             </p>
 
-            <h3>YouTube</h3>
-            <p>
-                Serwis zawiera linki do filmów na YouTube. Po przejściu na YouTube, obowiązuje
-                <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
-                    Polityka prywatności Google/YouTube
-                </a>.
-            </p>
-
-            <h2>4. Pliki cookies</h2>
-            <p>
-                Serwis może używać technicznych plików cookies niezbędnych do prawidłowego działania strony
-                (np. cookies sesyjne). Nie używamy cookies do celów reklamowych ani śledzenia użytkowników.
-            </p>
-            <p>
-                Możesz zarządzać plikami cookies w ustawieniach swojej przeglądarki. Wyłączenie cookies
-                może wpłynąć na niektóre funkcje serwisu.
-            </p>
-
+            <h2>8. Pliki cookies i pamięć przeglądarki</h2>
+            <p>Używamy tylko cookies niezbędnych do działania funkcji, z których korzystasz:</p>
+            <ul>
+                <li><code>csrftoken</code>: chroni formularze (kontakt, quizy, sprawdziany) przed wysłaniem ich przez obcą stronę. Ważny rok.</li>
+                <li><code>sessionid</code>: pamięta dostęp do sprawdzianu po podaniu hasła i logowanie administratora. Ważny do 14 dni.</li>
+                <li><code>messages</code>: przekazuje komunikat, np. „Raport został oddany”, na następną stronę. Znika po wyświetleniu.</li>
+            </ul>
+            <p>Nie używamy cookies do reklam ani śledzenia.</p>
             <p>
                 W pamięci przeglądarki (localStorage) zapisujemy wybrany motyw oraz listę otwartych lekcji, aby pokazać,
                 gdzie skończono naukę. Te dane nie są wysyłane na serwer.
             </p>
-
-            <h2>5. Cel przetwarzania danych</h2>
-            <p>Dane techniczne są przetwarzane w celu:</p>
-            <ul>
-                <li>Zapewnienia prawidłowego działania serwisu</li>
-                <li>Ochrony przed nadużyciami</li>
-                <li>Analizy problemów technicznych</li>
-            </ul>
-
-            <h2>6. Podstawa prawna</h2>
             <p>
-                Podstawą prawną przetwarzania danych jest uzasadniony interes administratora
-                (art. 6 ust. 1 lit. f RODO) polegający na zapewnieniu prawidłowego funkcjonowania serwisu.
+                Cookies i pamięć przeglądarki możesz usunąć lub zablokować w jej ustawieniach. Bez cookies nie wyślesz
+                formularza, quizu ani sprawdzianu.
             </p>
 
-            <h2>7. Twoje prawa</h2>
-            <p>Zgodnie z RODO przysługują Ci następujące prawa:</p>
+            <h2>9. Twoje prawa</h2>
+            <p>Oprócz sprzeciwu masz prawo do:</p>
             <ul>
-                <li>Prawo dostępu do swoich danych</li>
-                <li>Prawo do sprostowania danych</li>
-                <li>Prawo do usunięcia danych ("prawo do bycia zapomnianym")</li>
-                <li>Prawo do ograniczenia przetwarzania</li>
-                <li>Prawo do sprzeciwu wobec przetwarzania</li>
-                <li>Prawo do wniesienia skargi do organu nadzorczego (UODO)</li>
+                <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+                <li>poprawienia danych,</li>
+                <li>usunięcia danych,</li>
+                <li>ograniczenia ich przetwarzania.</li>
             </ul>
             <p>
-                W celu realizacji swoich praw, skontaktuj się z administratorem:
-                <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
+                Napisz na <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>. Odpowiemy najpóźniej w ciągu miesiąca. Wiadomość wysłaną bez adresu e-mail
+                znajdziemy tylko wtedy, gdy podasz szczegóły, np. datę i fragment treści.
+            </p>
+            <p>
+                Masz też prawo złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych
+                (<a href="https://uodo.gov.pl" target="_blank" rel="noopener noreferrer">uodo.gov.pl</a>).
             </p>
 
-            <h2>8. Bezpieczeństwo danych</h2>
+            <h2>10. Bezpieczeństwo danych</h2>
             <p>
-                Stosujemy odpowiednie środki techniczne i organizacyjne w celu ochrony danych,
-                w tym szyfrowanie połączenia (HTTPS).
+                Połączenie z serwisem jest szyfrowane (HTTPS), dostęp do wiadomości ma tylko administrator,
+                a kopie na Dysku Google są zaszyfrowane.
             </p>
 
-            <h2>9. Zmiany w polityce prywatności</h2>
-            <p>
-                Zastrzegamy sobie prawo do wprowadzania zmian w niniejszej polityce prywatności.
-                O wszelkich zmianach będziemy informować poprzez aktualizację daty na początku dokumentu.
-            </p>
-
-            <h2>10. Kontakt</h2>
-            <p>
-                W przypadku pytań dotyczących polityki prywatności lub przetwarzania danych osobowych,
-                prosimy o kontakt: <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>
-            </p>
+            <h2>11. Zmiany w polityce prywatności</h2>
+            <p>Gdy zmienimy politykę, zaktualizujemy datę na początku tej strony.</p>
             </div>
         </article>
     </div>

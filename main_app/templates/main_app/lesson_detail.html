@@ -110,6 +110,10 @@
                     </a>
                     {% endif %}
                 </nav>
+                <p class="lesson-report">
+                    Coś się nie zgadza w tej lekcji?
+                    <a href="{% url 'contact:form' %}?strona={{ request.path|urlencode }}" rel="nofollow">Zgłoś błąd</a>
+                </p>
             </article>
 
             <aside class="lesson-toc" id="lessonToc" hidden>
