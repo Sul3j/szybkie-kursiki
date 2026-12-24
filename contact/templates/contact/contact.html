@@ -14,46 +14,7 @@
             <p class="page-lead">Widzisz błąd, masz pytanie albo pomysł? Napisz. Nie musisz podawać imienia ani adresu e-mail.</p>
         </header>
 
-        <form method="post" action="{% url 'contact:form' %}" class="card contact-form" novalidate>
-            {% csrf_token %}
-            {% if form.errors %}
-            <div class="contact-alert" role="alert">
-                {% for error in form.non_field_errors %}<p>{{ error }}</p>{% empty %}<p>Wiadomość nie została wysłana. Popraw zaznaczone pola.</p>{% endfor %}
-            </div>
-            {% endif %}
-
-            {% if lesson_path %}
-            <div class="contact-lesson">
-                <strong>Zgłoszenie dotyczy lekcji:</strong> {{ lesson_title }}
-                <code>{{ lesson_path }}</code>
-                <a href="{% url 'contact:form' %}">Napisz bez wskazywania lekcji</a>
-                <input type="hidden" name="strona" value="{{ lesson_path }}">
-            </div>
-            {% endif %}
-
-            {% include 'contact/_field.html' with field=form.topic %}
-            {% include 'contact/_field.html' with field=form.body %}
-            {% include 'contact/_field.html' with field=form.email %}
-
-            <div class="contact-trap" aria-hidden="true">
-                <label for="{{ form.dodatkowe.id_for_label }}">{{ form.dodatkowe.label }}</label>
-                {{ form.dodatkowe }}
-            </div>
-
-            <div class="contact-privacy">
-                <p><strong>Co dzieje się z Twoją wiadomością?</strong> Administratorem danych jest Szymon Sulejczak.
-                    Używa ich tylko po to, żeby przeczytać wiadomość, zająć się sprawą i odpowiedzieć, jeśli podasz e-mail.
-                    Wiadomość jest usuwana {{ retention_months }} miesięcy po zamknięciu sprawy, a z kopii zapasowych około 14 dni później.</p>
-                <p><strong>Masz prawo do sprzeciwu</strong> wobec używania Twoich danych. Możesz też poprosić o ich usunięcie.
-                    Napisz na <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a>.</p>
-                <p>Więcej: <a href="{% url 'privacy_policy' %}">polityka prywatności</a>
-                    i <a href="{% url 'contact:terms' %}">regulamin formularza</a>.</p>
-            </div>
-
-            <button type="submit" class="btn btn-primary btn-lg">Wyślij</button>
-        </form>
-
-        <p class="contact-other">Wolisz e-mail? <a href="mailto:kontakt@szybkie-kursiki.pl">kontakt@szybkie-kursiki.pl</a></p>
+        {% include 'contact/_form.html' %}
     </div>
 </section>
 {% endblock %}

@@ -97,6 +97,19 @@ class FormTests(Base):
         self.assertNotContains(response, 'type="checkbox"')
         self.assertIn("no-store", response["Cache-Control"])
 
+    def test_home_page_form(self):
+        for slug in ("podstawy-python", "kurs-html", "kurs-css", "kurs-javascript", "bazy-danych", "inf-03", "algorytmika"):
+            Course.objects.create(title=slug, slug=slug, is_active=True)
+        client = Client(enforce_csrf_checks=True)
+        page = client.get("/")
+        html = page.content.decode()
+        self.assertLess(html.index('action="/kontakt/"'), html.index("</main>"))
+        self.assertContains(page, "prawo do sprzeciwu")
+        self.assertContains(page, "6 miesięcy")
+        token = client.cookies["csrftoken"].value
+        self.assertContains(client.post(self.url, self.data(body="", csrfmiddlewaretoken=token)), "Napisz treść", status_code=400)
+        self.assertRedirects(client.post(self.url, self.data(csrfmiddlewaretoken=token)), "/kontakt/wyslano/")
+
     def test_documents(self):
         self.assertContains(self.client.get("/kontakt/regulamin/"), "Reklamacje")
         policy = self.client.get("/polityka-prywatnosci/")

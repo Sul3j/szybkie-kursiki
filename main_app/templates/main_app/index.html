@@ -3,6 +3,7 @@
 
 {% block extra_head %}
 <link rel="stylesheet" href="{% static 'main_app/css/home.css' %}">
+<link rel="stylesheet" href="{% static 'contact/css/contact.css' %}">
 {% endblock %}
 
 {% block content %}
@@ -277,8 +278,8 @@
             <span class="section-icon"><i class="fas fa-circle-question" aria-hidden="true"></i></span>
             <div>
                 <h2 class="section-title">Częste pytania</h2>
-                <p class="section-lead">Nie ma tu odpowiedzi? Napisz do nas.</p>
-                <a href="mailto:kontakt@szybkie-kursiki.pl" class="mail-link"><i class="fas fa-envelope" aria-hidden="true"></i>kontakt@szybkie-kursiki.pl</a>
+                <p class="section-lead">Nie ma tu odpowiedzi? Zapytaj przez formularz.</p>
+                <a href="#kontakt" class="mail-link"><i class="fas fa-paper-plane" aria-hidden="true"></i>Napisz wiadomość</a>
             </div>
         </div>
         <div class="faq">
@@ -324,6 +325,19 @@
                 </div>
             </div>
         </div>
+    </div>
+</section>
+
+<section id="kontakt" class="section">
+    <div class="container faq-layout">
+        <div class="section-head">
+            <span class="section-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+            <div>
+                <h2 class="section-title">Napisz do nas</h2>
+                <p class="section-lead">Widzisz błąd, masz pytanie albo pomysł? Nie musisz podawać imienia ani adresu e-mail.</p>
+            </div>
+        </div>
+        {% include 'contact/_form.html' with form=contact_form retention_months=contact_retention_months %}
     </div>
 </section>
 {% endblock %}
