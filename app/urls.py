@@ -16,6 +16,7 @@ def robots_txt(request):
         "Disallow: /admin/",
         "Disallow: /api/",
         "Disallow: /sprawdziany/",
+        "Disallow: /konto/",
         "",
         f"Sitemap: {settings.SITE_URL}/sitemap.xml",
     ]
@@ -29,6 +30,8 @@ urlpatterns = [
     path("favicon.ico", lambda r: redirect(static_url("main_app/images/favicon.ico"))),
     path("sprawdziany/", include("exams.urls")),
     path("kontakt/", include("contact.urls")),
+    path("konto/", include("students.urls")),
+    path("api/v1/", include("students.api_urls")),
     path("", include("main_app.urls")),
 ]
 

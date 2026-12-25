@@ -1,0 +1,9 @@
+{% extends 'main_app/base.html' %}
+{% load static %}
+
+{% block extra_head %}<link rel="stylesheet" href="{% static 'contact/css/contact.css' %}">
+<link rel="stylesheet" href="{% static 'students/account.css' %}">{% endblock %}
+
+{% block content %}
+<section class="page"><div class="container account">{% block account %}{% endblock %}</div></section>
+{% endblock %}

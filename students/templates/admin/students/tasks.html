@@ -1,0 +1,16 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12"><div class="card"><div class="card-body">
+    {% include "admin/students/_filters.html" %}
+    <div class="table-responsive"><table class="table table-striped">
+        <thead><tr><th>Narzędzie</th><th>Zadanie</th><th>Próbowało</th><th>Ukończyło</th><th>Ukończenia</th><th>Podejścia na ucznia</th></tr></thead>
+        <tbody>{% for r in rows %}
+        <tr><td>{{ r.tool }}</td><td>{{ r.label }}{% if r.label != r.task_id %} <small class="text-muted">({{ r.task_id }})</small>{% endif %}</td>
+            <td>{{ r.tried }}</td><td>{{ r.done }}</td><td><strong>{{ r.percent }}%</strong></td><td>{{ r.per_student }}</td></tr>
+        {% empty %}<tr><td colspan="6">Brak wyników dla tych filtrów.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <p class="text-muted mb-0">Od najtrudniejszych. Odsetek liczymy wśród uczniów, którzy próbowali rozwiązać zadanie.</p>
+</div></div></div>
+{% endblock %}

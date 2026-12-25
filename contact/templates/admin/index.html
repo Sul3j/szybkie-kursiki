@@ -4,5 +4,8 @@
 {% if contact_new_count is not None %}
 <div class="col-12">{% include "admin/contact/contactmessage/_counts.html" %}</div>
 {% endif %}
+{% if students_need_2fa %}
+<div class="col-12"><div class="callout callout-warning"><p>Klasy, uczniowie i postępy pojawią się po zalogowaniu z kodem 2FA. Włączysz go na serwerze poleceniem <code>admin_2fa</code>.</p></div></div>
+{% endif %}
 {{ block.super }}
 {% endblock %}

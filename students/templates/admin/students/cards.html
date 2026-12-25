@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>{{ title }}</title>
+<style>
+    body { margin: 24px; font: 15px/1.45 system-ui, sans-serif; color: #172033; background: #fff; }
+    .bar { max-width: 760px; margin-bottom: 24px; padding: 16px 18px; border: 1px solid #b45309; border-radius: 10px; }
+    .bar p { margin: 0 0 12px; }
+    .bar button, .bar a { padding: 9px 16px; border: 1px solid #4361ee; border-radius: 8px; background: #4361ee; color: #fff; font: inherit; text-decoration: none; cursor: pointer; }
+    .bar a { background: #fff; color: #3451d1; }
+    .cards { display: grid; grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+    .slip { padding: 14px 16px; border: 1px dashed #8791a5; margin: -1px 0 0 -1px; break-inside: avoid; }
+    .slip h2 { margin: 0 0 8px; font-size: 15px; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 8px; }
+    dd { margin: 0; font: 600 18px/1.3 Consolas, Menlo, monospace; }
+    .slip p { margin: 0; font-size: 12.5px; }
+    @media print { .bar { display: none; } body { margin: 0; } }
+</style>
+</head>
+<body>
+<div class="bar">
+    <p><strong>Te hasła widzisz tylko teraz.</strong> Wydrukuj karteczki przed zamknięciem strony. Jeśli je zgubisz, ustaw uczniom nowe hasła w widoku klasy.</p>
+    <button type="button" onclick="print()">Drukuj</button>
+    <a href="{% url 'admin:students_class' school_class.pk %}">Gotowe, wróć do klasy</a>
+</div>
+<div class="cards">
+    {% for student, password in cards %}
+    <section class="slip">
+        <h2>{{ school_class }}, nr {{ student.number }}, {{ student.initials }}</h2>
+        <dl><dt>Login</dt><dd>{{ student.user.username }}</dd><dt>Hasło</dt><dd>{{ password }}</dd></dl>
+        <p>Zaloguj się na szybkie-kursiki.pl/konto i ustaw własne hasło. Konto jest opcjonalne. Na wspólnym komputerze po pracy kliknij „Wyloguj”.</p>
+    </section>
+    {% endfor %}
+</div>
+</body>
+</html>

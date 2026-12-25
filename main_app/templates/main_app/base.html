@@ -51,6 +51,7 @@
                 </ul>
             </nav>
             <div class="header-tools">
+                <a href="{% url 'students:account' %}" class="icon-btn" aria-label="Konto ucznia" title="Konto ucznia"{% if match.app_name == 'students' %} aria-current="true"{% endif %}><i class="fas fa-user" aria-hidden="true"></i></a>
                 <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="Przełącz tryb jasny i ciemny">
                     <i class="fas fa-moon" aria-hidden="true"></i><i class="fas fa-sun" aria-hidden="true"></i>
                 </button>
@@ -94,6 +95,7 @@
                         <li><a href="{% url 'home' %}#tools">Narzędzia</a></li>
                         <li><a href="{% url 'blog_list' %}">Blog</a></li>
                         <li><a href="{% url 'exams:list' %}">Sprawdziany</a></li>
+                        <li><a href="{% url 'students:account' %}">Konto ucznia</a></li>
                         <li><a href="{% url 'privacy_policy' %}">Polityka prywatności</a></li>
                     </ul>
                 </nav>

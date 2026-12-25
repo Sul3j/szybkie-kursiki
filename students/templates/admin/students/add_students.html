@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12 col-lg-8"><div class="card"><div class="card-body">
+    <form method="post">
+        {% csrf_token %}
+        <label for="{{ form.lista.id_for_label }}">{{ form.lista.label }}</label>
+        {% for error in form.lista.errors %}<div class="callout callout-danger py-2">{{ error }}</div>{% endfor %}
+        {{ form.lista }}
+        <p class="text-muted mt-2">{{ form.lista.help_text }}</p>
+        <p>Po utworzeniu kont zobaczysz karteczki z loginami i hasłami. <strong>Hasła pokażą się tylko raz</strong>, więc od razu je wydrukuj.</p>
+        <button class="btn btn-primary">Utwórz konta</button>
+        <a class="btn btn-secondary" href="{% url 'admin:students_class' school_class.pk %}">Anuluj</a>
+    </form>
+</div></div></div>
+{% endblock %}

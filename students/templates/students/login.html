@@ -1,0 +1,16 @@
+{% extends 'students/_base.html' %}
+
+{% block account %}
+<header class="page-head">
+    <h1 class="page-title">Logowanie ucznia</h1>
+    <p class="page-lead">Login i hasło są na karteczce od nauczyciela. Konto jest opcjonalne: bez niego wszystko działa tak samo, tylko postępy zostają w tej przeglądarce.</p>
+</header>
+<form method="post" class="card contact-form" novalidate>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    {% if form.non_field_errors %}<div class="contact-alert" role="alert">{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}</div>{% endif %}
+    {% include 'contact/_field.html' with field=form.login %}
+    {% include 'contact/_field.html' with field=form.password %}
+    <button type="submit" class="btn btn-primary btn-lg">Zaloguj</button>
+    <p class="account-note">Na wspólnym komputerze wyloguj się po pracy. <a href="{% url 'students:data_notice' %}">Jakie dane zapisujemy?</a></p>
+</form>
+{% endblock %}
