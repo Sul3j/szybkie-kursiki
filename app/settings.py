@@ -186,7 +186,8 @@ OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 # Lokalnie można nadpisać: STUDENT_TOOL_ORIGINS="sql-playground=http://localhost:3002"
 STUDENT_TOOL_ORIGINS = dict(
     pair.split("=", 1) for pair in
-    (os.getenv("STUDENT_TOOL_ORIGINS") or "sql-playground=https://sql-playground.szybkie-kursiki.pl").split(",")
+    (os.getenv("STUDENT_TOOL_ORIGINS") or "sql-playground=https://sql-playground.szybkie-kursiki.pl,"
+     "algorithm-lab=https://algorithm-lab.szybkie-kursiki.pl").split(",")
 )
 STUDENT_IDLE_SECONDS = 2 * 3600
 STUDENT_EVENTS_PER_DAY = 3000  # na ucznia
