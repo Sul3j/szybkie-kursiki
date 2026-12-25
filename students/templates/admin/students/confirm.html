@@ -1,0 +1,24 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12 col-lg-8"><div class="card"><div class="card-body">
+    {% if action == "hasla" %}<p>Dotychczasowe hasła przestaną działać, a uczniowie zostaną wylogowani. Nowe hasła startowe pokażą się tylko raz, na karteczkach.</p>
+    {% elif action == "usun" %}<div class="callout callout-danger"><p>Konta, dane i wszystkie wyniki tych uczniów zostaną trwale usunięte (zapisanych zdarzeń: {{ events }}). Tego nie można cofnąć. Jeśli dane mają zostać, najpierw je wyeksportuj.</p></div>
+    {% else %}<p>Loginy, hasła i wyniki zostaną bez zmian.</p>{% endif %}
+    <p>Klasa {{ school_class }}, liczba uczniów: <strong>{{ students|length }}</strong>:
+        {% for s in students %}{{ s.initials }} {{ s.number }} ({{ s.user.username }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    <form method="post" onsubmit="const b = this.querySelector('button'); setTimeout(() => { b.disabled = true; b.textContent = 'Chwileczkę…' })">
+        {% csrf_token %}
+        <input type="hidden" name="akcja" value="{{ action }}"><input type="hidden" name="potwierdzam" value="tak">
+        {% for s in students %}<input type="hidden" name="uczen" value="{{ s.pk }}">{% endfor %}
+        {% if form %}<div class="mb-3">
+            <label for="{{ form.cel.id_for_label }}">{{ form.cel.label }}</label>{{ form.cel.errors }}{{ form.cel }}
+            <small class="text-muted">{{ form.cel.help_text }}</small>
+            <datalist id="klasy">{% for c in classes %}<option value="{{ c.name }}">{% endfor %}</datalist>
+        </div>{% endif %}
+        <button class="btn {% if action == 'usun' %}btn-danger{% else %}btn-primary{% endif %}">{% if action == "hasla" %}Ustaw nowe hasła{% elif action == "usun" %}Usuń trwale{% else %}Przenieś{% endif %}</button>
+        <a class="btn btn-secondary" href="{% url 'admin:students_class' school_class.pk %}">Anuluj</a>
+    </form>
+</div></div></div>
+{% endblock %}

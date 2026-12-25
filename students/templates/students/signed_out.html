@@ -1,0 +1,16 @@
+{% extends 'students/_base.html' %}
+
+{% block account %}
+<header class="page-head">
+    {% if still_signed_in %}<h1 class="page-title">Nadal trwa sesja</h1>
+    <p class="page-lead">Nie udało się jeszcze wylogować. Kliknij przycisk poniżej.</p>
+    {% else %}<h1 class="page-title">Wylogowano</h1>
+    <p class="page-lead">Sesja jest zakończona we wszystkich narzędziach, a dane konta znikają z tej przeglądarki.</p>{% endif %}
+</header>
+<div class="account-actions">
+    {% if still_signed_in %}<form method="post" action="{% url 'students:logout' %}">{% csrf_token %}<button class="btn btn-primary">Wyloguj</button></form>
+    {% else %}{% if next %}<a class="btn btn-primary" href="{{ next }}">Wróć{% if next_name %} do: {{ next_name }}{% endif %}</a>{% endif %}
+    <a class="btn btn-outline" href="{% url 'students:login' %}">Zaloguj inną osobę</a>{% endif %}
+</div>
+{% if not still_signed_in %}{% for origin in tools %}<iframe src="{{ origin }}/sk-wyloguj.html" title="" hidden></iframe>{% endfor %}{% endif %}
+{% endblock %}

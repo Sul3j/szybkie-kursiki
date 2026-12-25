@@ -1,0 +1,46 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12">
+    <p>
+        <a class="btn btn-secondary" href="{% url 'admin:students_schoolclass_changelist' %}">Wszystkie klasy</a>
+        {% if can_change %}<a class="btn btn-primary" href="{% url 'admin:students_add' school_class.pk %}">Dodaj uczniów</a>
+        <a class="btn btn-secondary" href="{% url 'admin:students_schoolclass_change' school_class.pk %}">Zmień nazwę klasy</a>{% endif %}
+        <a class="btn btn-secondary" href="{% url 'admin:students_tasks' %}?klasa={{ school_class.pk }}">Najtrudniejsze zadania</a>
+    </p>
+    <div class="card"><div class="card-body">
+        {% include "admin/students/_filters.html" %}
+        <form method="post" action="{% url 'admin:students_action' school_class.pk %}">
+            {% csrf_token %}
+            <div class="table-responsive"><table class="table table-striped">
+                <thead><tr>
+                    <th><input type="checkbox" aria-label="Zaznacz wszystkich" onchange="document.querySelectorAll('[name=uczen]').forEach(c => c.checked = this.checked)"></th>
+                    <th>Nr</th><th>Inicjały</th><th>Login</th><th>Ostatnia aktywność</th>{% for t in tools %}<th>{{ t }}</th>{% endfor %}
+                </tr></thead>
+                <tbody>
+                {% for s, cells in rows %}
+                <tr>
+                    <td><input type="checkbox" name="uczen" value="{{ s.pk }}" aria-label="Zaznacz {{ s.user.username }}"></td>
+                    <td>{{ s.number }}</td>
+                    <td><a href="{% url 'admin:students_student_change' s.pk %}" title="Popraw dane">{{ s.initials }}</a></td>
+                    <td><a href="{% url 'admin:students_history' s.pk %}">{{ s.user.username }}</a></td>
+                    <td>{% if s.last_activity %}{{ s.last_activity|date:"Y-m-d H:i" }}{% else %}jeszcze się nie logował(a){% endif %}</td>
+                    {% for c in cells %}<td>{% if c.attempts %}<strong>{{ c.done }}</strong>{% if c.total %} z {{ c.total }} ({{ c.percent }}%){% endif %}{% else %}–{% endif %}</td>{% endfor %}
+                </tr>
+                {% empty %}<tr><td colspan="99">W tej klasie nie ma jeszcze uczniów.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table></div>
+            {% if rows %}
+            <p class="mb-2">Zaznaczeni uczniowie:</p>
+            <button class="btn btn-secondary" name="akcja" value="eksport">Eksportuj dane</button>
+            {% if can_change %}<button class="btn btn-secondary" name="akcja" value="hasla">Nowe hasła i karteczki</button>
+            <button class="btn btn-secondary" name="akcja" value="przenies">Przenieś do klasy</button>{% endif %}
+            {% if can_delete %}<button class="btn btn-danger" name="akcja" value="usun">Usuń trwale</button>{% endif %}
+            {% endif %}
+        </form>
+        <p class="text-muted mt-3 mb-0">Wyniki sprawdza przeglądarka ucznia, więc da się je podrobić. Używaj ich do śledzenia postępów, nie do ocen.</p>
+    </div></div>
+</div>
+{% endblock %}

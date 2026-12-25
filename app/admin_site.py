@@ -48,4 +48,5 @@ class KursikiAdminSite(AdminSite):
             from contact.models import ContactMessage
             context["contact_new_count"] = ContactMessage.objects.filter(status=ContactMessage.Status.NEW).count()
             context["contact_stale_count"] = stale_messages().count()
+        context["students_need_2fa"] = context["has_permission"] and not request.user.is_verified()
         return context

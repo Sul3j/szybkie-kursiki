@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     'django.contrib.sitemaps',
     'main_app',
     'exams',
+    'students',
     'ckeditor',
     'django_otp',
     'django_otp.plugins.otp_totp',
@@ -45,6 +46,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django_otp.middleware.OTPMiddleware',
+    'students.sessions.StudentSessionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -114,7 +116,9 @@ CACHES = {
 }
 
 # Session optimization
-SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
+# Tylko baza: LocMemCache jest osobny w każdym procesie gunicorna, więc z cached_db wylogowana sesja
+# działałaby dalej w pozostałych procesach.
+SESSION_ENGINE = 'django.contrib.sessions.backends.db'
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -176,6 +180,17 @@ ADMIN_SESSION_AGE = 12 * 3600
 OTP_TOTP_ISSUER = "Szybkie Kursiki"
 OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 
+# --- Konta uczniów i postępy z narzędzi ---
+# Tylko podłączone narzędzia: ta lista jest jednocześnie listą CORS i dozwolonych adresów powrotu po logowaniu.
+# Narzędzie, w którym kod ucznia działa z uprawnieniami strony, dopisz dopiero po jego odizolowaniu.
+# Lokalnie można nadpisać: STUDENT_TOOL_ORIGINS="sql-playground=http://localhost:3002"
+STUDENT_TOOL_ORIGINS = dict(
+    pair.split("=", 1) for pair in
+    (os.getenv("STUDENT_TOOL_ORIGINS") or "sql-playground=https://sql-playground.szybkie-kursiki.pl").split(",")
+)
+STUDENT_IDLE_SECONDS = 2 * 3600
+STUDENT_EVENTS_PER_DAY = 3000  # na ucznia
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 MARKDOWN_EXTENSIONS = [
@@ -225,6 +240,8 @@ JAZZMIN_SETTINGS = {
         "exams.Exam": "fas fa-file-signature",
         "exams.Submission": "fas fa-file-pdf",
         "contact.ContactMessage": "fas fa-envelope",
+        "students.SchoolClass": "fas fa-users",
+        "students.Student": "fas fa-user",
     },
 
     "default_icon_parents": "fas fa-chevron-circle-right",
@@ -252,6 +269,8 @@ if not DEBUG:
     # Security settings for production
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
+    # __Host-: przeglądarka odrzuci ciasteczko z atrybutem Domain, więc subdomena nie podstawi cudzej sesji
+    SESSION_COOKIE_NAME = '__Host-sessionid'
     CSRF_COOKIE_SECURE = True
     SECURE_BROWSER_XSS_FILTER = True
     SECURE_CONTENT_TYPE_NOSNIFF = True

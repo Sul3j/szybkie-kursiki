@@ -1,0 +1,5 @@
+/* Konto ucznia: pola formularza pochodzą z contact.css */
+.account { max-width: 620px; }
+.account-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; list-style: none; }
+.account-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.account-note { margin-top: 20px; font-size: 0.92rem; color: var(--text-secondary); }

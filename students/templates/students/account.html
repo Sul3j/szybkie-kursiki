@@ -1,0 +1,17 @@
+{% extends 'students/_base.html' %}
+
+{% block account %}
+<header class="page-head">
+    <h1 class="page-title">Konto {{ login }}</h1>
+    <p class="page-lead">Jesteś zalogowany lub zalogowana. Postępy w tych narzędziach zapisują się na Twoim koncie i widzi je nauczyciel.</p>
+</header>
+<div class="card contact-form">
+    {% if password_changed %}<p class="contact-lesson" role="status">Hasło zostało zmienione.</p>{% endif %}
+    <ul class="account-tools">{% for name, url in tools %}<li><a class="btn btn-outline" href="{{ url }}">{{ name }}</a></li>{% endfor %}</ul>
+    <div class="account-actions">
+        <form method="post" action="{% url 'students:logout' %}">{% csrf_token %}<button class="btn btn-primary">Wyloguj</button></form>
+        <a class="btn btn-outline" href="{% url 'students:password' %}">Zmień hasło</a>
+    </div>
+    <p class="account-note"><a href="{% url 'students:data_notice' %}">Jakie dane zapisujemy?</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "admin/base_site.html" %}
+
+{% block content_title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="col-12">
+    <p><a class="btn btn-secondary" href="{% url 'admin:students_class' student.school_class_id %}">Klasa {{ student.school_class }}</a>
+        <a class="btn btn-secondary" href="{% url 'admin:students_student_change' student.pk %}">Popraw dane</a></p>
+    <div class="card"><div class="card-body">
+        <p>{{ student.initials }}, nr {{ student.number }}, klasa {{ student.school_class }}. Ostatnia aktywność: {{ student.last_activity|date:"Y-m-d H:i"|default:"brak" }}.
+            {% for c in summary %}<br>{{ c.name }}: ukończone <strong>{{ c.done }}</strong>{% if c.total %} z {{ c.total }} ({{ c.percent }}%){% endif %}, zapisanych zdarzeń: {{ c.attempts }}.{% endfor %}</p>
+        {% include "admin/students/_filters.html" %}
+        <div class="table-responsive"><table class="table table-striped">
+            <thead><tr><th>Czas</th><th>Narzędzie</th><th>Zadanie</th><th>Status</th><th>Wynik</th><th>Kto sprawdził</th></tr></thead>
+            <tbody>{% for e in events %}
+            <tr><td>{{ e.created_at|date:"Y-m-d H:i" }}</td><td>{{ e.tool_name }}</td><td>{{ e.label }}</td><td>{{ e.get_status_display }}</td>
+                <td>{% if e.max_score is not None %}{{ e.score|floatformat }} / {{ e.max_score|floatformat }}{% else %}–{% endif %}</td>
+                <td>{{ e.get_source_display }}{% if e.imported %} (dołączone z przeglądarki){% endif %}</td></tr>
+            {% empty %}<tr><td colspan="6">Brak wyników dla tych filtrów.</td></tr>{% endfor %}</tbody>
+        </table></div>
+        {% if events.paginator.num_pages > 1 %}<p class="mb-0">
+            {% if events.has_previous %}<a href="?{{ query }}&amp;p={{ events.previous_page_number }}">Nowsze</a>{% endif %}
+            strona {{ events.number }} z {{ events.paginator.num_pages }}
+            {% if events.has_next %}<a href="?{{ query }}&amp;p={{ events.next_page_number }}">Starsze</a>{% endif %}</p>{% endif %}
+    </div></div>
+</div>
+{% endblock %}

@@ -46,6 +46,12 @@
                 i adres IP.
             </p>
 
+            <h3>Konto ucznia</h3>
+            <p>
+                Konto jest opcjonalne i zakłada je nauczyciel. Szczegóły są w
+                <a href="{% url 'students:data_notice' %}">informacji o danych ucznia</a>.
+            </p>
+
             <h3>Logi serwera</h3>
             <p>
                 Serwer zapisuje adres IP, datę i godzinę, adres otwartej strony, stronę, z której nastąpiło przejście,
@@ -109,7 +115,7 @@
             <p>Używamy tylko cookies niezbędnych do działania funkcji, z których korzystasz:</p>
             <ul>
                 <li><code>csrftoken</code>: chroni formularze (kontakt, quizy, sprawdziany) przed wysłaniem ich przez obcą stronę. Pojawia się na stronach z formularzem, także na stronie głównej. Ważny rok.</li>
-                <li><code>sessionid</code>: pamięta dostęp do sprawdzianu po podaniu hasła i logowanie administratora. Ważny do 14 dni.</li>
+                <li><code>__Host-sessionid</code>: pamięta dostęp do sprawdzianu po podaniu hasła oraz logowanie ucznia i administratora. Ważny do 14 dni, a po zalogowaniu ucznia do zamknięcia przeglądarki.</li>
                 <li><code>messages</code>: przekazuje komunikat, np. „Raport został oddany”, na następną stronę. Znika po wyświetleniu.</li>
             </ul>
             <p>Nie używamy cookies do reklam ani śledzenia.</p>

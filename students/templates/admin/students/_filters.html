@@ -1,0 +1,6 @@
+<form method="get" class="d-flex flex-wrap align-items-end mb-3" style="gap: 12px">
+    {% for field in form %}<div><label class="mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>{% endfor %}
+    <button class="btn btn-primary">Filtruj</button>
+    <button class="btn btn-secondary" name="csv" value="1">Eksport CSV</button>
+    <a class="btn btn-link" href="{{ request.path }}">Wyczyść</a>
+</form>
