@@ -1,8 +1,10 @@
 """Tworzenie kont, hasła startowe i trwałe usuwanie."""
 import re
 import secrets
+from concurrent.futures import ThreadPoolExecutor
 
 from django.contrib.auth import get_user_model
+from django.contrib.auth.hashers import make_password
 from django.db import transaction
 
 from .models import Student
@@ -57,6 +59,13 @@ def new_password():
     return "".join(secrets.choice(PASSWORD_ALPHABET) for _ in range(PASSWORD_LENGTH))
 
 
+def new_passwords(count):
+    """[(hasło, hash)]. Hash trwa ok. pół sekundy i zwalnia GIL, więc wątki skracają czekanie przy całej klasie."""
+    passwords = [new_password() for _ in range(count)]
+    with ThreadPoolExecutor(4) as pool:
+        return list(zip(passwords, pool.map(make_password, passwords)))
+
+
 def new_login():
     users = get_user_model().objects
     for attempt in range(200):
@@ -71,9 +80,8 @@ def new_login():
 def create_students(school_class, rows):
     """Zwraca [(uczeń, hasło startowe)]. Hasła nie są nigdzie zapisywane, w bazie zostaje tylko hash."""
     created = []
-    for initials, number in rows:
-        password = new_password()
-        user = get_user_model().objects.create_user(new_login(), password=password)
+    for (initials, number), (password, hashed) in zip(rows, new_passwords(len(rows))):
+        user = get_user_model().objects.create(username=new_login(), password=hashed)
         created.append((Student.objects.create(
             user=user, school_class=school_class, initials=initials, number=number), password))
     return created
@@ -83,9 +91,9 @@ def create_students(school_class, rows):
 def reset_passwords(students):
     """Nowe hasła startowe. Zmiana hasha unieważnia też wszystkie otwarte sesje ucznia."""
     result = []
-    for student in students:
-        password = new_password()
-        student.user.set_password(password)
+    students = list(students)
+    for student, (password, hashed) in zip(students, new_passwords(len(students))):
+        student.user.password = hashed
         student.user.save(update_fields=["password"])
         student.must_change_password = True
         student.save(update_fields=["must_change_password"])

@@ -9,6 +9,7 @@ from .models import ProgressEvent, SchoolClass
 from .tools import NAMES, catalog, origins, task_label, tool_name
 
 DONE = Q(status=ProgressEvent.Status.COMPLETED)
+LIVE = Q(imported=False)  # przy wynikach dołączonych z przeglądarki nie znamy liczby podejść
 
 
 def date_field(label):
@@ -74,8 +75,8 @@ def task_rows(form):
     rows = []
     for r in form.apply(ProgressEvent.objects.all()).order_by().values("tool", "task_id").annotate(
             tried=Count("student", distinct=True), done=Count("student", filter=DONE, distinct=True),
-            events=Count("pk", filter=Q(imported=False))):
+            events=Count("pk", filter=LIVE), active=Count("student", filter=LIVE, distinct=True)):
         rows.append({"tool": tool_name(r["tool"]), "task_id": r["task_id"], "label": task_label(r["tool"], r["task_id"]),
                      "tried": r["tried"], "done": r["done"], "percent": percent(r["done"], r["tried"]),
-                     "per_student": round(r["events"] / r["tried"], 1)})
-    return sorted(rows, key=lambda r: (r["percent"], -r["per_student"], r["tool"], r["task_id"]))
+                     "per_student": round(r["events"] / r["active"], 1) if r["active"] else None})
+    return sorted(rows, key=lambda r: (r["percent"], -(r["per_student"] or 0), r["tool"], r["task_id"]))

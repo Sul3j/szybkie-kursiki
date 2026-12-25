@@ -8,7 +8,7 @@
     {% else %}<p>Loginy, hasła i wyniki zostaną bez zmian.</p>{% endif %}
     <p>Klasa {{ school_class }}, liczba uczniów: <strong>{{ students|length }}</strong>:
         {% for s in students %}{{ s.initials }} {{ s.number }} ({{ s.user.username }}){% if not forloop.last %}, {% endif %}{% endfor %}</p>
-    <form method="post">
+    <form method="post" onsubmit="const b = this.querySelector('button'); setTimeout(() => { b.disabled = true; b.textContent = 'Chwileczkę…' })">
         {% csrf_token %}
         <input type="hidden" name="akcja" value="{{ action }}"><input type="hidden" name="potwierdzam" value="tak">
         {% for s in students %}<input type="hidden" name="uczen" value="{{ s.pk }}">{% endfor %}

@@ -113,6 +113,7 @@ export class Account {
   leave() {
     clearAccounts()
     clearTimeout(this.retry)
+    this.takeCarry() // wrócił bez zalogowania: edytor gościa i tak ma swoją treść
     this.update({ status: 'guest', login: null, tasks: {}, pending: 0, offer: [] })
   }
 
@@ -247,18 +248,20 @@ p { margin: 0 0 14px; }
 /** <sk-konto>: wstaw w nagłówku i wywołaj element.connect(account, () => zawartość edytora). */
 export class AccountElement extends (globalThis.HTMLElement ?? class {}) {
   connect(account, getCarry = () => null) {
-    if (this.account) return
+    if (!this.shadowRoot) {
+      const root = this.attachShadow({ mode: 'open' })
+      root.innerHTML = `<style>${STYLE}</style><span part="bar"></span><dialog aria-labelledby="t"></dialog>`
+      this.bar = root.querySelector('span')
+      this.dialog = root.querySelector('dialog')
+    }
     this.account = account
-    const root = this.attachShadow({ mode: 'open' })
-    root.innerHTML = `<style>${STYLE}</style><span part="bar"></span><dialog aria-labelledby="t"></dialog>`
-    this.bar = root.querySelector('span')
-    this.dialog = root.querySelector('dialog')
     this.getCarry = getCarry
+    this.disconnect()
     this.unsubscribe = account.subscribe(() => this.render())
     this.render()
   }
 
-  disconnect() { this.unsubscribe?.() }
+  disconnect() { this.unsubscribe?.(); this.unsubscribe = null }
 
   render() {
     const { status, login, pending, offer } = this.account.state
