@@ -1,7 +1,10 @@
 #!/bin/sh
-# Kopiuje moduł konta do narzędzia z Vite: ./kopiuj.sh ~/sql-playground
+# Kopiuje moduł konta do narzędzia: ./kopiuj.sh ~/sql-playground
 set -eu
 src=$(dirname "$0")
-mkdir -p "$1/src/konto" "$1/public"
-cp "$src/sk-konto.js" "$1/src/konto/sk-konto.js"
-cp "$src/sk-wyloguj.html" "$1/public/sk-wyloguj.html"
+if [ -d "$1/src" ]; then js="$1/src/konto" html="$1/public"   # Vite
+else js="$1/js/konto" html="$1"                               # bez buildu (byte-war)
+fi
+mkdir -p "$js" "$html"
+cp "$src/sk-konto.js" "$js/sk-konto.js"
+cp "$src/sk-wyloguj.html" "$html/sk-wyloguj.html"
