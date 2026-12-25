@@ -187,7 +187,8 @@ OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 STUDENT_TOOL_ORIGINS = dict(
     pair.split("=", 1) for pair in
     (os.getenv("STUDENT_TOOL_ORIGINS") or "sql-playground=https://sql-playground.szybkie-kursiki.pl,"
-     "algorithm-lab=https://algorithm-lab.szybkie-kursiki.pl").split(",")
+     "algorithm-lab=https://algorithm-lab.szybkie-kursiki.pl,"
+     "web-dev-academy=https://web-dev-academy.szybkie-kursiki.pl").split(",")
 )
 STUDENT_IDLE_SECONDS = 2 * 3600
 STUDENT_EVENTS_PER_DAY = 3000  # na ucznia
