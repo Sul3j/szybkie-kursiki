@@ -191,7 +191,8 @@ STUDENT_TOOL_ORIGINS = dict(
      "web-dev-academy=https://web-dev-academy.szybkie-kursiki.pl,"
      "net-lab=https://net-lab.szybkie-kursiki.pl,"
      "byte-war=https://byte-war.szybkie-kursiki.pl,"
-     "code-lab=https://code-lab.szybkie-kursiki.pl").split(",")
+     "code-lab=https://code-lab.szybkie-kursiki.pl,"
+     "web-academy=https://web-academy.szybkie-kursiki.pl").split(",")
 )
 STUDENT_IDLE_SECONDS = 2 * 3600
 STUDENT_EVENTS_PER_DAY = 3000  # na ucznia
