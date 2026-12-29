@@ -93,6 +93,14 @@ SECTIONS = {
         ('historia-i-cofanie-zmian-w-git', 'Historia i narzędzia'),
         ('github-wspolpraca', 'Współpraca'),
     ],
+    'inf-02': [
+        ('egzamin-inf-02', 'Egzamin'),
+        ('podzespoly-i-montaz-komputera', 'Sprzęt i kosztorys'),
+        ('okablowanie-sieciowe', 'Okablowanie i adresacja'),
+        ('przelacznik-i-siec-lan', 'Urządzenia i usługi sieciowe'),
+        ('windows-stacja-robocza', 'Windows i Linux'),
+        ('powtorka-czesc-pisemna', 'Powtórka i próbny egzamin'),
+    ],
 }
 
 

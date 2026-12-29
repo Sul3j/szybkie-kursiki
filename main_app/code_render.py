@@ -32,7 +32,7 @@ LABELS = {
     'javascript': 'JavaScript', 'typescript': 'TypeScript', 'html': 'HTML', 'css': 'CSS', 'php': 'PHP',
     'shell': 'Terminal', 'bash': 'Terminal', 'powershell': 'PowerShell', 'json': 'JSON', 'xml': 'XML',
     'yaml': 'YAML', 'java': 'Java', 'markdown': 'Markdown', 'dockerfile': 'Dockerfile', 'ini': 'Konfiguracja',
-    'plaintext': 'Tekst', 'text': 'Tekst', 'csv': 'CSV', 'diff': 'Diff', 'django': 'Szablon Django', '': 'Kod',
+    'plaintext': 'Tekst', 'text': 'Tekst', 'csv': 'CSV', 'diff': 'Diff', 'django': 'Szablon Django', 'batch': 'CMD', 'bat': 'CMD', 'nginx': 'Konfiguracja', '': 'Kod',
 }
 CACHE_TIMEOUT = 24 * 3600
 

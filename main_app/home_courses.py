@@ -19,8 +19,8 @@ GROUPS = [
     {
         'title': 'Egzamin i matura',
         'icon': 'fas fa-graduation-cap',
-        'text': 'Zadania w stylu arkuszy egzaminu zawodowego INF.03 i algorytmy wymagane na maturze z informatyki.',
-        'slugs': ['inf-03', 'algorytmika'],
+        'text': 'Zadania w stylu arkuszy egzaminów zawodowych INF.02 i INF.03 oraz algorytmy wymagane na maturze z informatyki.',
+        'slugs': ['inf-02', 'inf-03', 'algorytmika'],
     },
     {
         'title': 'Bazy danych i narzędzia',

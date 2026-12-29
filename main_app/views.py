@@ -90,7 +90,7 @@ def courses(request):
         'courses': active_courses,
         'tags': all_tags,
         'page_title': seo.page_title('Kursy programowania i IT online za darmo'),
-        'page_description': 'Lista darmowych kursów: Python, C++, C#, HTML, CSS, JavaScript, PHP, SQL, Git, Docker, Linux oraz przygotowanie do INF.03 i matury z informatyki.',
+        'page_description': 'Lista darmowych kursów: Python, C++, C#, HTML, CSS, JavaScript, PHP, SQL, Git, Docker, Linux oraz przygotowanie do INF.02, INF.03 i matury z informatyki.',
         'json_ld': seo.catalog_ld([c for c in active_courses if c.lesson_count],
                                   crumbs(('Kursy', reverse('courses')))),
     })

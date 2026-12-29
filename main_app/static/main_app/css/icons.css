@@ -10,6 +10,7 @@
 .fa-spin{animation:fa-spin 2s linear infinite}
 .fa-1:before{content:"\31"}
 .fa-2:before{content:"\32"}
+.fa-address-book:before{content:"\f2b9"}
 .fa-align-left:before{content:"\f036"}
 .fa-anchor:before{content:"\f13d"}
 .fa-arrow-down:before{content:"\f063"}
@@ -71,6 +72,7 @@
 .fa-circle-notch:before{content:"\f1ce"}
 .fa-circle-play:before{content:"\f144"}
 .fa-circle-question:before{content:"\f059"}
+.fa-circle-xmark:before,.fa-times-circle:before{content:"\f057"}
 .fa-clock:before{content:"\f017"}
 .fa-clock-rotate-left:before{content:"\f1da"}
 .fa-closed-captioning:before{content:"\f20a"}
@@ -105,6 +107,7 @@
 .fa-ellipsis:before,.fa-ellipsis-h:before{content:"\f141"}
 .fa-envelope:before{content:"\f0e0"}
 .fa-equals:before{content:"\3d"}
+.fa-ethernet:before{content:"\f796"}
 .fa-exclamation-triangle:before,.fa-triangle-exclamation:before{content:"\f071"}
 .fa-expand:before{content:"\f065"}
 .fa-external-link-alt:before{content:"\f35d"}
@@ -130,6 +133,7 @@
 .fa-flag-checkered:before{content:"\f11e"}
 .fa-flask:before{content:"\f0c3"}
 .fa-floppy-disk:before{content:"\f0c7"}
+.fa-folder:before{content:"\f07b"}
 .fa-folder-closed:before{content:"\e185"}
 .fa-folder-open:before{content:"\f07c"}
 .fa-folder-tree:before{content:"\f802"}
@@ -139,6 +143,7 @@
 .fa-gauge-high:before{content:"\f625"}
 .fa-gear:before{content:"\f013"}
 .fa-gears:before{content:"\f085"}
+.fa-gift:before{content:"\f06b"}
 .fa-git-alt:before{content:"\f841"}
 .fa-github:before{content:"\f09b"}
 .fa-globe:before{content:"\f0ac"}
@@ -176,6 +181,7 @@
 .fa-list-ol:before{content:"\f0cb"}
 .fa-location-dot:before{content:"\f3c5"}
 .fa-lock:before{content:"\f023"}
+.fa-lock-open:before{content:"\f3c1"}
 .fa-magnifying-glass:before,.fa-search:before{content:"\f002"}
 .fa-map-pin:before{content:"\f276"}
 .fa-microchip:before{content:"\f2db"}
@@ -227,6 +233,7 @@
 .fa-server:before{content:"\f233"}
 .fa-shapes:before{content:"\f61f"}
 .fa-share:before{content:"\f064"}
+.fa-share-nodes:before{content:"\f1e0"}
 .fa-shield-halved:before{content:"\f3ed"}
 .fa-ship:before{content:"\f21a"}
 .fa-shoe-prints:before{content:"\f54b"}
@@ -253,7 +260,6 @@
 .fa-thumbs-down:before{content:"\f165"}
 .fa-thumbs-up:before{content:"\f164"}
 .fa-thumbtack:before{content:"\f08d"}
-.fa-times-circle:before{content:"\f057"}
 .fa-toggle-on:before{content:"\f205"}
 .fa-trash:before{content:"\f1f8"}
 .fa-trash-can:before{content:"\f2ed"}
@@ -269,6 +275,7 @@
 .fa-user-shield:before{content:"\f505"}
 .fa-user-tag:before{content:"\f507"}
 .fa-users:before{content:"\f0c0"}
+.fa-virus:before{content:"\e074"}
 .fa-volume-high:before{content:"\f028"}
 .fa-wand-magic:before{content:"\f0d0"}
 .fa-wand-magic-sparkles:before{content:"\e2ca"}

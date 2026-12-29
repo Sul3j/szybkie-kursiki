@@ -30,6 +30,7 @@ COURSE_SEO = {
     'programowanie-obiektowe-python': ('Programowanie obiektowe w Pythonie: kurs', 'Kurs OOP w Pythonie'),
     'docker': ('Kurs Docker od podstaw: obrazy, sieci, Compose', 'Kurs Docker'),
     'git-i-github': ('Kurs Git i GitHub od podstaw za darmo', 'Kurs Git'),
+    'inf-02': ('Egzamin INF.02: kurs, sieci i próbne arkusze', 'INF.02'),
     'inf-03': ('Egzamin INF.03: kurs i zadania z arkuszy', 'INF.03'),
     'linux': ('Kurs Linux: terminal od podstaw', 'Kurs Linux'),
     'algorytmika': ('Matura z informatyki: algorytmy w Pythonie i C++', 'Matura z informatyki'),

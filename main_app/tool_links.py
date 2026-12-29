@@ -8,7 +8,8 @@ LINKS[slug kursu][slug lekcji] = lista (narzędzie, ścieżka po adresie narzęd
   algorithm-lab    #/zadanie/<id zadania>, #/sciezka            (src/App.jsx: linkFromHash)
   sql-playground   #/zadania/<temat>, #/przyklady/<id grupy>   (src/components/CheatSheet.jsx)
   inf03            #/arkusze, #/sql, #/pisemny, #/analiza, #/arkusz/<id arkusza>   (js/app.js: TRASY)
-  schema-lab, byte-war, net-lab – bez adresów tematów (link do strony głównej).
+  net-lab          #/lekcja/l1…l9, #/zadanie/t1…t8, #/arkusz/a1…a10, #/zadania, #/modul/<id modułu>   (src/link.ts)
+  schema-lab, byte-war – bez adresów tematów (link do strony głównej).
 Po zmianie id tematu w narzędziu popraw ten plik. Kolejność tematów w narzędziach jest dopasowana do kolejności lekcji.
 """
 
@@ -144,8 +145,29 @@ def game(mission):
     return [('byte-war', '', f'Misja „{mission}”')]
 
 
-def net(label):
-    return [('net-lab', '', label)]
+NET = {
+    'l1': 'Lekcja „Pierwsze kroki”', 'l2': 'Lekcja „Okablowanie”', 'l3': 'Lekcja „Adresacja IPv4 i ping”', 'l4': 'Lekcja „Diagnostyka i tablica MAC”',
+    'l5': 'Lekcja „Usługi serwera: DHCP, DNS, HTTP”', 'l6': 'Lekcja „Sieci wirtualne VLAN”', 'l7': 'Lekcja „Routing między sieciami”',
+    'l8': 'Lekcja „Wi-Fi, NAT i dostęp do Internetu”', 'l9': 'Lekcja „Projekty i tryb egzaminu”',
+    't1': 'Zadanie 1: LAN z przełącznikiem', 't2': 'Zadanie 2: dwa komputery bezpośrednio', 't3': 'Zadanie 3: serwer DHCP, DNS i HTTP',
+    't4': 'Zadanie 4: VLAN-y', 't5': 'Zadanie 5: Router-on-a-Stick', 't6': 'Zadanie 6: Wi-Fi i Internet', 't7': 'Zadanie 7: ruter SOHO',
+    't8': 'Zadanie 8: serwer i drukarka',
+    'a1': 'Arkusz A1: VLAN, DNS i WWW', 'a2': 'Arkusz A2: DHCP na serwerze', 'a3': 'Arkusz A3: Wi-Fi i laptop', 'a4': 'Arkusz A4: przekierowanie portów',
+    'a5': 'Arkusz A5: adresacja /28', 'a6': 'Arkusz A6: VLAN 10 i 20', 'a7': 'Arkusz A7: dobór kabli', 'a9': 'Arkusz A9: VLAN i Wi-Fi', 'a10': 'Arkusz A10: pełny egzamin',
+    'zadania': 'Panel zadań: „Znajdź błąd”',
+    'cabling': 'Moduł „Okablowanie”', 'addressing': 'Moduł „Adresacja”', 'winserver': 'Moduł „Windows Server”', 'linux': 'Moduł „Terminal Linux”',
+    'scripts': 'Moduł „Skrypty bash i .cmd”', 'hardware': 'Moduł „Identyfikacja podzespołów”', 'assembly': 'Moduł „Montaż komputera”', 'cost': 'Moduł „Kosztorys”',
+}
+
+
+def net(*ids, label=None):
+    def path(i):
+        if i == 'zadania':
+            return '#/zadania'
+        if i[1:].isdigit():
+            return f"#/{ {'l': 'lekcja', 't': 'zadanie', 'a': 'arkusz'}[i[0]]}/{i}"
+        return f'#/modul/{i}'
+    return [('net-lab', path(i), label or NET[i]) for i in ids]
 
 
 EX_SHEETS = [('inf03', '#/arkusze', 'Arkusze praktyczne INF.03')]
@@ -375,14 +397,38 @@ LINKS = {
         'php-najtrudniejsze-zadania-egzaminacyjne': EX_SHEETS,
     },
     'linux': {
-        'terminal-twoje-glowne-narzedzie': net('Moduł „Terminal Linux”'),
-        'architektura-i-uprawnienia': net('Moduł „Terminal Linux”: użytkownicy i uprawnienia'),
-        'sieci-i-praca-zdalna': net('Moduł „Terminal Linux”: konfiguracja sieci') + net('Symulator sieci'),
-        'automatyzacja-bash-scripting': net('Moduł „Skrypty bash i .cmd”'),
+        'terminal-twoje-glowne-narzedzie': net('linux'),
+        'architektura-i-uprawnienia': net('linux', label='Moduł „Terminal Linux”: użytkownicy i uprawnienia'),
+        'sieci-i-praca-zdalna': net('linux', label='Moduł „Terminal Linux”: konfiguracja sieci') + net('l1'),
+        'automatyzacja-bash-scripting': net('scripts'),
     },
     'podstawy-informatyki': {
-        'elementy-i-funkcje-systemu-komputerowego': net('Moduł „Montaż komputera”'),
-        'parametry-urzadzen-techniki-komputerowej': net('Moduł „Identyfikacja podzespołów”'),
+        'elementy-i-funkcje-systemu-komputerowego': net('assembly'),
+        'parametry-urzadzen-techniki-komputerowej': net('hardware'),
+    },
+    'inf-02': {
+        'egzamin-inf-02': net('l1'),
+        'podzespoly-i-montaz-komputera': net('assembly'),
+        'identyfikacja-podzespolow': net('hardware'),
+        'kosztorys-w-arkuszu': net('cost'),
+        'okablowanie-sieciowe': net('cabling', 'l2'),
+        'adresacja-ipv4': net('l3', 'addressing'),
+        'podzial-na-podsieci': net('addressing', 'a5'),
+        'przelacznik-i-siec-lan': net('t1', 't2', 'l4'),
+        'ruter-wan-lan-nat': net('t7', 'a4'),
+        'siec-wi-fi': net('l8', 't6', 'a3'),
+        'vlan-i-trunk': net('l6', 't4', 'a1', 'a6'),
+        'routing': net('l7', 't5'),
+        'dhcp-dns-www': net('l5', 't3', 'a2'),
+        'drukarka-sieciowa': net('t8'),
+        'diagnostyka-sieci': net('zadania', 'l4'),
+        'windows-stacja-robocza': net('scripts'),
+        'windows-server-active-directory': net('winserver'),
+        'windows-server-udzialy-gpo': net('winserver'),
+        'linux-serwer': net('linux'),
+        'skrypty-bash-cmd': net('scripts'),
+        'powtorka-czesc-pisemna': net('assembly', 'hardware', 'addressing'),
+        'probny-arkusz': net('l9', 'a9', 'a10'),
     },
 }
 
