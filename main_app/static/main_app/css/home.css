@@ -322,3 +322,7 @@
     .vscode-statusbar-right .vscode-statusbar-item:first-child, .vscode-statusbar-right .vscode-statusbar-item:last-child { display: none; }
 }
 @media (min-width: 561px) { .hero .vscode-explorer { width: 150px; min-width: 0; flex: none; } .hero .vscode-sidebar { width: 40px; flex: none; } .hero .vscode-code { padding-inline: 8px; } }
+
+/* Formularz kontaktowy: nagłówek nad formularzem, całość na środku */
+.contact-center { max-width: 760px; }
+.contact-center .section-head { flex-direction: column; align-items: center; margin-bottom: 28px; text-align: center; }
