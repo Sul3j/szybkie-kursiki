@@ -311,7 +311,20 @@
     </div>
 </section>
 
-<section id="about" class="section section--alt">
+<section id="kontakt" class="section section--alt">
+    <div class="container contact-center">
+        <div class="section-head">
+            <span class="section-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
+            <div>
+                <h2 class="section-title">Napisz do nas</h2>
+                <p class="section-lead">Widzisz błąd, masz pytanie albo pomysł? Nie musisz podawać imienia ani adresu e-mail.</p>
+            </div>
+        </div>
+        {% include 'contact/_form.html' with form=contact_form retention_months=contact_retention_months %}
+    </div>
+</section>
+
+<section id="about" class="section">
     <div class="container">
         <div class="about-card card">
             <img src="{% static 'main_app/images/szymon-sulejczak.webp' %}" alt="Szymon Sulejczak" width="150" height="150" loading="lazy">
@@ -325,19 +338,6 @@
                 </div>
             </div>
         </div>
-    </div>
-</section>
-
-<section id="kontakt" class="section">
-    <div class="container contact-center">
-        <div class="section-head">
-            <span class="section-icon"><i class="fas fa-paper-plane" aria-hidden="true"></i></span>
-            <div>
-                <h2 class="section-title">Napisz do nas</h2>
-                <p class="section-lead">Widzisz błąd, masz pytanie albo pomysł? Nie musisz podawać imienia ani adresu e-mail.</p>
-            </div>
-        </div>
-        {% include 'contact/_form.html' with form=contact_form retention_months=contact_retention_months %}
     </div>
 </section>
 {% endblock %}
