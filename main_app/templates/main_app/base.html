@@ -75,7 +75,7 @@
                         <img src="{% static 'main_app/images/logo.svg' %}" alt="" width="36" height="36" loading="lazy">
                         <span class="logo-main">Szybkie<span>Kursiki</span></span>
                     </a>
-                    <p class="site-footer-tagline">Darmowe kursy, zadania i narzędzia do nauki programowania oraz przygotowań do egzaminów INF.03 i INF.04.</p>
+                    <p class="site-footer-tagline">Darmowe kursy, zadania i narzędzia do nauki programowania oraz przygotowań do egzaminów INF.02, INF.03 i INF.04.</p>
                 </div>
                 <nav aria-labelledby="stopka-kursy">
                     <h2 class="site-footer-heading" id="stopka-kursy">Popularne kursy</h2>
@@ -84,6 +84,7 @@
                         <li><a href="{% url 'course_detail' 'kurs-html' %}">Kurs HTML</a></li>
                         <li><a href="{% url 'course_detail' 'kurs-javascript' %}">Kurs JavaScript</a></li>
                         <li><a href="{% url 'course_detail' 'bazy-danych' %}">Kurs SQL</a></li>
+                        <li><a href="{% url 'course_detail' 'inf-02' %}">Egzamin INF.02</a></li>
                         <li><a href="{% url 'course_detail' 'inf-03' %}">Egzamin INF.03</a></li>
                         <li><a href="{% url 'course_detail' 'algorytmika' %}">Matura z informatyki</a></li>
                     </ul>

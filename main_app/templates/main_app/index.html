@@ -143,7 +143,7 @@
         <ul class="trust-list">
             <li><i class="fas fa-check" aria-hidden="true"></i>W całości za darmo</li>
             <li><i class="fas fa-check" aria-hidden="true"></i>{% if student_accounts %}Konto jest opcjonalne{% else %}Bez zakładania konta{% endif %}</li>
-            <li><i class="fas fa-check" aria-hidden="true"></i>Pod egzaminy INF.03 i INF.04</li>
+            <li><i class="fas fa-check" aria-hidden="true"></i>Pod egzaminy INF.02, INF.03 i INF.04</li>
             <li><i class="fas fa-check" aria-hidden="true"></i>Bez instalowania programów</li>
         </ul>
     </div>
@@ -292,6 +292,10 @@
                 <p>Jeśli nigdy nie programowałeś lub nie programowałaś, zacznij od <a href="{% url 'course_detail' 'podstawy-python' %}">Pythona</a>, bo ma najprostszą składnię. Jeśli chcesz tworzyć strony, idź kolejno przez <a href="{% url 'course_detail' 'kurs-html' %}">HTML</a>, <a href="{% url 'course_detail' 'kurs-css' %}">CSS</a> i <a href="{% url 'course_detail' 'kurs-javascript' %}">JavaScript</a>.</p>
             </details>
             <details>
+                <summary>Jak przygotować się do egzaminu INF.02?</summary>
+                <p>Zacznij od <a href="{% url 'course_detail' 'inf-02' %}">kursu INF.02</a>, który prowadzi przez wszystkie części arkusza. Sieci, Windows Server i Linux ćwiczysz w symulatorze <a href="https://net-lab.szybkie-kursiki.pl/">NetLab</a>, a na końcu rozwiązujesz próbne arkusze.</p>
+            </details>
+            <details>
                 <summary>Jak przygotować się do egzaminu INF.03?</summary>
                 <p>Najpierw opanuj HTML, CSS, SQL, JavaScript i PHP, potem przerób <a href="{% url 'course_detail' 'inf-03' %}">kurs INF.03</a>, który opiera się na zadaniach z arkuszy. Zapytania przećwiczysz w <a href="https://sql-playground.szybkie-kursiki.pl/">SQL Playground</a>.</p>
             </details>
@@ -330,7 +334,7 @@
             <img src="{% static 'main_app/images/szymon-sulejczak.webp' %}" alt="Szymon Sulejczak" width="150" height="150" loading="lazy">
             <div>
                 <h2>Szymon Sulejczak, autor kursów</h2>
-                <p>Tworzę Szybkie Kursiki jako praktyczne wsparcie w nauce programowania i przygotowaniach do egzaminów INF.03 i INF.04. Lekcje, zadania i narzędzia powstają na podstawie zajęć z uczniami, więc skupiają się na tym, co naprawdę trzeba umieć.</p>
+                <p>Tworzę Szybkie Kursiki jako praktyczne wsparcie w nauce programowania i przygotowaniach do egzaminów INF.02, INF.03 i INF.04. Lekcje, zadania i narzędzia powstają na podstawie zajęć z uczniami, więc skupiają się na tym, co naprawdę trzeba umieć.</p>
                 <div class="about-links">
                     <a href="https://szymonsulejczak.com/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i>szymonsulejczak.com</a>
                     <a href="https://www.youtube.com/@szybkiekursikipl" target="_blank" rel="noopener"><i class="fab fa-youtube" aria-hidden="true"></i>YouTube</a>
