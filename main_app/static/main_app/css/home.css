@@ -323,6 +323,14 @@
 }
 @media (min-width: 561px) { .hero .vscode-explorer { width: 150px; min-width: 0; flex: none; } .hero .vscode-sidebar { width: 40px; flex: none; } .hero .vscode-code { padding-inline: 8px; } }
 
-/* Formularz kontaktowy: nagłówek nad formularzem, całość na środku */
-.contact-center { max-width: 760px; }
-.contact-center .section-head { flex-direction: column; align-items: center; margin-bottom: 28px; text-align: center; }
+/* Formularz kontaktowy: nagłówek na środku, karta na szerokość pozostałych sekcji */
+.contact-center .section-head { flex-direction: column; align-items: center; margin: 0 auto 28px; text-align: center; }
+@media (min-width: 900px) {
+    .contact-center .contact-form { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0 40px; padding: 36px; }
+    .contact-center .contact-alert, .contact-center .contact-lesson { grid-column: 1 / -1; }
+    .contact-center .contact-main { display: flex; flex-direction: column; }
+    .contact-center .contact-main > .contact-field:last-child { flex: 1; display: flex; flex-direction: column; margin-bottom: 0; }
+    .contact-center .contact-main textarea { flex: 1; }
+    .contact-center .contact-side { display: flex; flex-direction: column; padding-left: 40px; border-left: 1px solid var(--border-color); }
+    .contact-center .contact-send { margin-top: auto; }
+}

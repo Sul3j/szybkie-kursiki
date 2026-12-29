@@ -15,6 +15,7 @@
     </div>
     {% endif %}
 
+    <div class="contact-main">
     <fieldset class="contact-field contact-topics" role="radiogroup" aria-required="true"{% if form.topic.errors %} aria-invalid="true" aria-describedby="id_topic_error"{% endif %}>
         <legend>{{ form.topic.label }}</legend>
         <div class="contact-topic-list">
@@ -28,6 +29,9 @@
         {% if form.topic.errors %}<p class="contact-error" id="id_topic_error">{{ form.topic.errors.0 }}</p>{% endif %}
     </fieldset>
     {% include 'contact/_field.html' with field=form.body %}
+    </div>
+
+    <div class="contact-side">
     {% include 'contact/_field.html' with field=form.email %}
 
     <div class="contact-trap" aria-hidden="true">
@@ -50,5 +54,6 @@
     </div>
 
     <button type="submit" class="btn btn-primary btn-lg contact-send"><i class="fas fa-paper-plane" aria-hidden="true"></i>Wyślij wiadomość</button>
+    </div>
 </form>
 <script src="{% static 'contact/js/contact.js' %}" defer></script>
