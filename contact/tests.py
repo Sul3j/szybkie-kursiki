@@ -125,7 +125,7 @@ class LessonPathTests(Base):
         self.assertContains(self.client.get(path), "/kontakt/?strona=" + path)
         response = self.client.get(self.url, {"strona": path})
         self.assertContains(response, "Pętle (Kurs Test)")
-        self.assertContains(response, '<option value="blad" selected>')
+        self.assertContains(response, 'value="blad" id="id_topic_0" checked')
         self.client.post(self.url, self.data(strona=path))
         self.assertEqual(ContactMessage.objects.get().page_path, path)
 

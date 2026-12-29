@@ -11,13 +11,12 @@ class BodyField(forms.CharField):
 
 class ContactForm(forms.ModelForm):
     topic = forms.ChoiceField(
-        label="Temat", choices=[("", "Wybierz temat"), *ContactMessage.Topic.choices],
-        error_messages={"required": "Wybierz temat z listy.", "invalid_choice": "Wybierz temat z listy."},
+        label="Czego dotyczy wiadomość?", choices=ContactMessage.Topic.choices, widget=forms.RadioSelect,
+        error_messages={"required": "Wybierz temat wiadomości.", "invalid_choice": "Wybierz temat wiadomości."},
     )
     body = BodyField(
         label="Treść", max_length=BODY_MAX_LENGTH, widget=forms.Textarea(attrs={"rows": 8}),
-        help_text=f"Najwyżej {BODY_MAX_LENGTH} znaków. Nie podawaj danych wrażliwych (np. o zdrowiu), haseł "
-                  "ani danych innych osób.",
+        help_text="Nie podawaj danych wrażliwych (np. o zdrowiu), haseł ani danych innych osób.",
         error_messages={
             "required": "Napisz treść wiadomości.",
             "max_length": "Wiadomość jest za długa: ma %(show_value)d znaków, a może mieć najwyżej %(limit_value)d.",
@@ -40,12 +39,14 @@ class ContactForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, use_required_attribute=False, **kwargs)
-        for name in ("topic", "body", "email"):
+        for name in ("body", "email"):  # atrybuty tematu są na grupie przycisków w _form.html
             field = self.fields[name]
             attrs = field.widget.attrs
             if field.required:
                 attrs["aria-required"] = "true"
             described = [f"id_{name}_help"] if field.help_text else []
+            if name == "body":
+                described.append("id_body_count")
             if self.is_bound and self.errors.get(name):
                 attrs["aria-invalid"] = "true"
                 described.insert(0, f"id_{name}_error")
