@@ -46,6 +46,7 @@ services:
       CONTACT_NOTIFY_EMAIL: ${CONTACT_NOTIFY_EMAIL:-kontakt@szybkie-kursiki.pl}
       CONTACT_PROVIDER_ADDRESS: ${CONTACT_PROVIDER_ADDRESS:-}
       ADMIN_2FA_REQUIRED: ${ADMIN_2FA_REQUIRED:-0}
+      STUDENT_ACCOUNTS_ENABLED: ${STUDENT_ACCOUNTS_ENABLED:-0}
     volumes:
       - kursiki_static_volume:/app/staticfiles
       - kursiki_media_volume:/app/media

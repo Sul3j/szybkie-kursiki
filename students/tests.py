@@ -24,6 +24,7 @@ NEW = "Zielony-Rower-7"
 
 
 @override_settings(STORAGES=STORAGES, SECURE_SSL_REDIRECT=False, DEBUG=False, ADMIN_2FA_REQUIRED=False,
+                   STUDENT_ACCOUNTS_ENABLED=True,
                    PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"],
                    STUDENT_TOOL_ORIGINS={"sql-playground": SQL, "code-lab": CODE})
 class Base(TestCase):
@@ -186,6 +187,28 @@ class ThrottleTests(Base):
         text = str(list(LoginFailure.objects.values()))
         self.assertNotIn(self.ann.user.username, text)
         self.assertNotIn("203.0.113.5", text)
+
+
+class DisabledTests(Base):
+    """STUDENT_ACCOUNTS_ENABLED=0: uczniowie nie widzą kont, dane i panel zostają."""
+    def test_hidden(self):
+        client = self.signed_in(self.ann, self.ann_pw)
+        self.assertContains(self.client.get("/polityka-prywatnosci/"), "/konto/")
+        with override_settings(STUDENT_ACCOUNTS_ENABLED=False):
+            for path in ("", "logowanie/", "haslo/", "wylogowano/", "dane/"):
+                self.assertEqual(client.get(f"/konto/{path}").status_code, 404, path)
+            self.assertEqual(self.sign_in(self.ann, self.ann_pw, Client()).status_code, 404)
+            for path in ("/", "/polityka-prywatnosci/"):
+                response = self.client.get(path)
+                self.assertNotContains(response, "/konto/")
+                self.assertNotContains(response, "ucznia i")
+            response = self.get(client, "me")
+            self.assertEqual((response.status_code, response.json()), (200, {"accounts": False}))
+            self.assertEqual(response["Access-Control-Allow-Origin"], SQL)
+            self.assertEqual(self.get(client, "progress").status_code, 503)
+            self.assertEqual(self.send(client, self.ann.user.username, self.event()).status_code, 503)
+        self.assertEqual(Student.objects.count(), 2)
+        self.assertEqual(client.get("/konto/").status_code, 200)
 
 
 class ApiTests(Base):

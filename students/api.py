@@ -53,6 +53,10 @@ def endpoint(method):
                 response = error(403, "origin")
             elif method == "POST" and request.content_type != "application/json":
                 response = error(415, "content-type")
+            elif not settings.STUDENT_ACCOUNTS_ENABLED:
+                # „me” bez pola „student” = narzędzie działa bez konta i chowa przycisk (bez błędu w konsoli).
+                # Pozostałe: 503, więc wyniki z otwartej karty czekają w przeglądarce i nie giną.
+                response = JsonResponse({"accounts": False}) if view.__name__ == "me" else error(503, "disabled")
             else:
                 response = view(request, tool)
             if tool:

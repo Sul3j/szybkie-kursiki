@@ -3,6 +3,7 @@ import time
 
 from django.conf import settings
 from django.contrib.auth import login, logout
+from django.http import Http404
 from django.utils import timezone
 
 from .models import Student
@@ -49,3 +50,7 @@ class StudentSessionMiddleware:
                 elif idle > TOUCH_EVERY and request.user.is_authenticated:
                     _touch(request)
         return self.get_response(request)
+
+    def process_view(self, request, view, args, kwargs):
+        if not settings.STUDENT_ACCOUNTS_ENABLED and request.resolver_match.app_name == "students":
+            raise Http404

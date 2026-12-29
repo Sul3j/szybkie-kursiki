@@ -181,6 +181,9 @@ OTP_TOTP_ISSUER = "Szybkie Kursiki"
 OTP_ADMIN_HIDE_SENSITIVE_DATA = True
 
 # --- Konta uczniów i postępy z narzędzi ---
+# Wyłączone: uczniowie nie widzą kont (/konto/ daje 404, API nie działa, narzędzia chowają przycisk logowania).
+# Panel nauczyciela i dane w bazie zostają bez zmian.
+STUDENT_ACCOUNTS_ENABLED = os.getenv("STUDENT_ACCOUNTS_ENABLED", "0") in ("1", "true", "True")
 # Tylko podłączone narzędzia: ta lista jest jednocześnie listą CORS i dozwolonych adresów powrotu po logowaniu.
 # Narzędzie, w którym kod ucznia działa z uprawnieniami strony, dopisz dopiero po jego odizolowaniu.
 # Lokalnie można nadpisać: STUDENT_TOOL_ORIGINS="sql-playground=http://localhost:3002"

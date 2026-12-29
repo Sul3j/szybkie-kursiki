@@ -46,11 +46,11 @@
                 i adres IP.
             </p>
 
-            <h3>Konto ucznia</h3>
+            {% if student_accounts %}<h3>Konto ucznia</h3>
             <p>
                 Konto jest opcjonalne i zakłada je nauczyciel. Szczegóły są w
                 <a href="{% url 'students:data_notice' %}">informacji o danych ucznia</a>.
-            </p>
+            </p>{% endif %}
 
             <h3>Logi serwera</h3>
             <p>
@@ -115,7 +115,7 @@
             <p>Używamy tylko cookies niezbędnych do działania funkcji, z których korzystasz:</p>
             <ul>
                 <li><code>csrftoken</code>: chroni formularze (kontakt, quizy, sprawdziany) przed wysłaniem ich przez obcą stronę. Pojawia się na stronach z formularzem, także na stronie głównej. Ważny rok.</li>
-                <li><code>__Host-sessionid</code>: pamięta dostęp do sprawdzianu po podaniu hasła oraz logowanie ucznia i administratora. Ważny do 14 dni, a po zalogowaniu ucznia do zamknięcia przeglądarki.</li>
+                <li><code>__Host-sessionid</code>: pamięta dostęp do sprawdzianu po podaniu hasła oraz logowanie {% if student_accounts %}ucznia i {% endif %}administratora. Ważny do 14 dni{% if student_accounts %}, a po zalogowaniu ucznia do zamknięcia przeglądarki{% endif %}.</li>
                 <li><code>messages</code>: przekazuje komunikat, np. „Raport został oddany”, na następną stronę. Znika po wyświetleniu.</li>
             </ul>
             <p>Nie używamy cookies do reklam ani śledzenia.</p>
